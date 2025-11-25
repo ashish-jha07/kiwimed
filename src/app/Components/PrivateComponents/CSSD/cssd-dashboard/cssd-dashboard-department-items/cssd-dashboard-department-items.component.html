@@ -1,0 +1,268 @@
+<div class="con_box con_border mb-0">
+  <h3>Items Detail</h3>
+</div>
+
+<div class="">
+  <div class="sterilization_box_in">
+    <div class="">
+      <!--<div class="">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="page_form">
+              <label>{{listType!=2?'Item Id':'Equipment Id'}}</label>
+              <input type="text" placeholder="" [(ngModel)]="itemId" (ngModelChange)="OnSearch()" maxlength="50" />
+              <button type="submit"><i class="fa fa-search"></i></button>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="page_form">
+              <label>Incident Type</label>
+              <select [(ngModel)]="incidentType" class="form-control">
+                <option value="0">All</option>
+                <option *ngFor="let type of incidentTypesList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="page_form">
+              <label>Reported By</label>
+              <select [(ngModel)]="reportedBy" class="form-control">
+                <option value="0">All</option>
+                <option *ngFor="let type of userList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+        <div class="pull-right" style="margin-bottom:10px;">
+          <a class="page_btn pull-left" (click)="OnSearch()">Search</a>
+          <div class="pull-right">
+            <button routerLink="/private/create-incident/{{listType}}" type="button" class="page_btn">Report Incident</button>
+          </div>
+        </div>
+      </div>-->
+      <div class="row">
+        <div class="col-sm-6 text-left">
+          Department Name : <strong>{{currentDepartment.departmentName}}</strong>
+        </div>
+        <div class="col-sm-6 text-right">
+          Total Items : <strong>{{totalItems}}</strong>
+          <!--Total Items : <strong>{{currentDepartment.noOfItems}}</strong>-->
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <!--Control Area & packing--> 
+          <ng-container *ngIf="departmentId==1">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Set Name</td>
+                <td>Label Code</td>
+                <td>Current Status</td>
+                <td>User Name</td>
+                <td>Machine Id</td>
+                <td>LOT No.</td>
+                <!--<td>BI Monotoring Result</td>-->
+                <td>BI Result</td>
+                <td>Recall Status</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.setName}}</td>
+                <td>{{item.labelCode}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.machineId}}</td>
+                <td>{{item.lotNo}}</td>
+                <td>{{item.biMonitoring}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--Decon-->
+          <ng-container *ngIf="departmentId==2">
+
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Set Name</td>
+                <td>Current Status</td>
+                <td>User Name</td>
+                <td>Sink Id</td>
+                <td>Cleaning Type</td>
+                <td>Disinfection Id</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.setName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.biMonitoring}}</td>
+                <td>{{item.machineId}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--OT-->
+          <ng-container *ngIf="departmentId==3">
+
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Label Code</td>
+                <td>Item Name</td>
+                <td>Set Name</td>
+                <td>Current Status</td>
+                <td>Received User</td>
+                <td>OT Location</td>
+               
+                <td>Patient Name</td>
+                <!-- <td>Estimated Time</td> -->
+                <!--<td>Type Of Operation</td>-->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.labelCode}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.setName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+              
+                <td>{{item.biMonitoring}}</td>
+                <!-- <td>{{item.avgProessingTime}}</td> -->
+                <!--<td>{{item.machineId}}</td>-->
+              </tr>
+            </tbody>
+          </ng-container>
+          <!--Storage Area-->
+          <ng-container *ngIf="departmentId==4">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Set Name</td>
+                <td>Label Code</td>
+                <td>Current Status</td>
+                <td>Received By</td>
+                <td>Current Location</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.setName}}</td>
+                <td>{{item.labelCode}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+          <!--In Transit-->
+          <ng-container *ngIf="departmentId==5">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Set Name</td>
+                <td>Dispatched From</td>
+                <td>Dispatched To</td>
+                <td>User Name</td>
+                <td>Cart Id</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.setName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.lotNo}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--Transfred to another hospital-->
+          <ng-container *ngIf="departmentId==6">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Hospital Name</td>
+                <td>RequestId</td>
+                <!-- <td>Dispatched To</td>
+                <td>User Name</td>
+                <td>Cart Id</td>
+                <td>Estimated Time</td>--> 
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.BIMonitoring}}</td>
+                <td>{{item.RecallStatus}}</td>
+                <!-- <td>{{item.recallStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.lotNo}}</td>
+                <td>{{item.avgProessingTime}}</td> -->
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--Incident Happened-->
+          <ng-container *ngIf="departmentId==7">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Item Status</td>
+                <td>Incident On</td>
+                <td>Incident Code</td>
+                <td>Description</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of itemsList; let i=index">
+                <td><a (click)="changeRouteOnClick(item.id,item.itemTypeId)">{{item.itemId}}</a></td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.biMonitoring | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td><a (click)="onIncidentCodeClick(item.labelCode,item.lotNo)">{{item.labelCode}}</a> </td>
+                <td>{{item.userName}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+        </table>
+      </div>
+      <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                      [count]="totalItems"></app-pagination>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+    <h4 class="modal-title">Patient Association Item Details</h4>
+  </div>
+  <div class="modal-body">
+    <div class="col-md-12">
+        <div class="login_detail instrument-individua-edit">
+            <div class="row">
+              <div class="col-md-12 operator_form">
+                <h3><b>Item Details</b></h3>
+              </div>
+            </div>
+            <div class="table-responsive scrolled_body">
+              <table class="table">
+                <thead>
+                  <tr>
+                      <td width="100px">Serial No.</td>
+                      <td width="160px">Item ID</td>
+                      <td width="160px">Item Name</td>
+                      <td width="160px">Item Category</td>
+                      <td width="160px">Quantity</td>
+                  </tr>
+                </thead>
+                <tbody>
+                 
+                      <tr *ngFor="let association of AssociationList; let i = index;">
+                          <td width="100px">{{i+1}}</td>
+                          <td width="160px">{{association.barcode}}</td>
+                          <td width="160px">{{association.name}}</td>
+                          <td width="160px">{{association.itemCategory}}</td>
+                          <td width="160px">{{association.quantity}}</td>
+                        </tr>
+         
+                </tbody>
+              </table>
+            </div>
+            <div  class="sterilization_box_btn">
+              <button class="btn modal_btn" (click)="DispatchItems()">Dispatch Items</button>
+            </div>
+          </div>
+    </div>
+  </div>
+  
+</div>

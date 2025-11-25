@@ -1,0 +1,115 @@
+<div class="con_box">
+  <div class="sterilization_box box_mid">
+    <div class="sterilization_box_in">
+
+      <div class="row mb-4">
+        <div class="col-sm-12">
+          <div class="card">
+            <div class="card-header"> Hospital Configuration </div>
+
+            <div class="card-body">
+
+
+
+
+              <ng-container>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Hospital Name</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.name}}</span>
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Hospital Logo</label>
+                  </div>
+                  <div class="col-md-3">
+                    <img [src]="imgurl" alt="">
+                  </div>
+
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Hospital ID</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.hospitalId}}</span>
+                  </div>
+
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>License Key</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.licenceKey}}</span>
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Address</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.address}}</span>
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Start Date</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.startDate | date:
+                      homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>End Date</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.endDate | date:
+                      homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                  </div>
+
+                </div>
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <label>Software version</label>
+                  </div>
+                  <div class="col-md-3">
+                    <span class="filled_label">{{hospitalConfigureDate?.softwareversion}}</span>
+                  </div>
+                </div>
+              </ng-container>
+            </div>
+
+          </div>
+        </div>
+
+
+      </div>
+      <div class="row">
+        <div class="col-12 text-right">
+          <div *ngIf="isAdmin==false" class="page_form_btn" style="display:inline-block;">
+
+            <button class="page_btn" type="button" (click)="EditConfirm()"><i class="fa fa-pen"></i> Edit</button>
+          </div>
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

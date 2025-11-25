@@ -1,0 +1,82 @@
+<form [formGroup]="alllocationForm">
+
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h4 class="modal-title">{{header}}</h4>
+    </div>
+    <div class="modal-body">
+      <div *ngIf="isEditMode">
+        <div class="row mb-4">
+          <div class="col-md-3 text-right"><label>Location Id </label></div>
+          <div class="col-md-3">
+            <span>{{barCode}}</span>
+          </div>
+          <div class="col-md-6">
+            <app-barcode *ngIf="barCode!=null && barCode!=''" [barcode]="barCode" [specification]=""
+              [printername]="printername"></app-barcode>
+          </div>
+        </div>
+
+      </div>
+      <div class="row mb-4">
+        <div class="col-md-3 text-right">
+          <label>Location Type</label>
+        </div>
+        <div class="col-md-3">
+          <div *ngIf="!isEditMode">
+            <select class="form-control" formControlName="LocationType">
+              <option value="">Select</option>
+              <option *ngFor="let type of locationTypesList" value="{{type.id}}">{{type.name}}</option>
+            </select>
+
+          </div>
+          <div *ngIf="isEditMode">
+            <span>{{locationTypeName}}</span>
+          </div>
+          <div class="text-danger"
+            *ngIf="alllocationForm.get('LocationType').hasError('required') && alllocationForm.controls.LocationType.touched">
+            *Location Type Is Required
+          </div>
+        </div>
+        <div class="col-md-3 text-right">
+          <label>Location Name</label>
+        </div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" formControlName="Name" />
+          <div class="text-danger"
+            *ngIf="alllocationForm.get('Name').hasError('required') && alllocationForm.controls.Name.touched">
+            *Location Name Is Required
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row mb-4">
+        <div class="col-md-3 text-right">
+          <label>Description</label>
+        </div>
+        <div class="col-md-3">
+          <textarea class="form-control" formControlName="Description"></textarea>
+
+        </div>
+        <div class="col-md-3 text-right">
+          <label>Is Active</label>
+        </div>
+        <div class="col-md-3">
+
+          <input type="checkbox" class="" placeholder="" formControlName="IsActive" />
+
+        </div>
+      </div>
+
+
+    </div>
+    <div class="modal-footer">
+      <button class="page_btn" data-dismiss="modal" (click)="Cancel()"><i class="fa fa-times"></i> cancel</button>
+      <button class="page_btn" (click)="save()"><i class="fa fa-save"></i> Save</button>
+    </div>
+  </div>
+</form>

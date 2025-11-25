@@ -1,0 +1,47 @@
+<div class="con_box con_border">
+  <h3>Active Storage Trolleys</h3>
+</div>
+
+<div class="">
+  <div class="sterilization_box_in">
+    <div class="">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>Trolley Id</td>
+              <td>Trolley Name</td>
+              <td>No. Of Items</td>
+              <td>Action</td>
+
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container *ngIf="trolleysList.length>0">
+              <tr *ngFor="let trolley of trolleysList; let i=index">
+                <td>{{trolley.barCode}}</td>
+                <td>{{trolley.name}}</td>
+                <td>{{trolley.itemCount}}</td>
+                <td>
+                  <a (click)="ViewTrolleyItems(trolley.barCode)" *ngIf="trolley.itemCount>0">View Items</a>
+                </td>
+
+              </tr>
+            </ng-container>
+
+            <ng-container *ngIf="trolleysList.length==0">
+              <tr>
+                <td colspan="4" class="text-center"><strong>Data Not Found.</strong></td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="limit"
+                      [count]="total"></app-pagination> -->
+
+
+    </div>
+  </div>
+</div>

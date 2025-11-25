@@ -1,0 +1,162 @@
+<form [formGroup]="GPSaddForm" focusOnFirstInvalidControl>
+
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h4 class="modal-title">{{header}}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-12">
+          <div *ngIf="GPSID>0">
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>GPS Id </label></div>
+              <div class="col-md-3">
+                <span>{{SetBarCode}}</span>
+              </div>
+              <div class="col-md-6 page_form_btn">
+                <!-- <div class="barcode_box"><img src="assets/images/bar-code_image.png" alt="" /></div>
+      <a href="#" class="btn_light">Print Barcode</a> -->
+                <app-barcode *ngIf="SetBarCode!=null && SetBarCode!=''" [barcode]="SetBarCode"
+                  [specification]="temperature" [printername]="printername"></app-barcode>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Model Number</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="ModalNo" maxlength="30" />
+              <label class="text-danger"
+                *ngIf="GPSaddForm.get('ModalNo').touched &&  GPSaddForm.get('ModalNo').value==null">* Model Number is
+                Required</label>
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Association ID</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="AssociationID" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+          </div>
+
+
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Battery</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="Battery" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Frequency</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="Frequency" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+          </div>
+
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Range</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="Range" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Voltage</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="voltage" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>GPS Chipset</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="chipset" maxlength="30" />
+              <label class="text-danger"
+                *ngIf="GPSaddForm.get('chipset').touched &&  GPSaddForm.get('chipset').value==null">* GPS Chipset is
+                Required</label>
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Operating Temp</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="OperatingTemp" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Vendor Name</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="Vendor" maxlength="30"
+                [typeahead]="vandorList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                typeaheadOptionField="name" placeholder="" />
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Vendor Catalog No.</label></div>
+            <div class="col-md-3">
+              <input class="form-control" type="text" placeholder="" formControlName="Vendorcatlogno" maxlength="30" />
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('Vendorcatlogno').touched &&  instrumentForm.get('Vendorcatlogno').value==null">*Vendor Catalog No. is Required</label>-->
+            </div>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Cost</label></div>
+            <div class="col-md-3">
+              <div class="input-group mb-2 mr-sm-2">
+                <div class="input-group">
+                  <span class="input-group-addon">{{homeservice.getCurrencyName()}}</span>
+                  <input class="form-control" type="text" placeholder="" [numbersOnly]="99999999.99"
+                    formControlName="Cost" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                </div>
+              </div>
+              <label class="text-danger"
+                *ngIf="GPSaddForm.get('Cost').touched && GPSaddForm.get('Cost').hasError('pattern') && GPSaddForm.get('Cost').value!=null ||GPSaddForm.get('Cost').value==0 || GPSaddForm.get('Cost').value==0.00">
+                *Please
+                Enter Valid Cost
+              </label>
+              <label class="text-danger" *ngIf="GPSaddForm.get('Cost').hasError('maxLength')">
+                *Maximum
+                value of cost is 99999999.99
+              </label>
+
+
+            </div>
+            <div class="col-md-3 text-right pl-5"><label>Warranty</label></div>
+            <div class="col-md-3">
+              <div class="input-group">
+                <span class="input-group-addon">Month</span>
+                <input class="form-control" type="text" placeholder="" formControlName="Warranty" />
+              </div>
+            </div>
+          </div>
+
+
+
+        </div>
+
+      </div>
+      <div class="row mb-4">
+        <div class="col-md-12 text-right p-0">
+          <div class="modal-footer">
+            <button class="page_btn" data-dismiss="modal" (click)="Cancel()"><i class="fa fa-times"></i> cancel</button>
+            <button class="page_btn" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
+</form>

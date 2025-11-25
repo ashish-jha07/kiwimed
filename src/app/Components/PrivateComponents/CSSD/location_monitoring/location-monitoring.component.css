@@ -1,0 +1,9 @@
+.checkbox_field input[type=checkbox]:not(old), .form_field input[type=radio]:not(old){
+    opacity: 0.5 !important;
+    height: 4em !important;
+}
+.back-to-main {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 5px;
+}

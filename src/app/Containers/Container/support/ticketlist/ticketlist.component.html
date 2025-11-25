@@ -1,0 +1,83 @@
+<div class="con_box con_border mb-0">
+  <h3>Ticket List</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in p-0">
+      <div class="damaged_search">
+        <div class="row">
+          <div class="col-md-2">
+            <input type="text" placeholder="Subject" [(ngModel)]="search" class="form-control" />
+          </div>
+          <div class="col-2">
+            <select [(ngModel)]="ticketStatus" class="form-control">
+              <option value="0">Status</option>
+              <option *ngFor="let status of ticketStatusList" value="{{status.id}}">{{status.name}}</option>
+            </select>
+          </div>
+          <div class="col-2">
+            <input type="text" placeholder="Ticket Date" [(ngModel)]="ticketDate" bsDatepicker class="form-control"
+                   #datePicker [bsConfig]="bsdatepickerConfig"
+                   [maxDate]="madPurchaseDate" #dp="bsDatepicker" autocomplete="off"
+                   bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+          </div>
+          <div class="col-2">
+            <input type="text" [(ngModel)]="ticketRequester" placeholder="Ticket Requester" maxlength="50" class="form-control" />
+          </div>
+          <div class="col-4">
+            <button href="#" class="page_btn" type="submit" (click)="Search()">Search</button>
+            <button type="button"  class="page_btn btn-warning">Reset</button>
+            <a *ngIf="UserPermisionButton?.isCreate" class="page_btn" routerLink="/private/raiseticket">Raise Ticket</a>
+          </div>
+         
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Ticket ID</td>
+              <td>Subject</td>
+              <td>Requester</td>
+              <td>Category /Issue Type</td>
+              <td>Department</td>
+              <td>Priority</td>
+              <td>Assignee</td>
+              <td>Date</td>
+              <td>Status</td>
+              <td>Est. Time of Resolution</td>
+              <td width="115px;">Action</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ticket of ticketlist">
+              <td>{{ticket.id}}</td>
+              <td>{{ticket.title}}</td>
+              <td>{{ticket.requesterName}}</td>
+              <td>{{ticket.ticketType}}</td>
+              <td>{{ticket.departmentName}}</td>
+              <td>{{ticket.ticketPriorityName}}</td>
+              <td>{{ticket.assignee}}</td>
+              <td>{{ticket.createdOn| date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              <td><strong>{{ticket.currentStatus}}</strong></td>
+              <td>{{ticket.resolutionDuration}}</td>
+              <td>
+                <a class="btn btn-primary mr-2" [ngClass]="{'disabled': ticket.currentStatusId==3}" (click)="UpdateTicket(ticket.id)" title="Reply"><i class="fa fa-reply"></i></a>
+                <a class="btn btn-primary" (click)="TicketLog(ticket.id)" title="Ticket History"><i class="fa fa-history"></i></a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <app-pagination (goPage)="goToPage($event)"
+                      (goNext)="onNext()"
+                      (goPrev)="onPrev()"
+                      [pagesToShow]="5"
+                      [page]="pageno"
+                      [perPage]="limit"
+                      [count]="total"></app-pagination>
+    </div>
+  </div>
+</div>

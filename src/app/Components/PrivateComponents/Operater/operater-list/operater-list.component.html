@@ -1,0 +1,91 @@
+<div class="con_box con_border">
+  <h3>{{isSuperAdmin ? 'Administrator Entry Module'  :'Operator Entry Module'}}</h3>
+</div>
+
+<div class="con_box p-0">
+    <div class="sterilization_box">
+      
+        
+        <div class="sterilization_box_in p-0">
+          <div class="row">
+              <div class="col-sm-8 col-md-3">
+                  <div class="page_form pb-0" *ngIf="!isSuperAdmin">
+                     <input class="form-control" type="text" maxlength="30" placeholder="Type name or scan barcode" [(ngModel)]="SearchString" (keydown.enter)="OnSearch()" (focusout)="OnSearch()"/>
+                        <button (click)="OnSearch()" type="button" ><i class="fa fa-search"></i></button>
+                  </div>
+
+                  <div class="page_form pb-0" *ngIf="isSuperAdmin">
+                    <input class="form-control" type="text" maxlength="30" placeholder="Type administrator name or Id" [(ngModel)]="SearchString" (keydown.enter)="OnSearch()" (focusout)="OnSearch()"/>
+                       <button (click)="OnSearch()" type="button" ><i class="fa fa-search"></i></button>
+                 </div>
+
+                </div>
+                <div class="col-sm-4 col-md-9 ">
+                  <div class="page_form_btn pb-0 pt-0">
+                    <button *ngIf="isSuperAdmin && UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport" (click)="ExportASXL()" class="page_btn" >Export as CSV</button>  
+                      <a *ngIf="UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate" routerLink="/private/operatorentry"  class="page_btn">Create New</a>
+                    
+                    </div>
+                    <!-- <div class="page_form_btn pb-0 pt-0" *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]">
+                      <button (click)="ExportASXL()" class="page_btn" *ngIf="isSuperAdmin">Export as CSV</button>  
+                        <a routerLink="/private/operatorentry"  class="page_btn">Create new</a>
+                      
+                      </div> -->
+                </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table" >
+                  <thead>
+                      <tr>
+                          <td *ngIf="!isSuperAdmin">Operator ID</td>
+                          <td *ngIf="isSuperAdmin">Administrator ID</td>
+                            <td *ngIf="!isSuperAdmin">Operator Type</td>
+                            <td *ngIf="isSuperAdmin">Administrator Type</td>
+                            <td>Name</td>
+                            <td>Gender</td>
+                            <td>Designation</td>
+                            <td>Address</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let operator of operatorList">
+                        <td><a  (click)="UpdateOperator(operator.operatorId)">{{operator.barCode}}</a></td>
+                        <td>{{operator.operatorType}}</td>
+                          <td>{{operator.name}}</td>
+                            <td>{{operator.gender}}</td>
+                            <td>{{operator.designation}}</td>
+                            <td>{{operator.address}}</td>
+                        </tr>
+
+
+                        <tr *ngIf="!operatorList || operatorList.length ==0">
+                          <td colspan="6" class="text-center">
+                           <strong> No records found matching your search criteria.</strong>
+                          </td>
+                          </tr>
+                      
+                    </tbody>
+             
+                </table>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <app-pagination (goPage)="goToPage($event)"
+                (goNext)="onNext()"
+                (goPrev)="onPrev()"
+                [pagesToShow]="5"
+                [page]="pageno"
+                [perPage]="limit"
+                [count]="total"></app-pagination>
+              </div>
+    <div class="col-md-6">
+      <span style="width: 50%;float: right;">Total Number of Users : {{total}}</span>
+    </div>
+            </div>
+            
+        </div>
+        
+        
+        
+    </div>

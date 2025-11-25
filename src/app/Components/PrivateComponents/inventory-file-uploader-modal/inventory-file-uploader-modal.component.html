@@ -1,0 +1,45 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+    <h4 class="modal-title">Upload Document</h4>
+  </div>
+  <div class="modal-body" [formGroup]="FileForm">
+    <div>
+      <div class="row mb-4">
+        <div class="col-md-4 text-right"><label>Title</label></div>
+        <div class="col-md-6">
+          <input class="form-control" formControlName="Title" type="text" maxlength="100">
+          <label class="text-danger"
+            *ngIf="(FileForm.get('Title').value==null || FileForm.get('Title').value=='') && FileForm.get('Title').touched">*
+            Please Enter Title</label>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="row mb-4">
+        <div class="col-md-4 text-right"><label>Description</label></div>
+        <div class="col-md-6">
+          <textarea class="form-control" maxlength="5000" formControlName="Description"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="row mb-4">
+        <div class="col-md-4 text-right"><label>File</label></div>
+        <div class="col-md-6">
+          <input class="form-control" type="file" (focus)="FileErrorMessage=null" #file (change)="OnFileSelect()">
+          <label class="text-danger"
+            *ngIf="(FileErrorMessage !=null && FileErrorMessage!='')">{{FileErrorMessage}}</label>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+  <div class="modal-footer">
+    <button type="button" class="page_btn" (click)="Cancel()"><i class="fa fa-times"></i> Cancel</button>
+    <button type="submit" class="page_btn" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+  </div>
+</div>

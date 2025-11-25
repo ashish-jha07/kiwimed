@@ -1,0 +1,61 @@
+<div class="con_box con_border">
+  <h3>Active Storage Trolleys <i class='fa fa-angle-double-right'></i> <span class='sub-heading'> Items Detail</span></h3>
+</div>
+
+<div class="">
+
+  <div class="scan_box">
+    <div class="sterilization_col col_full">
+      <div class="module_form_label">
+        <label>Scan Item Id</label>
+      </div>
+      <div class="module_form_feild mb-0">
+        <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+        <!--<label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>-->
+      </div>
+    </div>
+  </div>
+
+  <div class="sterilization_box_in pt-0">
+    <div class="">
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>Item Id</td>
+              <td>Item Name</td>
+              <td>Item Specification</td>
+              <td>Current Location</td>
+              <td>Update Location</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of itemsList; let i=index" [ngStyle]="{'backgroundColor': item.statusId==1? '#a5d6a7':'transparent' }">
+              <td>{{item.barCode}}</td>
+              <td>{{item.itemName}}</td>
+              <td>{{item.specification }}</td>
+              <td>
+                {{item.location}}
+                <br />
+                Rack No.- {{item.rackNo}}
+                <br />
+                Shelf No.- {{item.shelfNo}}
+              </td>
+              <td>
+                <a (click)="ViewTrolleyItems(item.barCode)">Update Location</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="limit"
+                      [count]="total"></app-pagination> -->
+
+      <button class="page_btn" (click)="onBack()">Back</button>
+
+
+    </div>
+  </div>
+</div>

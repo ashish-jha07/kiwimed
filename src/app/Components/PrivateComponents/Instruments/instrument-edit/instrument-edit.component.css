@@ -1,0 +1,38 @@
+.uploaded_image_in span.del_image {
+  background: #006a9a;
+  color: #fff;
+  display: block;
+  width: 26px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 100%;
+  position: absolute;
+  left: 6px;
+  top: -5px;
+  padding: 0 8px;
+}
+
+
+.disabledlink {
+   
+  /* background-color: #eceeef; */
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+.disabledlink a {
+ 
+  /* background-color: #eceeef; */
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+.activeindividual{
+  background-color:#e0dbdb;
+}
+.searchbutton{
+  position: absolute;
+    right: 24px;
+    bottom: 3px;
+    background: #fff;
+}

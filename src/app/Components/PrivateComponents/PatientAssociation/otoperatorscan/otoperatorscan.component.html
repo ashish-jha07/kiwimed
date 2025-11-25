@@ -1,0 +1,17 @@
+<div class="con_box con_border">
+  <h3>Patient Association Module</h3>
+</div>
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <app-userprofile></app-userprofile>
+    <div class="scan_box">
+      <h4>Scan your barcode to Start Patient Association</h4>
+      <!-- <div class="scan_id_number"><span>c</span></div> -->
+      <div class="module_form_feild">
+        <input type="text" #barCodeInput placeholder="" maxlength="30" [(ngModel)]="barcode" (input)="OnBarCodeScan()" />
+      </div>
+    </div>
+  </div>
+</div>
+

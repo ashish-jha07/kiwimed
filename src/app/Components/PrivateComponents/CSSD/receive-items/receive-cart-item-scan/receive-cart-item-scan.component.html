@@ -1,0 +1,80 @@
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <div class="scan_box">
+      <h4>Scan Item Id</h4>
+      <!-- <div class="scan_id_number"><span>c</span></div> -->
+      <div class="module_form_feild">
+        <!--<input type="text" #barcodeInput (input)="OnBarCodeScan()" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />-->
+        <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+        <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+      </div>
+    </div>
+
+
+
+  </div>
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="row">
+        <div class="col-sm-6 text-left">
+          Cart Id : <strong>{{currentCart.id}}</strong>
+        </div>
+        <div class="col-sm-6 text-right">
+          Cart Name : <strong>{{currentCart.name}}</strong>
+        </div>
+      </div>
+
+      <div class="table-responsive" *ngIf="cartItemsList.length>0">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Sr No</td>
+              <td>Item Id</td>
+              <td>Item Name</td>
+              <td>Specification</td>
+              <td>Customer</td>
+              <td>Item Value</td>
+              <td>Production Date</td>
+              <td>Expiry Date</td>
+              <td>View Countsheet</td>
+              <td>Report Incident</td>
+              <!--Item Id, Item Name, Item Specification, Item Customer, Item Value, Item Production Date, Item Expiry Date, View Countsheet-->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cartItem of cartItemsList; let i=index" [ngStyle]="{'backgroundColor': cartItem.itemStatus==1? '#a5d6a7':cartItem.itemStatus==2? '#e57373':'transparent' }">
+              <td>{{i+1}}</td>
+              <td>{{cartItem.itemId}}</td>
+              <td>{{cartItem.itemName}}</td>
+              <td>{{cartItem.specification}}</td>
+              <td>{{cartItem.itemCustomer}}</td>
+              <td>{{cartItem.itemValue}}</td>
+              <!--<td>{{cartItem.productionDate}}</td>-->
+              <td>{{cartItem.productionDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              <!--<td>{{cartItem.expiryDate}}</td>-->
+              <td>{{cartItem.expiryDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+
+              <td>
+                <a (click)="ViewCoutnSheet(cartItem.labelCode)" *ngIf="cartItem.typeId==3">Count Sheet</a>
+              </td>
+              <td>
+                <a (click)="reportIncident(cartItem.itemId,cartItem.itemName)" *ngIf="cartItem.itemStatus==0">Report Incident</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <button type="button" class="page_btn" (click)="submit()">Submit</button>
+        <!--<button type="button" (click)="reportIncident()" class="page_btn">Report Incident</button>-->
+        <!--<button type="button" (click)="loadMoreCaseCarts()" class="page_btn">Load More Case Carts</button>-->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

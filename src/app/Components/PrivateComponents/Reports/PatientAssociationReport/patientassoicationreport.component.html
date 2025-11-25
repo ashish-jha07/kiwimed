@@ -1,0 +1,104 @@
+<div class="con_box con_border mb-0">
+  <h3>Serialized Patient Tracking Information Report</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <form [formGroup]="patientMRNReportForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" placeholder="From"  formControlName="from" class="form-control"
+                      #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+            <div class="col-md-2">
+              <input type="text" placeholder="To"  class="form-control"
+                     formControlName="to"  #dp1="bsDatepicker" autocomplete="off"
+                     bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <!-- <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span> -->
+            </div>
+            <div class="col-md-2">
+              <select formControlName="Location" class="form-control">
+                <option value="0">Location</option>
+                <option *ngFor="let status of locationList" value="{{status.id}}">{{status.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-2"><input type="text" placeholder="Instrument Barcode" formControlName="itemBarcode" maxlength="30" class="form-control" /></div>
+            <div class="col-md-2"><input type="text" placeholder="Patient MRN No." formControlName="patientmrnno" maxlength="30" class="form-control" /></div>
+            <div class="col-md-2 mt-0 pl-0 pr-0">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="patientmrnlist.length>0  && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="patientmrnoReport" [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="patientmrnlist.length>0">
+            <thead>
+              <tr>
+                <td align="center">S.No</td>
+                <!-- <td align="left">Set Barcode</td> -->
+                <td>Association On </td>
+                <td>Patient MRN No</td>
+                <td>Item ID </td>
+                <td>Item Name </td>
+
+                <!--<td>Quantity </td>-->
+                <td>OT Operator </td>
+
+                <!--<td>Label Code </td>
+                <td>Production Date </td>
+                <td>Expiry Value </td>
+                <td>Packaged By</td>-->
+                <td>Lot Number  </td>
+                <!--<td>Machine Barcode </td>
+                <td>Sterilized On  </td>
+                <td>Sterilized By </td>-->
+                <td>OT Location</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let missing of patientmrnlist let i=index">
+                <td style="text-align: center">{{i+1}}</td>
+                <td>{{missing.associationOn  | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{missing.patientMRNNo }}</td>
+                <td>
+                  <a *ngIf="missing.itemType==1" style="cursor:pointer" (click)="patientmrnnodetail(missing.associationId,missing.itemBarCode)">{{missing.itemBarCode }}</a>
+                  <p *ngIf="missing.itemType==2">{{missing.itemBarCode }}</p>
+                </td>
+                <td>{{missing.itemName }}</td>
+
+                <!-- <td>{{missing.itemBarCode }}</td> -->
+                <!--<td>{{missing.quantity }}</td>-->
+                <td>{{missing.otOperator}}</td>
+
+
+
+                <!--<td>{{missing.labelCode }}</td>
+                <td>{{missing.productionDate| date: homeService.SystemDateFormats.longDateFormatClient }}</td>
+                <td>{{missing.expiryValue }}</td>
+                <td>{{missing.packagedBy }}</td>-->
+
+                <td>
+                  <a style="cursor:pointer"
+                     (click)="GoToMachineLotNumber(missing.lotNumber,missing.sterilizedOn)">{{missing.lotNumber}}</a>
+                </td>
+                <!--<td><a style="cursor:pointer" (click)="MachinePerformanceReport(missing.machineID)">{{missing.machineBarcode}}</a>
+
+                <td>{{missing.sterilizedOn | date: homeService.SystemDateFormats.longDateFormatClient }}</td>
+                <td>{{missing.sterilizedBy }}</td>-->
+                <td>{{missing.otLocation}}</td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="patientmrnlist.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

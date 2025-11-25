@@ -1,0 +1,744 @@
+<div class="con_box">
+  <div class="con_box_scan">
+    <form [formGroup]="operatorForm" focusOnFirstInvalidControl>
+
+      <div class="row mb-4">
+
+        <div class="col-md-9">
+          <div class="card">
+            <div class="card-header">
+              Personal Details
+            </div>
+            <div class="card-body">
+
+              <div class="row mb-4" *ngIf="operatorId !='' && operatorId!=null">
+                <div class="col-md-3 text-right">
+                  <label *ngIf="!isSuperAdmin">Operator ID</label>
+                  <label *ngIf="isSuperAdmin">Administrator ID</label>
+                </div>
+                <div class="col-md-3"><span>{{barCode}}</span></div>
+                <div class="col-md-6 p-0" *ngIf="operatorId !='' && operatorId!=null">
+                  <app-barcode *ngIf="barCode!=null && barCode!=''" [barcode]="barCode" [specification]=""
+                    [printername]="printername"></app-barcode>
+                </div>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right">
+                  <label>Association ID </label>
+                </div>
+                <div class="col-md-3">
+                  <input type="text" class="form-control" placeholder="" (focus)="AssociationError=null"
+                    (focusout)="OnAssociationChange()" formControlName="AssociationId" maxlength="30" />
+                  <label for="" *ngIf="AssociationError" class="text-danger">{{AssociationError}}</label>
+                </div>
+
+                <div class="col-md-3 text-right">
+                  <label *ngIf="!isSuperAdmin">Operator Type </label>
+                  <label *ngIf="isSuperAdmin">Administrator Type </label>
+                  <label class="mandatory">*</label>
+                </div>
+                <div class="col-md-3">
+                  <select class="form-control" formControlName="RoleId" (change)="OnOperatorTypeChange()">
+                    <option value=null>Select Operator </option>
+                    <option *ngFor="let operator of operatorTypes" value={{operator.roleId}}>
+                      {{operator.roleName}}
+                    </option>
+                  </select>
+
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('RoleId').touched &&  operatorForm.get('RoleId').value==null">
+                    * Please select
+                    Operator Type
+                  </label>
+                </div>
+              </div>
+
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>First Name</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <input type="text" class="form-control" placeholder="" formControlName="FirstName"
+                    pattern="^[^-\s][a-zA-Z0-9_\s-]+$" maxlength="30" />
+                  <span class="text-danger"
+                    *ngIf="operatorForm.get('FirstName').touched &&  (operatorForm.get('FirstName').value==null || operatorForm.get('FirstName').value.trim()=='')">
+                    *
+                    Please Enter First Name
+                  </span>
+                  <span class="text-danger"
+                    *ngIf="operatorForm.get('FirstName').touched &&  operatorForm.get('FirstName').hasError('pattern') ">
+                    *
+                    Invalid Name
+                  </span>
+                </div>
+
+                <div class="col-md-3 text-right"><label>Last Name</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" placeholder="" formControlName="LastName" maxlength="30" />
+                  <span class="text-danger"
+                    *ngIf="operatorForm.get('LastName').touched &&  (operatorForm.get('LastName').value==null || operatorForm.get('LastName').value.trim()=='')">
+                    *
+                    Please Enter Last Name
+                  </span>
+                  <!-- pattern="^[a-zA-Z0-9]*$" -->
+                  <!-- <span class="text-danger"
+                  *ngIf="operatorForm.get('LastName').touched &&  operatorForm.get('LastName').hasError('pattern') ">*
+                  Invalid Name</span> -->
+                </div>
+              </div>
+
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Email ID</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" (focus)="emailerrormessage=null" type="text"
+                    pattern="^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$" placeholder=""
+                    formControlName="Email" (change)="onEmailChange()" />
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('Email').touched &&  (operatorForm.get('Email').value==null || operatorForm.get('Email').value.trim()=='')">
+                    *
+                    Please Enter Email
+                  </label>
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('Email').touched && operatorForm.get('Email').hasError('pattern') ">
+                    *Invalid
+                    Email
+                  </label>
+                  <label class="text-danger"
+                    *ngIf="emailerrormessage!=null && emailerrormessage!=''">{{emailerrormessage}}</label>
+                </div>
+
+                <div class="col-md-3 text-right"><label>Gender</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <label>
+                    <input type="radio" value="M" formControlName="Gender" />
+                    Male
+                  </label>
+                  <label><input type="radio" value="F" formControlName="Gender" /> Female</label>
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('Gender').touched &&  operatorForm.get('Gender').value==null">
+                    * Please select
+                    Gender
+                  </label>
+                </div>
+              </div>
+
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Date of Birth</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" id="date" [bsConfig]="bsdatepickerConfig1" [minDate]="minDate"
+                    placeholder="" formControlName="DateofBirth" #dp="bsDatepicker" [maxDate]="madPurchaseDate"
+                    autocomplete="off" bsDatepicker />
+                  <span class="calendar_icon" (click)="dp.toggle()"><i class="fa fa-calendar"></i></span>
+
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('DateofBirth').hasError('required') && operatorForm.controls.DateofBirth.touched">
+                    *Date of Birth is required.
+                  </label>
+                </div>
+                <div class="col-md-3 text-right"><label>Contact Number</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" placeholder="" (keypress)="numberOnly($event)"
+                    pattern="^[0-9]*$" formControlName="ContactNumber" maxlength="20" />
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('ContactNumber').touched  && operatorForm.get('ContactNumber').hasError('pattern') ">
+                    *
+                    Invalid Contact Number
+                  </label>
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('ContactNumber').touched  && operatorForm.get('ContactNumber').hasError('required') ">
+
+                    * Please Enter Contact Number
+
+                  </label>
+                </div>
+              </div>
+
+
+              <div class="row mb-4 ">
+                <div class="col-md-3 text-right"><label>Address</label></div>
+                <div class="col-md-3">
+                  <textarea class="form-control" formControlName="Address" maxlength="4000"></textarea>
+                </div>
+                <div class="col-md-3 text-right"><label>Designation</label><label class="mandatory">*</label></div>
+                <div class="col-md-3">
+                  <select class="form-control" formControlName="DesignationId">
+                    <option value=null>Select Designation</option>
+                    <option *ngFor="let designation of designations" value="{{designation.designationId}}">
+                      {{designation.designation}}
+                    </option>
+                  </select>
+
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('DesignationId').touched &&  operatorForm.get('DesignationId').value==null">
+                    *
+                    Please select Designation
+                  </label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-header">
+              Picture
+            </div>
+            <div class="card-body">
+              <div class="">
+                <a>
+                  <img class="img-responsive margin-auto" [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)" alt="" />
+                </a>
+              </div>
+              <ng-container *ngIf="!isViewMode">
+                <p class="user_icon_change">
+                  <input type="file" #file (focus)="errmsg=null" (change)="OnFileSelect()"
+                    accept="image/x-png,image/gif,image/jpeg" /><a>Select Picture</a>
+                </p>
+
+
+                <div>
+                  <p *ngIf="(ImgName!=null && ImgName!='' || (imgurl!='assets/images/image_icon.png'))"
+                    class="user_icon_change">
+                    <input file (focus)="errmsg=null" (click)="Reset()" /><a>Remove Picture</a>
+                  </p>
+
+                  <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span>
+                </div>
+              </ng-container>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mb-4">
+
+        <div class="col-md-7">
+          <div class="card">
+            <div class="card-header">
+              Shift Timing
+            </div>
+            <div class="card-body">
+              <div class="row">
+
+
+                <div class="col-md-1 p-0 text-right mt-5">
+                  <span class="sub_label">From</span>
+                </div>
+                <div class="col-md-5">
+                  <timepicker (keypress)="numberOnly($event)" class="timepicker" formControlName="ShiftStart"
+                    (isValid)="isValid($event)"></timepicker>
+                  <label class="text-danger" *ngIf="errmsgTime">
+                    *
+                    {{errmsgTime}}
+                  </label>
+                  <label *ngIf="!valid" class="text-danger invalidtime">*Invalid time</label>
+
+                  <!-- <label class="text-danger" *ngIf=" operatorForm.get('ShiftStart').invalid">
+                    * Please select Shift Start
+                    Time
+                  </label> -->
+                </div>
+
+
+                <div class="col-md-1 text-right mt-5 p-0">
+
+                  <span class="sub_label">To </span>
+                </div>
+                <div class="col-md-5 _col timepickerdiv">
+                  <timepicker (keypress)="numberOnly($event)" class="timepicker" formControlName="ShiftEnd"
+                    (isValid)="isValidTo($event)"></timepicker>
+
+
+                  <label *ngIf="!validForm" class="text-danger invalidtime">*Invalid time</label>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5">
+          <div class="card">
+            <div class="card-header">
+              Login Details
+            </div>
+            <div class="card-body">
+              <div class="row mb-4 ">
+                <div class="col-md-3 text-right pr-0"><label>Username</label><label style="position: absolute;"
+                    class="mandatory">*</label></div>
+                <div class="col-md-6 " *ngIf="operatorId =='' || operatorId==null">
+                  <input class="form-control" (change)="OnUsernameChange()" (focus)="usernameerror=null" type="text"
+                    placeholder="" formControlName="UserName" pattern="^[a-zA-Z0-9!_%@#$&()`.+,/-]*$" maxlength="30" />
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('UserName').touched &&  (operatorForm.get('UserName').value==null || operatorForm.get('UserName').value=='')">
+                    *
+                    Please Enter Username
+                  </label>
+                  <label class="text-danger"
+                    *ngIf="operatorForm.get('UserName').touched && operatorForm.get('UserName').hasError('pattern')">
+                    *
+                    Invalid Username
+                  </label>
+                  <label class="text-danger" *ngIf="usernameerror!=null && usernameerror!=''">{{usernameerror}}</label>
+                </div>
+                <div class="col-md-4  " *ngIf="operatorId !='' && operatorId!=null">
+                  <span>{{Username}}</span>
+                </div>
+                <ng-container *ngIf="!isViewMode">
+                  <div class="col-md-5 pl-0" *ngIf="operatorId !='' && operatorId!=null">
+                    <button type="button" (click)="openresetconfirm()" class="btn_light">
+                      Reset Password
+                    </button>
+                  </div>
+                </ng-container>
+
+              </div>
+
+
+              <div class="row mb-4 ">
+                <div class="col-md-3 text-right pr-0"><label>Active</label></div>
+                <div class="col-md-4">
+
+                  <input type="checkbox" placeholder="" formControlName="IsActive"
+                    [readonly]="operatorId && isSuperAdmin" />
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mb-4">
+      </div>
+
+
+
+      <div class="row mt-3">
+        <div class="col-md-12 text-right">
+          <div class="page_form_btn" style="display:inline-block;">
+            <button routerLink="/private/operaters" type="button" class="page_btn"><i class="fa fa-times"></i>
+              Cancel</button>
+            <button type="button" class="page_btn" (click)="onClickEdit()"
+              *ngIf="isViewMode && UserPermisionButton?.isEdit"><i class="fa fa-times"></i> Edit</button>
+            <ng-container *ngIf="!isViewMode">
+              <button class="page_btn" *ngIf="UserPermisionButton?.isCreate || UserPermisionButton?.isEdit"
+                type="submit" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+            </ng-container>
+          </div>
+          <div class="page_form_btn" *ngIf="!isViewMode" style="display:inline-block;">
+            <button class="page_btn bg-inverse" type="button"
+              *ngIf="operatorId !='' && operatorId!=null && UserPermisionButton?.isDiscard" (click)="DeleteConfirm()">
+              <i class="fa fa-trash"></i>
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+    </form>
+  </div>
+</div>
+
+
+
+<!--<div class="con_box">
+  <h3>Operator Entry Module</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_mid">
+    <div class="icon_image">
+      <a>
+        <img class="img-responsive	" [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)"
+             alt="" />
+      </a>
+    </div>
+    <p *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" class="user_icon_change">
+      <input type="file" #file (focus)="errmsg=null" (change)="OnFileSelect()"
+             accept="image/x-png,image/gif,image/jpeg" /><a>Select Picture</a>
+    </p>
+    <div *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]">
+      <p *ngIf="ImgName!=null && ImgName!=''" class="user_icon_change">
+        <input file (focus)="errmsg=null"
+               (click)="Reset()" /><a>Remove Picture</a>
+      </p>
+
+      <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span>
+    </div>
+
+
+
+
+
+    <div class="sterilization_box_in">
+      <form [formGroup]="operatorForm" focusOnFirstInvalidControl>
+        <div class="row">
+          <div class="col-md-12 operator_form">
+            <div class="row mb-4" *ngIf="operatorId !='' && operatorId!=null">
+              <div class="col-md-3 text-right"><label>Operator ID</label></div>
+              <div class="col-md-3"><span>{{barCode}}</span></div>
+            </div>
+            <div class="row mb-4 page_form_btn" *ngIf="operatorId !='' && operatorId!=null">
+              <app-barcode *ngIf="barCode!=null && barCode!=''" [barcode]="barCode" [specification]=""
+                           [printername]="printername"></app-barcode>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Association ID </label>
+              </div>
+              <div class="col-md-3">
+                <input type="text" placeholder="" (focus)="AssociationError=null" (focusout)="OnAssociationChange()"
+                       formControlName="AssociationId" maxlength="30" />
+                <label for="" *ngIf="AssociationError" class="text-danger">{{AssociationError}}</label>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Operator Type </label></div>
+              <div class="col-md-3">
+                <select formControlName="RoleId" (change)="OnOperatorTypeChange()">
+                  <option value=null>Select Operator</option>
+                  <option *ngFor="let operator of operatorTypes" value={{operator.roleId}}>
+                    {{operator.roleName}}
+                  </option>
+                </select>
+
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('RoleId').touched &&  operatorForm.get('RoleId').value==null">
+                  * Please select
+                  Operator Type
+                </label>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>First Name</label></div>
+              <div class="col-md-3">
+                <input type="text" placeholder="" formControlName="FirstName"
+                       pattern="^[^-\s][a-zA-Z0-9_\s-]+$" maxlength="30" />
+                <span class="text-danger"
+                      *ngIf="operatorForm.get('FirstName').touched &&  (operatorForm.get('FirstName').value==null || operatorForm.get('FirstName').value.trim()=='')">
+                  *
+                  Please Enter First Name
+                </span>
+                <span class="text-danger"
+                      *ngIf="operatorForm.get('FirstName').touched &&  operatorForm.get('FirstName').hasError('pattern') ">
+                  *
+                  Invalid Name
+                </span>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Last Name</label></div>
+              <div class="col-md-3">
+                <input type="text" placeholder="" formControlName="LastName"
+                       maxlength="30" />
+                <span class="text-danger"
+                      *ngIf="operatorForm.get('LastName').touched &&  (operatorForm.get('LastName').value==null || operatorForm.get('LastName').value.trim()=='')">
+                  *
+                  Please Enter Last Name
+                </span>
+
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Email ID</label></div>
+              <div class="col-md-3">
+                <input (focus)="emailerrormessage=null" type="text"
+                       pattern="^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$" placeholder=""
+                       formControlName="Email" (change)="onEmailChange()" />
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('Email').touched &&  (operatorForm.get('Email').value==null || operatorForm.get('Email').value.trim()=='')">
+                  *
+                  Please Enter Email
+                </label>
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('Email').touched && operatorForm.get('Email').hasError('pattern') ">
+                  *Invalid
+                  Email
+                </label>
+                <label class="text-danger"
+                       *ngIf="emailerrormessage!=null && emailerrormessage!=''">{{emailerrormessage}}</label>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Gender</label></div>
+              <div class="col-md-3">
+                <label>
+                  <input type="radio" value="M" formControlName="Gender" />
+                  Male
+                </label>
+                <label><input type="radio" value="F" formControlName="Gender" /> Female</label>
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('Gender').touched &&  operatorForm.get('Gender').value==null">
+                  * Please select
+                  Gender
+                </label>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Date of Birth</label></div>
+              <div class="col-md-3">
+                <input type="text" id="date" [bsConfig]="bsdatepickerConfig1"
+                       [minDate]="minDate" placeholder="" formControlName="DateofBirth" #dp="bsDatepicker"
+                       [maxDate]="madPurchaseDate" autocomplete="off" bsDatepicker />
+                <span class="calendar_icon" (click)="dp.toggle()"><i class="fa fa-calendar"></i></span>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Contact Number</label></div>
+              <div class="col-md-3">
+                <input type="text" placeholder="" pattern="^[0-9]*$" maxlength="10"
+                       formControlName="ContactNumber" />
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('ContactNumber').touched  && operatorForm.get('ContactNumber').hasError('pattern') ">
+                  *
+                  Invalid Phone Number
+                </label>
+              </div>
+            </div>
+
+            <div class="row mb-4 ">
+              <div class="col-md-3 text-right"><label>Address</label></div>
+              <div class="col-md-3">
+                <textarea formControlName="Address" maxlength="4000"></textarea>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Designation</label></div>
+              <div class="col-md-3">
+                <select formControlName="DesignationId">
+                  <option value=null>Select Designation</option>
+                  <option *ngFor="let designation of designations" value="{{designation.designationId}}">
+                    {{designation.designation}}
+                  </option>
+                </select>
+
+                <label class="text-danger"
+                       *ngIf="operatorForm.get('DesignationId').touched &&  operatorForm.get('DesignationId').value==null">
+                  *
+                  Please select Designation
+                </label>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right"><label>Shift Timing </label></div>
+              <div class="col-md-3">
+                <div class="col-md-3_col timepickerdiv">
+                  <span class="sub_label">From</span>
+                  <timepicker class="timepicker" formControlName="ShiftStart"></timepicker>
+                  <label class="text-danger"
+                         *ngIf="operatorForm.get('ShiftStart').touched &&  operatorForm.get('ShiftStart').value==null">
+                    *
+                    Please select Shift Start Time
+                  </label>
+                  <label class="text-danger" *ngIf=" operatorForm.get('ShiftStart').Invalid">
+                    * Please select Shift Start
+                    Time
+                  </label>
+                </div>
+                <div class="col-md-3_col timepickerdiv">
+                  <span class="sub_label">To</span>
+                  <timepicker class="timepicker" formControlName="ShiftEnd"></timepicker>
+
+                  <label class="text-danger"
+                         *ngIf="operatorForm.get('ShiftEnd').touched &&  operatorForm.get('ShiftEnd').value==null">
+                    * Please
+                    select Shift End Time
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="login_detail">
+          <div class="row">
+            <div class="col-md-12 operator_form">
+              <h3>Login Detail</h3>
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Username</label></div>
+                <div class="col-md-3" *ngIf="operatorId =='' || operatorId==null">
+                  <input (change)="OnUsernameChange()" (focus)="usernameerror=null" type="text" placeholder=""
+                         formControlName="UserName" pattern="^[a-zA-Z0-9!_%@#$&()`.+,/-]*$" maxlength="30" />
+                  <label class="text-danger"
+                         *ngIf="operatorForm.get('UserName').touched &&  (operatorForm.get('UserName').value==null || operatorForm.get('UserName').value=='')">
+                    *
+                    Please Enter Username
+                  </label>
+                  <label class="text-danger"
+                         *ngIf="operatorForm.get('UserName').touched && operatorForm.get('UserName').hasError('pattern')">
+                    *
+                    Invalid Username
+                  </label>
+                  <label class="text-danger" *ngIf="usernameerror!=null && usernameerror!=''">{{usernameerror}}</label>
+                </div>
+                <div class="col-md-3" *ngIf="operatorId !='' && operatorId!=null">
+                  <span>{{Username}}</span>
+                </div>
+              </div>
+              <div class="row mb-4" *ngIf="operatorId !='' && operatorId!=null">
+                <div class="col-md-3 page_form_btn">
+                  <button *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" type="button" (click)="openresetconfirm()"
+                          class="btn_light">
+                    Reset Password
+                  </button>
+                </div>
+                v>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Active</label></div>
+                <div class="col-md-3">
+                  <div class="checkbox_field">
+                    <input type="checkbox" placeholder="" formControlName="IsActive" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 operator_form">
+
+            </div>
+            <div class="page_form_btn" style="display:inline-block;" style="float: right">
+              <button routerLink="/private/operaters" type="button" class="page_btn">Cancel</button>
+
+              <button *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" class="page_btn" type="submit" (click)="Save()">Save</button>
+            </div>
+            <div class="page_form_btn" style="display:inline-block;"
+                 *appIfDeletePermission="[UserPermision.menuName,UserPermision.contextId]">
+              <button class="page_btn" type="button" *ngIf="operatorId !='' && operatorId!=null"
+                      (click)="DeleteConfirm()">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+      </form>
+    </div>
+  </div>
+</div>-->
+<div class="modal fade" tabindex="-1" role="dialog" id="tempcardmodal" *ngIf="operatorId!=null && operatorId!=''">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Assign Temp Card</h3>
+      </div>
+      <div class="modal-body" [(formGroup)]="tempcardformgroup">
+        <div class="operator_form">
+          <div class="">
+            <div class="col-md-3 text-right"><label>RFID</label></div>
+            <div class="col-md-3">
+              <input type="text" placeholder="" (focus)="RFIDError=null" (focusout)="OnrFIDCardChange()"
+                formControlName="RfId" maxlength="15" [numbersOnly] />
+              <label class="text-danger"
+                *ngIf="tempcardformgroup.get('RfId').touched && (tempcardformgroup.get('RfId').value=='' || tempcardformgroup.get('RfId').value==null)">
+                *
+                RFID is Required
+              </label>
+              <label class="text-danger" *ngIf="RFIDError!='' && RFIDError!=null">{{RFIDError}}</label>
+            </div>
+          </div>
+        </div>
+        <div class="operator_form">
+          <div class="">
+            <div class="col-md-3 text-right"><label>Assign Date Time</label></div>
+            <div class="col-md-3">
+              <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" #dptempassign="bsDatepicker"
+                (bsValueChange)="onValueChange($event)" [maxDate]="MaxTempCardAssignDate"
+                [minDate]="MaxTempCardAssignDate" autocomplete="off" bsDatepicker placeholder=""
+                formControlName="AssignDateTime" #datePicker (onHidden)="onDatePickerHide()" />
+              <span class="calendar_icon" (click)="dptempassign.toggle()"><i class="fa fa-calendar"></i></span>
+              <label class="text-danger"
+                *ngIf="tempcardformgroup.get('AssignDateTime').touched && (tempcardformgroup.get('AssignDateTime').value=='' || tempcardformgroup.get('AssignDateTime').value==null)">
+                *
+                Assign Date is Required
+              </label>
+            </div>
+          </div>
+          <div class="operator_form">
+            <div class="">
+              <div class="col-md-3 text-right"><label>Take Back Date</label></div>
+              <div class="col-md-3">
+                <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" #dptemptackback="bsDatepicker"
+                  [minDate]="MinTempCardBackDate" autocomplete="off" bsDatepicker placeholder=""
+                  formControlName="TakeBackDateTime" #datePicker1 (onHidden)="onDatePicker1Hide()" />
+                <span class="calendar_icon" (click)="dptemptackback.toggle()"><i class="fa fa-calendar"></i></span>
+                <label class="text-danger"
+                  *ngIf="tempcardformgroup.get('TakeBackDateTime').touched && (tempcardformgroup.get('TakeBackDateTime').value=='' ||  tempcardformgroup.get('TakeBackDateTime').value==null)">
+                  *
+                  Take Back Date is Required
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="operator_form">
+          <div class="">
+            <div class="col-md-3 text-right"><label>Operator Id</label></div>
+            <div class="col-md-3">
+              <input type="text" placeholder="" formControlName="OperatorId" readonly />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button href="#" class="page_btn" data-dismiss="modal" (click)="tempcardformgroup.reset()">Cancel</button>
+          <button class="page_btn" (click)="Assign()">Assign</button>
+        </div>
+      </div>
+      <div>
+      </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+  </div>
+</div>
+<div class="modal fade " tabindex="-1" role="dialog" id="operatorDeleteConfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 *ngIf="!isSuperAdmin">Delete Operator</h3>
+        <h3 *ngIf="isSuperAdmin">Delete Administrator</h3>
+      </div>
+      <div class="modal-body">
+        <P *ngIf="!isSuperAdmin">Operator will be deleted permanently.</P>
+        <P *ngIf="isSuperAdmin">Administrator will be deleted permanently.</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" (click)="deleteOperator()">Yes</button>
+          <button class="page_btn" data-dismiss="modal">NO</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+<div class="modal fade " tabindex="-1" role="dialog" id="resetconfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Reset Password</h3>
+      </div>
+      <div class="modal-body">
+        <P *ngIf="!isSuperAdmin">Are you sure you want to Reset Password of this Operator ?</P>
+        <P *ngIf="isSuperAdmin">Are you sure you want to Reset Password of this Administrator ?</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" (click)="reset()">Yes</button>
+          <button class="page_btn" data-dismiss="modal">NO</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

@@ -1,0 +1,103 @@
+
+<div class="con_box con_border mb-0">
+  <h3>Transferred Items Report</h3>
+</div>
+<div class="">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <form [formGroup]="filterForm" focusOnFirstInvalidControl>
+          <div class="row">
+            <!--<div class="col-md-2">
+              <label> Hospital Name</label>
+            </div>-->
+            <div class="col-md-3 ">
+              <select class="form-control" formControlName="HospitalCode">
+                <option value="0">Hospital (All)</option>
+                <option *ngFor="let hospital of hospitalsList" value="{{hospital.hospitalCode}}">{{hospital.name}}</option>
+              </select>
+            </div>
+            <!--<div class="col-md-2">
+              <label> Item Status</label>
+            </div>-->
+            <div class="col-md-3">
+              <select class="form-control" formControlName="Status">
+                <option value="0">All</option>
+                <option value="1">Sent</option>
+                <option value="2">Received</option>
+              </select>
+            </div>
+            <div class="col-md-3 mt-2">
+              <div class="col-md-12 text-right">
+                <a class="page_btn" (click)="OnSearch()" title="Search"><i class="fa fa-search"></i></a>
+                <a class="page_btn" (click)="OnReset()" title="Reset"><i class="fa fa-recycle"></i></a>
+              </div>
+            </div>
+          </div>
+
+        </form>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Item Name</td>
+                <td>Item Picture</td>
+                <td>InventoryType</td>
+                <td>Hospital Name</td>
+                <td>Received On</td>
+                <td>Sent On</td>
+                <td>Current Status</td>
+                <td>Remark</td>
+                <td>#</td>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="itemsList.length>0">
+                <tr *ngFor="let item of itemsList; let i=index">
+                  <td>{{item.itemName}}</td>
+                  <td> <img *ngIf="item.itemImage" [src]="item.itemImage" alt="" class="img-responsive item-picture-width-100" /> </td>
+                  <td>{{item.inventoryType}}</td>
+                  <td>{{item.hospitalName}}</td>
+                  <td>{{item.receivedOn|  date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td>{{item.sentOn|  date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td>{{item.requestStatus}}</td>
+                  <td>{{item.remarks}}</td>
+                  <td>{{item.isSentItem == true ? 'Sent' : 'Received'}}</td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="itemsList.length==0">
+                <tr>
+                  <td colspan="9" class="text-center"><strong>Data Not Found.</strong></td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="RequestItemsNotesPopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Request Items</h3>
+      </div>
+      <div class="modal-body">
+        <label>Comment</label>
+        <textarea class="form-control" placeholder="Comment" ></textarea>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" >Request Items</button>
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

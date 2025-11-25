@@ -1,0 +1,43 @@
+
+.receive_on {
+    margin-top: 5px;
+}
+.edit_damaged_form {
+    margin-bottom: 15px;
+    min-height: 20px;
+}
+/* .edit_damaged label {
+    display: inline-block;
+    padding: 0;
+    
+} */
+/* .edit_damaged span {
+    color: #666;
+    padding: 0px 8px;
+    top: 5px
+} */
+.edit_damaged {
+    min-height: 30px;
+    margin-bottom: 15px;
+}
+/* .edit_damaged .space_radio {
+    margin: 5px
+} */
+ /* input[type="radio"] {
+    margin: 8px;
+  } */
+  .edit_damaged .sterilization_col:last-child {
+    right: 7px;
+  } 
+   img{max-height: 200px;} 
+
+
+   .mandatory{
+    color: red;
+    font-size: 20px;
+}
+.invoicedoc{
+    cursor: pointer !important;
+    color: blue;
+    text-decoration: underline !important;
+}

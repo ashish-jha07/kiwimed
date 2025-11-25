@@ -1,0 +1,15 @@
+
+
+    .pagination button{
+        font-size: 18px;
+        font-weight: 300;
+        padding: 10px 15px;
+    
+    }
+    .page-item button:disabled{
+        cursor: not-allowed;
+    }
+    .disabled {
+        pointer-events :none;
+        cursor : none 
+    }

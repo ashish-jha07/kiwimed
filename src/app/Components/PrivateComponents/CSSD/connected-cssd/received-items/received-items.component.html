@@ -1,0 +1,84 @@
+<div class="con_box con_border mb-0">
+  <h3>Received Items</h3>
+</div>
+<div class="">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Item Name</td>
+                <td>Item Picture</td>
+                <td>Inventory type</td>
+                <td>Item Specification</td>
+                <td>Hospital Name</td>
+                <td>Sent Date/Time</td>
+                <td>Item Details</td>
+                <td>Quantity</td>
+                <td>Current Status</td>
+                <td>Action</td>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="itemsList.length>0">
+                <tr *ngFor="let item of itemsList; let i=index">
+                  <td>{{item.itemName}}</td>
+                  <td> <img *ngIf="item.itemImage" [src]="item.itemImage" alt="" class="img-responsive item-picture-width-100" /> </td>
+                  <td>{{item.inventoryType}}</td>
+                  <td>{{item.specification}}</td>
+                  <td>{{item.hospitalName}}</td>
+                  <td>{{item.requesterDispatchedOn|  date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td><a *ngIf="item.itemTypeId == 1"  (click)="ShowInstrumentData(item.itemId,item.barCode)">View Details</a></td>
+                  <td>{{item.quantity}}</td>
+                  <td>{{item.requestStatus==4?'Received To Requester':item.requestStatus==5?'Dispatched From Requester':''}}</td>
+                  <td><a *ngIf="item.requestStatus==4" class="page_btn" (click)="OnRequestActionClick(item,5)" title="Dispatch Item">Dispatch</a></td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="itemsList.length==0">
+                <tr>
+                  <td colspan="10" class="text-center"><strong>Data Not Found.</strong></td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination  (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade " tabindex="-1" role="dialog" id="DispatchItemPopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Dispatch Item</h3>
+      </div>
+      <div class="modal-body">
+        <div class="row" *ngIf="selectedItem.itemTypeId==2">
+          <div class="col-sm-6">
+            <label>Requested Quantity : <strong>{{selectedItem.quantity}}</strong></label>
+          </div>
+          <div class="col-sm-6">
+            <label>Scanned Quantity : <strong>{{scannedQuantity}}</strong></label>
+          </div>
+        </div>
+
+        <label>Scan Item Id</label>
+        <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" [disabled]="isValidBarCode" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" class="form-control" />
+        <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+        <div class="clearfix"></div>
+        <label>Comment</label>
+        <textarea class="form-control" placeholder="Comment" [(ngModel)]="RequestItemsNotes"></textarea>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="OnDispatchItemClick()">Dispatch</button>
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

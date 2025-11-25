@@ -1,0 +1,678 @@
+<div class="con_box">
+  <div class="">
+
+    <form [formGroup]="machineForm" focusOnFirstInvalidControl>
+
+      <div class="sterilization_box_in p-0">
+
+        <div class="row mb-4">
+          <div class="col-sm-12">
+            <div class="card">
+              <div class="card-header">
+                Machine Inventory Module
+              </div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right" *ngIf="machineId !='' && machineId!=null">
+                    <label>Machine ID</label>
+                  </div>
+                  <div class="col-md-3" *ngIf="machineId !='' && machineId!=null"><span>{{barCode}}</span></div>
+                  <div class="col-md-6" *ngIf="machineId !='' && machineId!=null">
+                    <!-- <div class="barcode_box"><img src="assets/images/bar-code_image.png" alt="" /></div> -->
+                    <app-barcode [class.disabledlink]="cansubmit==false" *ngIf="barCode!=null && barCode!=''"
+                      [barcode]="barCode" [specification]="" [printername]="printername"></app-barcode>
+                    <!-- <a href="#" class="btn_light">Print Barcode</a> -->
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Association ID </label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" (focus)="MachineError=null"
+                      (focusout)="OnAssociationChange()" formControlName="AssociationId" maxlength="30" />
+                    <label for="" *ngIf="MachineError" class="text-danger">{{MachineError}}</label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Serial No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="SerialNumber"
+                      maxlength="30" />
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Machine Name</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Name" maxlength="500"
+                      (ngModelChange)="onMachineChange()" />
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('Name').touched && machineForm.get('Name').invalid">
+                      *
+                      Please Provide Machine Name
+                    </label>
+                    <label class="text-danger"
+                      *ngIf="machineerrormessage!=null && machineerrormessage!=''">{{machineerrormessage}}</label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Status</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="StatusId" (change)="OnStatusChange()">
+                      <!-- <option value=null>Select Status</option> -->
+                      <option *ngFor="let status of StatusList" value={{status.id}}>{{status.name}}</option>
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('StatusId').touched && machineForm.get('StatusId').value==null">
+                      * Please Select
+                      Status
+                    </label>
+                  </div>
+                </div>
+                <div class="row mb-4 " *ngIf="this.machineId !='' && this.machineId && showReason">
+                  <div class="col-md-3 text-right"><label>Reason</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <textarea class="form-control" name="" id="" formControlName="Reason" maxlength="500"></textarea>
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('Reason').touched && (machineForm.get('Reason').value==null || machineForm.get('Reason').value=='')">
+                      *
+                      Please Enter Reason
+                    </label>
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Machine Type</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="MachineTypeId" (change)="OnChangeMachineType()">
+                      <option value=null>Select</option>
+                      <option *ngFor="let type of machineTypes" value={{type.id}}>{{type.name}}</option>
+                    </select>
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('MachineTypeId').touched && machineForm.get('MachineTypeId').value==null">
+                      *
+                      Please Select Machine Type
+                    </label>
+                  </div>
+                  <div *ngIf="ishideSterilization==true" class="col-md-3 text-right"><label> Sterilization
+                      Mode</label><label class="mandatory">*</label></div>
+                  <div *ngIf="ishideSterilization==true" class="col-md-3">
+                    <select class="form-control" formControlName="SpecificationId">
+                      <option value=null
+                        *ngIf="machineForm.get('MachineTypeId').value==1 || machineForm.get('MachineTypeId').value==null">
+                        Select
+                      </option>
+                      <option value=null
+                        *ngIf="machineForm.get('MachineTypeId').value!=1 && machineForm.get('MachineTypeId').value!=null">
+                        Not Required
+                      </option>
+                      <option *ngFor="let spec of specifications" value={{spec.id}}>{{spec.name}}</option>
+
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('SpecificationId').touched && machineForm.get('SpecificationId').value==null && machineForm.get('MachineTypeId').value==1">
+                      *
+                      Please Select Sterilization Mode
+                    </label>
+
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Purchased ON</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="PurchasedOn"
+                      [bsConfig]="bsdatepickerConfig" #dp1="bsDatepicker" autocomplete="off" bsDatepicker #datePicker
+                      (onHidden)="onValueChange()" [minDate]="minDate" [maxDate]="madPurchaseDate" /><span
+                      class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Purchased by</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" (change)="OnPurchasedByChange($event.target.value)"
+                      formControlName="PurchasedBy" [(ngModel)]="purchaesdByUser" [typeahead]="UserList"
+                      [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name"
+                      (typeaheadOnSelect)="onSelect($event)" placeholder="" type="text">
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Cost</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-2 mr-sm-2">
+                      <div class="input-group">
+                        <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+                        <input class="form-control" type="text" placeholder="" pattern="^(?:\d*\.\d{1,2}|\d+)$"
+                          formControlName="Cost" [numbersOnly]="99999999.99"
+                          (keypress)="($event.charCode >= 48 && $event.charCode < 58)" />
+
+                      </div>
+                    </div>
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('Cost').touched && machineForm.get('Cost').hasError('pattern') && machineForm.get('Cost').value!=null ||machineForm.get('Cost').value==0 || machineForm.get('Cost').value==0.00">
+                      *
+                      Please Enter Valid Cost
+                    </label>
+                    <label class="text-danger" *ngIf="machineForm.get('Cost').hasError('maxLength')">
+                      *
+                      Maximum value of cost is 99999999.99
+                    </label>
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Description</label></div>
+                  <div class="col-md-3">
+                    <textarea class="form-control" formControlName="Description" maxlength="4000"></textarea>
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Vendor Name</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" formControlName="VendorName" maxlength="30" [typeahead]="vendorsList"
+                      [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name" placeholder=""
+                      type="text" />
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('VendorName').touched && (machineForm.get('VendorName').value=='0' || machineForm.get('VendorName').value==null)">
+                      *
+                      Please Select Vendor Name
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vendor Catalog No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" formControlName="VendorCatelogNo" type="text" placeholder=""
+                      maxlength="30" />
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div *ngIf="ishideMaxWeight==true" class="col-md-3 text-right"><label>Max. Allowed
+                      Weight</label><label class="mandatory">*</label></div>
+                  <div *ngIf="ishideMaxWeight==true" class="col-md-3">
+                    <div class="input-group mb-3">
+                      <div class="input-group">
+                        <input class="form-control" formControlName="MaxAllowedWeight" aria-describedby="basic-addon2"
+                          pattern="^(?:\d*\.\d{1,2}|\d+)$" type="text" placeholder="Weight in Kgs"
+                          [numbersOnly]="999" />
+
+                        <div class="input-group-append">
+                          <span class="input-group-text" class="addon-suffix" id="basic-addon2">Kgs</span>
+                        </div>
+                      </div>
+                    </div>
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('MaxAllowedWeight').touched && (machineForm.get('MaxAllowedWeight').value=='' || machineForm.get('MaxAllowedWeight').value==null)">
+                      *
+                      Please Enter maximum allowed weight
+                    </label>
+                    <label class="text-danger"
+                      *ngIf="machineForm.get('MaxAllowedWeight').touched && (machineForm.get('MaxAllowedWeight').value==0)">
+                      *
+                      Maximum Allowed Weight cannot be 0
+                    </label>
+                    <!-- <label class="text-danger"
+                           *ngIf="machineForm.get('MaxAllowedWeight').touched && machineForm.get('MaxAllowedWeight').hasError('pattern') && machineForm.get('MaxAllowedWeight').value!=null ||machineForm.get('MaxAllowedWeight').value==0 || machineForm.get('MaxAllowedWeight').value==0.00">
+                      *
+                      Please Enter valid maximum allowed weight
+                    </label> -->
+                    <label class="text-danger" *ngIf="machineForm.get('MaxAllowedWeight').hasError('maxLength')">
+                      *
+                      Maximum value of weight is 999
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>IFU</label></div>
+
+                  <div class="col-md-3">
+                    <label class="radio-inline">
+                      <input (change)="changeIFU($event.target.value)" type="radio" id="urlval" value="1" name="IFUType"
+                        formControlName="IFUType">URL
+                    </label>
+                    <label class="radio-inline">
+                      <input (change)="changeIFU($event.target.value)" type="radio" id="fileval" value="2"
+                        name="IFUType" formControlName="IFUType">File
+                    </label>
+                    <div *ngIf="machineForm.get('IFUType').value==1">
+                      <input class="form-control" type="text" placeholder="" formControlName="OneSourceIFUURL"
+                        maxlength="250" />
+                      <!-- OneSourceIFUURL {{machineForm.get('OneSourceIFUURL').value}} -->
+                      <!-- <a *ngIf="machineForm.get('OneSourceIFUURL').value != null || machineForm.get('OneSourceIFUURL').value != '' " style="text-decoration:underline" href="fileURL" target="_blank" >{{fileURL}}</a> -->
+                      <a *ngIf="fileURLl" style="text-decoration:underline; cursor: pointer; word-break: break-all;"
+                        (click)="downloadifuurl(fileURLl)">{{fileURLl}}</a>
+                    </div>
+                    <div *ngIf="machineForm.get('IFUType').value==2">
+                      <input class="w-100" *ngIf="cansubmit==true" [disabled]="cansubmit==false" type="file"
+                        (change)="upload($event)" #ifufilemachine>
+                      <a *ngIf="fileURL!=null" style="text-decoration:underline; word-break: break-all; "
+                        (click)="downloadFileDoc(fileURL)">{{ifuuFileName}}</a>
+                    </div>
+
+                    <div class="text-danger" *ngIf="fileErrorMessage">
+                      <label>{{fileErrorMessage}}</label>
+                    </div>
+                    <!-- <a href="assets/file">Download here</a> -->
+                    <!-- <input class="form-control" type="text" placeholder="" formControlName="OneSourceIFUURL"
+                           maxlength="250" /> -->
+                  </div>
+                </div>
+              </div>
+
+              <!----bfhjgewhfjew-->
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Machine File Upload</label></div>
+                <div class="col-md-3">
+                  <div class="input-group mb-3">
+                    <div class="input-group">
+                      <!-- <input class="form-control" formControlName="MaxAllowedWeight" aria-describedby="basic-addon2"
+                   pattern="^(?:\d*\.\d{1,2}|\d+)$" type="text" placeholder="Weight in grams"
+                   [numbersOnly]="99999999.99" /> -->
+                      <a [class.disabledlink]="cansubmit==false" class="btn_light" (click)="TakePicture()">Upload
+                        Picture</a>
+
+                      <!-- <div class="input-group-append">
+                  <span class="input-group-text" class="addon-suffix" id="basic-addon2">Grams</span>
+                </div> -->
+                    </div>
+                  </div>
+                  <!-- <label class="text-danger"
+                   *ngIf="machineForm.get('MaxAllowedWeight').touched && (machineForm.get('MaxAllowedWeight').value=='' || machineForm.get('MaxAllowedWeight').value==null)">
+              *
+              Please Enter maximum allowed weight
+            </label>
+            <label class="text-danger"
+                   *ngIf="machineForm.get('MaxAllowedWeight').touched && (machineForm.get('MaxAllowedWeight').value==0)">
+              *
+              Maximum Allowed Weight cannot be 0
+            </label>
+            <label class="text-danger"
+                   *ngIf="machineForm.get('MaxAllowedWeight').touched && machineForm.get('MaxAllowedWeight').hasError('pattern') && machineForm.get('MaxAllowedWeight').value!=null ||machineForm.get('MaxAllowedWeight').value==0 || machineForm.get('MaxAllowedWeight').value==0.00">
+              *
+              Please Enter valid maximum allowed weight
+            </label>
+            <label class="text-danger"
+                   *ngIf="machineForm.get('MaxAllowedWeight').hasError('maxLength')">
+              *
+              Maximum value of weight is 99999999.99
+            </label> -->
+                </div>
+                <div class="col-md-3">
+                  <!-- <img src="../../../../../assets/images/add_image1.png" alt="Italian Trulli"> -->
+                  <div *ngIf="imgurl">
+
+                    <div class="uploaded_image_in">
+                      <img src="{{imgurl}}" alt="" class="img-responsive" />
+                      <span class="remove-icon" (click)="RemoveImage()" [class.disabledlink]="cansubmit==false"
+                        *ngIf="imgurl != 'assets/images/upload-files.png'">
+                        <i class="fa fa-close"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <!-- progammer cycle for view mode -->
+              <div class="mb-4" *ngIf="isHideCycleSection==true && cycleList?.length>0">
+                <div class="example-container d-block m-0">
+                  <div class="programable-cycle-container viewmode-cycle">
+                    <fieldset class="border borderlogin rounded-3 p-3">
+                      <div class="inner-fieldset">
+                        <legend class="float-none w-auto px-3">Programable Cycle</legend>
+                        <div class="form-row programeblecycle" *ngFor="let programblecycle of cycleList; let i=index">
+                          <div class="row">
+                            <div class="fields-group col-md-3">
+                              <p class="mb-1" for="Cycle" *ngIf="i===0"><strong>Cycle #:</strong></p>
+                              <span>{{programblecycle.cycle}}</span>
+                            </div>
+                            <div class="fields-group col-md-3">
+                              <p class="mb-1" for="cycleName" *ngIf="i===0"><strong>Cycle Name:</strong></p>
+                              <span>{{programblecycle.cycleName}}</span>
+                              <!-- <input type="text" class="form-control" id="cycleName_{{ i }}" formControlName="cycleName"> -->
+                            </div>
+                            <div class="fields-group col-md-2">
+                              <p class="mb-1" for="cycleTime" *ngIf="i===0"><strong>Cycle Time(Minutes):</strong>
+                              </p>
+                              <span>{{programblecycle.cycleTime}}</span>
+                            </div>
+                            <div class="fields-group col-md-4">
+                              <p class="mb-1" *ngIf="i===0"><strong>Print Barcode:</strong></p>
+                              <app-barcode *ngIf="programblecycle.barCode!=null && programblecycle.barCode!=''"
+                                [barcode]="programblecycle.barCode" [specification]=""
+                                [printername]="printername"></app-barcode>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+
+              <!-- end programmer cycle end for view mode -->
+
+              <!-- progammer cycle -->
+
+              <div class="mb-4" *ngIf="((machinetypeid==1 || machinetypeid==3) && isHideCycleSection==false)">
+                <div class="example-container d-block m-0">
+                  <div class="programable-cycle-container" formArrayName="cyclelist">
+                    <fieldset class="border borderlogin rounded-3 p-3">
+                      <div class="inner-fieldset">
+                        <legend class="float-none w-auto px-3">Programable Cycle</legend>
+                        <div [formGroupName]="i"
+                          *ngFor="let programblecycle of programablecyclelists.controls; let i=index">
+                          <div class="">
+                            <div class="form-row programeblecycle">
+                              <div class="fields-box">
+                                <div class="form-group">
+                                  <label for="Cycle">Cycle #</label><label class="mandatory">*</label>
+                                  <input style="display: none;" type="hidden" id="cycleId-{{ i }}" value="i"
+                                    formControlName="cycleId">
+                                  <input [readonly]="programblecycle.get('cycleId').value>0" type="text"
+                                    class="form-control" id="Cycle_{{ i }}" formControlName="cycle" maxlength="50"
+                                    (focus)="onKeypressEvent()">
+                                  <br /><br />
+                                  <div class="text-danger cycleval"
+                                    *ngIf="issubmitted && programablecyclelists.controls[i].get('cycle')?.hasError('required')">
+                                    Please enter cycle #.
+                                  </div>
+                                </div>
+
+                                <div class="form-group">
+                                  <label for="cycleName">Cycle Name</label><label class="mandatory">*</label>
+                                  <input type="text" class="form-control" id="cycleName_{{ i }}"
+                                    formControlName="cycleName" maxlength="50">
+                                  <br /><br />
+                                  <div class="text-danger cyclevalname"
+                                    *ngIf="issubmitted && programablecyclelists.controls[i].get('cycleName')?.hasError('required')">
+                                    Please enter cycle name.
+                                  </div>
+
+
+                                </div>
+                                <div class="form-group">
+                                  <label for="cycleTime">Cycle Time(in minutes)</label><label
+                                    class="mandatory">*</label>
+                                  <input type="text" pattern="^[0-9]*$" [numbersOnly]="99999999999999999999999999999"
+                                    class="form-control" id="cycleTime_{{ i }}" formControlName="cycleTime"
+                                    maxlength="50">
+                                  <br /><br />
+                                  <div class="text-danger cyclevaltime"
+                                    *ngIf="issubmitted && programablecyclelists.controls[i].get('cycleTime')?.hasError('required')">
+                                    Please enter cycle time.
+                                  </div>
+                                </div>
+                                <div class="fields-action-btn">
+                                  <div class="deleteBtn" *ngIf="programablecyclelists.controls.length > 0"
+                                    (click)="deleteprogramablecycle(i)">
+                                    <i class="fa fa-trash"></i>
+                                  </div>
+                                  <span class="mataddicon m-0"
+                                    *ngIf="(programablecyclelists.controls.length ==  (i+1))">
+                                    <span (click)="addProgrambleCycle()"><i class="fa fa-plus"></i></span>
+                                  </span>
+                                  <span class="mataddicon m-0" *ngIf="(programablecyclelists.controls.length ==  0)">
+                                    <span (click)="addProgrambleCycle()"><i class="fa fa-plus"></i></span>
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <span class="mataddicon m-0 defauluplus" *ngIf="(programablecyclelists.controls.length ==  0)">
+                          <span (click)="addProgrambleCycle()"><i class="fa fa-plus"></i></span>
+                        </span>
+                        <div class="redtxt duplicatevalue" *ngIf="duplicateerrormessage">{{duplicateerrormessage}}</div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+              </div>
+
+              <!-- end programmer cycle end -->
+
+
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4" *ngIf="machineId =='' || machineId==null">
+          <div class="col-sm-12 maintenance_form">
+            <div class="card">
+              <div class="card-header">
+                Maintenance Schedules
+              </div>
+              <div class="card-body">
+                <!-- <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Last Date Of Maintainace</label></div>
+            <div class="col-md-3"><input type="text" formControlName="LastPPMDate" placeholder=""
+                [bsConfig]="bsdatepickerConfig" [maxDate]="maxLastDate" #dp2="bsDatepicker" autocomplete="off"
+                bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <label class="text-danger"
+                *ngIf="machineForm.get('LastPPMDate').touched && machineForm.get('LastPPMDate').invalid">*Please
+                Enter Last Maintenance Date</label>
+
+            </div>
+          </div> -->
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Next Date Of Maintenance</label></div>
+                  <div class="col-md-3">
+                    <input type="text" class="form-control" formControlName="NextPPMDate" placeholder=""
+                      [bsConfig]="bsdatepickerConfig1" #dp3="bsDatepicker" [minDate]="minPPMDate" autocomplete="off"
+                      bsDatepicker /><span class="calendar_icon">
+                      <i class="fa fa-calendar"></i>
+                    </span>
+                    <!-- <label class="text-danger"
+                           *ngIf="machineForm.get('NextPPMDate').touched && machineForm.get('NextPPMDate').invalid">
+                      * Please
+                      Enter Next Maintenance Date
+                    </label> -->
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Reminder Interval</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-3">
+                      <div class="input-group">
+                        <input class="form-control" type="text" pattern="^[0-9]*$" [numbersOnly]="120"
+                          formControlName="PPMReminderInterval" placeholder="No. of days" />
+                        <div class="input-group-append">
+                          <span class="input-group-text" class="addon-suffix" id="basic-addon2">Days</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!-- <label class="text-danger"
+                           *ngIf="( !machineForm.get('PPMReminderInterval').hasError('maxLength') )&&  (machineForm.get('PPMReminderInterval').touched && ( machineForm.get('PPMReminderInterval').value==0 || machineForm.get('PPMReminderInterval').value=='' || machineForm.get('PPMReminderInterval').value==null))">
+                      *
+                      Please Provide Valid Remainder Interval
+                    </label> -->
+                    <label class="text-danger" *ngIf="(machineForm.get('PPMReminderInterval').hasError('maxLength'))">
+                      *
+                      Maximum limit of Remainder Interval is 120 days
+                    </label>
+
+                  </div>
+                </div>
+                <!-- <div class="row mb-4">
+            <div class="col-md-3 text-right"><label>Upload Document</label></div>
+            <div class="col-md-3">
+              <div class="ppm_upload">
+                <input type="file" #file (change)="onFileChange($event)" />
+                <a href="#">upload File</a>
+              </div>
+            </div>
+          </div> -->
+                <!-- <div class="row mb-4 ">
+            <div class="col-md-3 text-right"><label>PPM Notes</label></div>
+            <div class="col-md-3"><textarea formControlName="PPMNotes" maxlength="4000"></textarea>
+              <label class="text-danger"
+                *ngIf="machineForm.get('PPMNotes').touched && machineForm.get('PPMNotes').invalid">* Please Provide
+                Machine Maintenance Notes</label>
+
+            </div>
+          </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+        <div>
+          <app-inventory-file-uploader *ngIf="machineId !='' && machineId!=null" [typeid]="1" [entityid]="machineId">
+          </app-inventory-file-uploader>
+        </div>
+        <div class="row mb-4" *ngIf="machineId !='' && machineId!=null">
+          <div class="col-sm-12 maintenance_form">
+            <div class="card">
+              <div class="card-header">
+                Maintenance Schedules
+              </div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Reminder Interval</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-3">
+                      <div class="input-group">
+                        <input class="form-control" type="text" pattern="^[0-9]*$" [numbersOnly]="120"
+                          formControlName="PPMReminderInterval" maxlength="30" />
+                        <div class="input-group-append">
+                          <span class="input-group-text" class="addon-suffix" id="basic-addon2">Days</span>
+                        </div>
+                        <!-- <label class="text-danger"
+                               *ngIf="(!machineForm.get('PPMReminderInterval').hasError('maxLength')) && (machineForm.get('PPMReminderInterval').touched  && (machineForm.get('PPMReminderInterval').value==0 || machineForm.get('PPMReminderInterval').value=='' || machineForm.get('PPMReminderInterval').value==null))">
+                          *
+                          Please Provide Valid Remainder Interval
+                        </label> -->
+                        <label class="text-danger"
+                          *ngIf="(machineForm.get('PPMReminderInterval').hasError('maxLength'))">
+                          *
+                          Maximum limit of Remainder Interval is 120 days
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-6" *ngIf="cansubmit">
+                    <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+                    <div class="row">
+                      <div class="col-md-6 text-right">
+                        <button (click)="openModalWithComponent()" class="btn_light"
+                          [class.disabledlink]="cansubmit==false">
+                          Add
+                          New Schedule
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row">
+                  <div class="col-12">
+                    <div class="table-responsive">
+                      <table class="table">
+                        <thead>
+
+                          <tr>
+
+                            <td>
+                              Last Date Of Maintenance
+                            </td>
+                            <td>
+                              PPM Scheduled Date
+                            </td>
+                            <td>
+                              Date of PPM Conducted
+                            </td>
+                            <td>
+                              Maintenance Note
+                            </td>
+                            <td>
+                              Maintenance Doc
+                            </td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let machinemaist of maintenanceList">
+                            <!-- <td>
+                              <a (click)="openModalWithEditComponent(machinemaist.id)">{{machinemaist.serialNo}}</a>
+                            </td> -->
+                            <td>
+                              <label *ngIf="machinemaist.isFirstSchedule==false">
+                                <a (click)="openModalWithEditComponent(machinemaist.id)">
+                                  {{machinemaist.lastPpmdate | date: homeService.SystemDateFormats.longDateFormatClient
+                                  }}
+                                </a>
+                              </label>
+                              <label *ngIf="machinemaist.isFirstSchedule==true">
+                                <a (click)="openModalWithEditComponent(machinemaist.id)"> First Maintenance Schedule</a>
+
+                              </label>
+                            </td>
+                            <td>
+                              {{machinemaist.nextPpmdate | date:homeService.SystemDateFormats.clientShortDateFormat}}
+                            </td>
+                            <td>
+                              {{machinemaist.ppmConductedDate |
+                              date:homeService.SystemDateFormats.clientShortDateFormat}}
+                            </td>
+                            <td>{{machinemaist.ppmnotes }}</td>
+                            <td>
+                              <a (click)="downloadFile(machinemaist.maintenanceDoc)">{{machinemaist.maintenanceDoc
+                                }}</a>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 text-right">
+
+            <div class="page_form_btn" style="display:inline-block;">
+              <ng-container *ngIf="!btnHide">
+                <button *ngIf="(machineId !='' && machineId!=null && UserPermisionButton?.isEdit)" class="page_btn"
+                  type="button" (click)="EditMode()">
+                  <i class="fa fa-pen"></i>
+                  Edit
+                </button></ng-container>
+              <button class="page_btn" type="button" (click)="Cancel()">
+                <i class="fa fa-times"></i>
+                Cancel
+              </button>
+              <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+              <button class="page_btn" *ngIf="(UserPermisionButton?.isEdit  || UserPermisionButton?.isCreate)"
+                type="submit" (click)="Save()" [disabled]="cansubmit==false">
+                <i class="fa fa-save"></i> Save
+              </button>
+
+            </div>
+            <!-- isDiscard -->
+            <div class="page_form_btn" style="display:inline-block;"
+              *ngIf="(UserPermisionButton?.isDiscard !=null && UserPermisionButton?.isDiscard)">
+
+              <button [disabled]="cansubmit==false" class="page_btn" type="button"
+                *ngIf="machineId !='' && machineId!=null" (click)="DeleteConfirm()">
+                <i class="fa fa-trash"></i> Discard
+              </button>
+            </div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </form>
+  </div>
+</div>
+<div class="modal fade " tabindex="-1" role="dialog" id="deleteconfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Discard Machine</h3>
+      </div>
+      <div class="modal-body">
+        <P>Are you sure you want to discard this machine ?</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="delete()">Yes</button>
+          <button class="page_btn" type="button" data-dismiss="modal">NO</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

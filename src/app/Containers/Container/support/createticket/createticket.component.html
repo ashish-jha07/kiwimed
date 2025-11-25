@@ -1,0 +1,176 @@
+<div class="con_box">
+  <div class="">
+    <form [formGroup]="createTicketForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header">
+                Raise Ticket
+              </div>
+              <div class="card-body">
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right" *ngIf="ticketId !='' && ticketId!=null"><label>Ticket ID</label>
+                  </div>
+                  <div class="col-md-3" *ngIf="ticketId !='' && ticketId!=null"><span>{{ticketId}}</span></div>
+                  <div class="col-md-3 text-right">
+                    <label>Title</label>
+                  </div>
+                  <div class="col-md-3">
+                    <input class="form-control" maxlength="30" placeholder="Enter Title" formControlName="title"
+                      id="ticket" type="text" />
+                    <label class="text-danger"
+                      *ngIf="createTicketForm.get('title').touched && (createTicketForm.get('title').value==null || createTicketForm.get('title').value.trim()=='')">
+                      Please Enter Title
+                    </label>
+                    <!-- <label class="text-danger"
+                         *ngIf="ticketerrormessage!=null && ticketgerrormessage!=''">{{ticketerrormessage}}</label> -->
+                  </div>
+                </div>
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Name</label>
+                  </div>
+                  <div class="col-md-3">
+                    <input class="form-control" maxlength="30" placeholder="Enter Your Name"
+                      formControlName="requesterName" id="ticket" type="text" />
+                    <label class="text-danger"
+                      *ngIf="createTicketForm.get('requesterName').touched && (createTicketForm.get('requesterName').value==null || createTicketForm.get('requesterName').value.trim()=='')">
+                      Please Enter Your Name
+                    </label>
+                    <!-- <label class="text-danger"
+                         *ngIf="ticketerrormessage!=null && ticketgerrormessage!=''">{{ticketerrormessage}}</label> -->
+                  </div>
+
+                  <div class="col-md-3 text-right">
+                    <label>Email</label>
+                  </div>
+                  <div class="col-md-3">
+                    <input class="form-control" maxlength="30" placeholder="Enter Your Email"
+                      formControlName="requesterEmail" type="text" />
+                    <label class="text-danger"
+                      *ngIf="createTicketForm.get('requesterEmail').touched && (createTicketForm.get('requesterEmail').value==null || createTicketForm.get('requesterEmail').value.trim()=='')">
+                      Please Enter Email
+                    </label>
+                    <!-- <label class="text-danger"
+                         *ngIf="ticketerrormessage!=null && ticketgerrormessage!=''">{{ticketerrormessage}}</label> -->
+                  </div>
+                </div>
+
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Ticket Type</label>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="ticketTypeId">
+                      <option value=null selected>Select the Issue Type </option>
+                      <option *ngFor="let type of TicketTypes" value="{{type.id}}">{{type.name}}</option>-->
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="createTicketForm.get('ticketTypeId').touched && (createTicketForm.get('ticketTypeId').value==null || createTicketForm.get('ticketTypeId').value.trim()=='') ">
+                      Please select Type
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <label>Ticket Priority</label>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="ticketPriority">
+                      <option value="3">Low</option>
+                      <option value="2">Medium</option>
+                      <option value="1">High</option>
+                    </select>
+
+                  </div>
+                </div>
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Department</label>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="departmentId">
+                      <option value=null selected>Select Department</option>
+                      <option *ngFor="let department of DepartmentList" value="{{department.id}}">{{department.name}}
+                      </option>-->
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="createTicketForm.get('departmentId').touched && (createTicketForm.get('departmentId').value==null || createTicketForm.get('departmentId').value.trim()=='') ">
+                      Please select Department
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <label>Description </label>
+                  </div>
+                  <div class="col-md-3">
+                    <textarea class="form-control" formControlName="description" maxlength="4000"></textarea>
+                  </div>
+                </div>
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <div class="ppm_upload">
+                      <input class="form-control" type="file" #file (change)="OnFileSelect()"
+                        accept=".jpg,.png,.doc,.docx,.pdf" multiple />
+                      <a href="#" class="page_btn">upload File</a>
+                    </div>
+                  </div>
+                  <div class="col-md-3 uploaded_images">
+                    <div class="uploaded_image_table">
+                      <!--<div class="uploaded_image" *ngFor="let file of SelectedFiles">
+          <div *ngIf="file.fileurl!=null && file.fileurl!=''">
+            <div class="uploaded_image_in">
+              <img [src]="file.fileurl" alt="" /> <span class="del_image" (click)="removeFile(file)">X</span>
+            </div>
+          </div>
+        </div>-->
+                      <div class="col-sm-4" *ngIf="SelectedFiles.length>0">
+                        <table class="table table-bordered">
+                          <tbody>
+                            <ng-container *ngFor="let file of SelectedFiles; let i=index">
+                              <tr>
+                                <td width="10%"><strong> {{i+1}}.</strong></td>
+                                <td>{{file.name}}</td>
+                                <td width="10%"><span class="delete-attachment del_image"
+                                    (click)="removeFile(file)">X</span></td>
+                              </tr>
+                            </ng-container>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+
+
+        <div class="row mt-3">
+          <div class="col-md-12 text-right">
+            <div class="page_form_btn">
+              <button class="page_btn" type="button" routerLink="/private/ticketlist"><i class="fa fa-times"></i>
+                Cancel</button>
+              <button class="page_btn" type="submit" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+.right_view_image {
+    text-align: center;
+}
+.right_view_image img {
+    max-height: 180px;
+}

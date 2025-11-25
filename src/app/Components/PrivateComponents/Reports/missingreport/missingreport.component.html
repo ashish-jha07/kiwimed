@@ -1,0 +1,92 @@
+<div class="con_box con_border mb-0">
+  <h3>Missing Instrument Report</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="MissingReportForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="from" class="form-control"
+                       #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+            <!-- UserPermisionButton?.isExport -->
+            <div class="col-md-2">
+              <input type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="to" class="form-control"
+                      #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span>
+            </div>
+            <div class="col-md-2">
+              <select formControlName="status" class="form-control">
+                <option value="0">Select Status</option>
+                <option value="2">Found</option>
+                <option value="1">Missing</option>
+                <!-- <option *ngFor="let status of statusList" value="{{status.id}}">{{status.name}}</option> -->
+              </select>
+            </div>
+            <div class="col-md-2">
+              <input type="text" placeholder="Instrument Barcode" formControlName="search" maxlength="30" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="missingdetaillist.length>0 && UserPermisionButton.isExport" [pdfUrl]="pdfUrl" filename="MissingReport" [url]="downloadUrl"></app-file-export>
+            </div>
+
+          </div>
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <!-- <td align="left">Set Barcode</td> -->
+                <td>Missing Id</td>
+                <td>Item name</td>
+                <td>Cost </td>
+                <td>Missing Since</td>
+                <td>Missing Location</td>
+                <td>Reported By</td>
+                <td class="bar-col-3">Status</td>
+                <td>Found On</td>
+                <td>Found Location</td>
+                <td>Found By</td>
+
+              </tr>
+            </thead>
+            <tbody *ngIf="missingdetaillist.length>0">
+              <tr *ngFor="let missing of missingdetaillist let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td>{{missing.barcode}}</td>
+                <td>{{missing.itemName}}</td>
+                <td>{{missing.cost}}</td>
+                <td>{{missing.missingSince | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{missing.missingLocation}}</td>
+                <td>{{missing.reportedBy}}</td>
+                <td class="bar-col-3">{{missing.status}}</td>
+                <td>{{missing.foundOn | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{missing.foundLocation}}</td>
+                <td>{{missing.foundBy}}</td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="missingdetaillist.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

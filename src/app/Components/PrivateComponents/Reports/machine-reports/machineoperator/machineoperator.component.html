@@ -1,0 +1,133 @@
+<div class="con_box con_border mb-0" *ngIf="selectedId!=null">
+  <h3>Serialized Machine- Lot Number Report</h3>
+</div>
+<div class="con_box con_border mb-0" *ngIf="Name!=null">
+  <h3>Serialized Operator-Lot Number Report</h3>
+</div>
+<div class="con_box con_border mb-0" *ngIf="Name==null && selectedId==null">
+  <h3>Serialized Lot Number Report</h3>
+</div>
+<div class="con_box ">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in p-0">
+      <div class="damaged_search">
+        <form [formGroup]="machineoperatorform" class="search-form-details">
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="from" class="form-control"
+                      #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+            <div class="col-md-2">
+              <input type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" class="form-control"
+                     formControlName="to" #dp1="bsDatepicker" autocomplete="off"
+                     bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span>
+            </div>
+            <div class="col-md-2">
+              <select formControlName="id" class="form-control">
+                <option value="0">Machine Barcode</option>
+                <option *ngFor="let machine of machinelist" value="{{machine.id}}">{{machine.barCode}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select formControlName="operatorid" class="form-control">
+                <option value="0">Select Operator</option>
+                <option *ngFor="let operator of operatorlist" value="{{operator.id}}">{{operator.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="machineoperatorlist.length>0" [pdfUrl]="pdfUrl" filename="{{reportname}}"
+                               [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+
+          <div *ngIf="machineoperatorHeadlist!=null && machineoperatorlist.length>0">
+            <div *ngIf="selectedId!=null">
+              <div class="row mt-3">
+                <div class="col-md-4"><label>Machine Barcode : </label> <span> {{machineoperatorHeadlist.machineBarcode}}</span></div>
+                <div class="col-md-4"><label>Machine Name : </label> <span> {{machineoperatorHeadlist.machineName}}</span></div>
+                <div class="col-md-4"><label>Machine Specification : </label> <span> {{machineoperatorHeadlist.machineSpecification}}</span></div>
+              </div>
+            </div>
+            <div *ngIf="Name!=null">
+              <div class="row mt-3">
+                <div class="col-md-3"><label>Operator Name : </label><span>{{machineoperatorHeadlist.operatorName}}</span></div>
+                <div class="col-md-3"><label>Operator Barcode : </label> <span>{{machineoperatorHeadlist.operatorBarcode}}</span></div>
+                <div class="col-md-3"><label>Designation : </label> <span>{{machineoperatorHeadlist.designation}}</span></div>
+                <div class="col-md-3"><label>Operator Role : </label> <span>{{machineoperatorHeadlist.operatorRole}}</span></div>
+              </div>
+            </div>
+            <!-- <div class="page_form_btn" >
+                <button  class="page_btn" (click)="Back()">Back</button>
+              </div> -->
+          </div>
+        </form>
+      </div>
+      <div class="table-responsive  fixed-table">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="center">
+                S.No.
+              </td>
+              <td>
+                Lot Number
+              </td>
+              <td class="bar-col-1">
+                Machine Barcode
+              </td>
+              <td class="bar-col-1">
+                Sterilization Cycle Id
+              </td>
+              <td>
+                Sterilized On
+              </td>
+              <td>
+                Packaged On
+              </td>
+              <td>
+                Operator Name
+              </td>
+              <td>
+                Result
+              </td>
+            </tr>
+          </thead>
+          <tbody *ngIf="machineoperatorlist.length>0">
+            <tr *ngFor="let machine of machineoperatorlist let i=index">
+              <ng-container>
+                <td style="text-align: center">{{i+1}}</td>
+                <td>
+                  <a style="cursor:pointer"
+                     (click)="GoToMachineLotNumber(machine.lotNumber,machine.sterilizedOn)">{{machine.lotNumber}}</a>
+                </td>
+                <td class="bar-col-1">{{machine.machineBarcode}}</td>
+                <td class="bar-col-1">
+                  <a style="cursor:pointer"
+                     (click)="GoToSteriliazationProcess(machine.steriliazationProcess)">{{machine.steriliazationProcess}}</a>
+                </td>
+                <td>{{machine.sterilizedOn  | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{machine.packagedOn  | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>
+                  <a style="cursor:pointer"
+                     (click)="GetOperatordetail(machine.operatorId)">{{machine.operatorName}}</a>
+                </td>
+                <td><a *ngIf="machine.resultImage" title="Click to view result" (click)="showResult(machine.resultImage,machine.resultType,machine.lotNumber)">{{machine.resultStatus}}</a> <span *ngIf="!machine.resultImage">{{machine.resultStatus}}</span></td>
+              </ng-container>
+            </tr>
+          </tbody>
+          <tbody *ngIf="machineoperatorlist.length==0">
+            <tr>
+              <td colspan="8">
+                <p class="data-not-found"><b>No Record Found</b> </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

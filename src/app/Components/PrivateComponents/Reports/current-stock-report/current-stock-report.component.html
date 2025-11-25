@@ -1,0 +1,87 @@
+<div class="con_box con_border mb-0">
+  <h3>Current Stock Reports</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="CurrentStockForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-3">
+              <input type="text" placeholder="Search " maxlength="30" formControlName="search" class="form-control" />
+            </div>
+            <div class="col-3">
+              <select formControlName="location" class="form-control">
+                <option value='0'>Location</option>
+                <option *ngFor="let location of Locations" value="{{location.id}}">
+                  {{location.name}}
+                </option>
+              </select>
+            </div>
+            <div class="col-3">
+              <select formControlName="status" class="form-control">
+                <option value='0'>Status</option>
+                <option *ngFor="let status of statuslist" value="{{status.id}}">
+                  {{status.name}}
+                </option>
+
+              </select>
+            </div>
+            <div class="col-3">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="currentStockList.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="CurrentStockReport" [url]="downloadUrl"></app-file-export>
+            </div>
+
+          </div>
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="currentStockList.length>0">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <td>Item Id</td>
+                <td>Item name</td>
+                <td>Specification </td>
+                <td>Current Location</td>
+                <td>Item Department</td>
+                <td>Item Cost</td>
+                <td>Expiry Value</td>
+                <td>Item Status</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="currentStockList.length>0">
+              <tr *ngFor="let purchase of currentStockList let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td><a style="cursor:pointer" [routerLink]="['/private/singleinstrumentreport']" [queryParams]="{itembarcode: purchase.barCode}">{{purchase.barCode}}</a></td>
+                <td>{{purchase.itemName}}</td>
+                <td>{{purchase.specification}}</td>
+                <td>{{purchase.location}}</td>
+                <td>{{purchase.department}}</td>
+                <td>{{purchase.cost}}</td>
+                <td>{{purchase.expiryValue}}</td>
+                <td>{{purchase.itemStatus}}</td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="currentStockList.length==0">
+              <tr>
+                <td colspan="9">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="currentStockList.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

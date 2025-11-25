@@ -1,0 +1,95 @@
+
+    <div class="modal-content">
+     
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()" ><span aria-hidden="true">&times;</span></button>
+  <h3>Edit Schedule</h3>
+</div>
+<div class="modal-body" [formGroup]="MaintenanceEditForm">
+  
+        <!-- <div class="operator_form">
+          <div class="">
+              <div class="module_form_label"><label>Last Date Of Maintenance</label></div>
+              <div class="module_form_feild"><input readonly style="border: none" type="text" formControlName="LastPPMDate" 
+                #datePicker (onHidden)="onValueChange()"  />
+                <label class="text-danger" *ngIf="MaintenanceEditForm.get('LastPPMDate').touched && (MaintenanceEditForm.get('LastPPMDate').value=='' || MaintenanceEditForm.get('LastPPMDate').value==null)">* Date of maintenance is required</label>
+                
+              </div>
+          </div>
+        </div> -->
+       
+        <div class="operator_form">
+          <input readonly style="border: none;display:none;" type="text" formControlName="LastPPMDate" 
+                #datePicker (onHidden)="onValueChange()"  />
+          <div class="">
+              <div class="module_form_label"><label>Date of Maintenance</label><label class="mandatory">*</label></div>
+              <div class="module_form_feild"><input type="text" (bsValueChange)="onValueChange1($event)" placeholder="" formControlName="PPMConductedDate" [bsConfig]="bsdatepickerConfig" [minDate]="minPPMDate" #dptemptackback="bsDatepicker"  autocomplete="off" bsDatepicker   placeholder="" />
+                <label class="text-danger" *ngIf="MaintenanceEditForm.get('PPMConductedDate').touched && (MaintenanceEditForm.get('PPMConductedDate').value=='' || MaintenanceEditForm.get('PPMConductedDate').value==null)">* Date of Maintaince is required</label>
+                <!-- <label class="text-danger" *ngIf="MaintenanceEditForm.get('PPMConductedDate').touched && (MaintenanceEditForm.get('PPMConductedDate').value=='' || MaintenanceEditForm.get('PPMConductedDate').value==null)">* Date of Maintaince is required</label>               -->
+                <span class="calendar_icon" (click)="dptemptackback.toggle()"><i class="fa fa-calendar"></i></span>
+              </div>
+          </div>
+          </div>
+
+        <!-- <div class="operator_form">
+        <div class="">
+            <div class="module_form_label"><label>Next Schedule Date</label></div>
+            <div class="module_form_feild"><input type="text" (bsValueChange)="onValueChange1($event)" placeholder="" formControlName="NextPPMDate" [bsConfig]="bsdatepickerConfig" [minDate]="minPPMDate" #dptemptackback="bsDatepicker"  autocomplete="off" bsDatepicker   placeholder="" />
+              <label class="text-danger" *ngIf="MaintenanceEditForm.get('NextPPMDate').touched && (MaintenanceEditForm.get('NextPPMDate').value=='' || MaintenanceEditForm.get('NextPPMDate').value==null)">* Next Schedule Date is required</label>              
+              <span class="calendar_icon" (click)="dptemptackback.toggle()"><i class="fa fa-calendar"></i></span>
+            </div>
+        </div>
+        </div> -->
+        <div class="operator_form">
+        <div class="">
+            <div class="module_form_label"><label>Maintenance By</label><label class="mandatory">*</label></div>
+            <div class="module_form_feild">
+                <input formControlName="MaintenanceBy" (change)="OnMaintainedByChange($event.target.value)"
+                [typeahead]="UserList"
+                [(ngModel)]="purchaesdByUser"
+                [typeaheadOptionsLimit]="5"
+                [typeaheadMinLength]="0"
+                typeaheadOptionField="name"
+                (typeaheadOnSelect)="onSelect($event)"
+                placeholder=""
+                type="text">
+                <label class="text-danger" *ngIf="MaintenanceEditForm.get('MaintenanceBy').touched && (MaintenanceEditForm.get('MaintenanceBy').value=='' || MaintenanceEditForm.get('MaintenanceBy').value==null)">* Maintenance By is required</label>
+
+            </div>
+            
+        </div>
+        </div>
+     
+        
+        <div class="operator_form">
+        <div class="">
+            <div class="module_form_label" ><label>Maintenance Note</label><label class="mandatory">*</label></div>
+            <div class="module_form_feild">
+              <textarea class="" formControlName="PPMNotes" maxlength="4000"></textarea>
+              <label class="text-danger" *ngIf="MaintenanceEditForm.get('PPMNotes').touched && (MaintenanceEditForm.get('PPMNotes').value=='' || MaintenanceEditForm.get('PPMNotes').value==null)">* Maintenance Note is required</label>
+            
+            </div>
+        </div>
+        </div>
+        <div class="operator_form">
+            <div class="module_form_label" ><label>Upload Document</label></div>
+            <div class="module_form_feild">
+                <div class="ppm_upload">
+                    <input type="file"   (focus)="FileErrorMessage=null" #file (change)="onFileChange()"/>
+                    <a href="#">upload File</a>
+                </div>
+                <a *ngIf="machinedoc!=null || machinedoc!=''" class="maintaincelink" (click)="downloadFile(machinedoc)">{{machinedoc}}</a>
+            </div>
+           
+            <label class="text-danger" for="" *ngIf="FileErrorMessage!=null && FileErrorMessage!=''">{{FileErrorMessage}}</label>
+
+        </div>
+      </div>  
+      <div class="modal-footer">
+          <div class="modal-footer_in">
+              <button   class="page_btn"  (click)="Cancel()">Cancel</button>
+              <button *ngIf="UserPermisionButton.isEdit"  class="page_btn"  type="submit" (click)="Edit()">Save</button>
+          </div>
+      </div>
+
+      </div>

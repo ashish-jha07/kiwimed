@@ -1,0 +1,4 @@
+.checkbox_field input[type=checkbox]:not(old), .form_field input[type=radio]:not(old){
+    opacity: 0.5 !important;
+    height: 4em !important;
+}

@@ -1,0 +1,95 @@
+<div class="login_section" *ngIf="loginwithbarcode==false">
+  <form [formGroup]="loginFormGroup">
+    <div class="logo"><img src="assets/images/logo.png" alt=""  /></div>
+    <div class="form_box">
+      
+      <input placeholder="Username" type="text" formControlName="Username" (focus)="loginerrormessage=false" />
+      <label class="text-danger"
+             *ngIf="loginFormGroup.get('Username').invalid && loginFormGroup.get('Username').touched">
+        * Username is
+        required
+      </label>
+      <span class="symbol-input100">
+        <i class="fa fa-envelope" aria-hidden="true"></i>
+      </span>
+    </div>
+    <div class="form_box">
+      
+      <input type="password" placeholder="Password" formControlName="Password" (focus)="loginerrormessage=false" />
+      <label class="text-danger"
+             *ngIf="loginFormGroup.get('Password').invalid && loginFormGroup.get('Password').touched">
+        * Password is
+        required
+      </label>
+      <span class="symbol-input100">
+        <i class="fa fa-lock" aria-hidden="true"></i>
+      </span>
+    </div>
+    <div class="form_box">
+      <label class="text-danger" *ngIf="loginerrormessage!=null && loginerrormessage!=''">*
+        {{loginerrormessage}}</label>
+
+    </div>
+    <div class="form_box">
+      <div class="checkbox_field">
+        <input id="checkbox1" type="checkbox" name="checkbox" formControlName="RememberMe">
+        <label for="checkbox1"><span></span> Remember Me </label>
+      </div>
+      <a routerLink="/public/forgotpassword" class="forget">Forgot Password?</a>
+    </div>
+    <div class="form_box">
+      <button (click)="login()" class="blue_btn"><i class="fa fa-sign-in mr-2"></i> Login</button>
+    </div>
+
+    <div class="form_box">
+
+      <button type="button" (click)="Loginwithbarcode()" class="blue_btn bg-inverse"><i class="fa fa-barcode mr-2"></i> Login With Barcode</button>
+    </div>
+    <!-- <div class="form_switch">
+          <label class="switch">
+           <input type="checkbox" checked="">
+           <span class="slider round"></span></label>
+          <p>Login With RFID Card</p>
+         </div> -->
+
+  </form>
+</div>
+<div class="login_section" *ngIf="loginwithbarcode==true" [(formGroup)]="barcodeFormGroup">
+
+  <div class="logo"><img src="assets/images/logo.png" alt="" width="100" /></div>
+  <div class="form_box">
+    <label>SCAN YOUR BARCODE</label>
+
+    <input type="text" formControlName="barcode" (focus)="barcodeerrmessage=false" autocomplete="nope" />
+    <label class="text-danger" style="text-align:right"
+           *ngIf="barcodeFormGroup.get('barcode').invalid && barcodeFormGroup.get('barcode').touched">
+      *Barcode is
+      required
+    </label>
+    <label class="text-danger" style="text-align:left"
+           *ngIf="barcodeerrmessage!=null && barcodeerrmessage!=''">*{{barcodeerrmessage}}</label>
+    <span class="symbol-input100 positiobarcode">
+      <i class="fa fa-barcode" aria-hidden="true"></i>
+    </span>
+  </div>
+  <div class="form_box">
+    <label>PASSWORD</label>
+    <input type="password" formControlName="barcodepassword" (focus)="loginerrormessage=false" autocomplete="new-password" />
+    <label class="text-danger"
+           *ngIf="barcodeFormGroup.get('barcodepassword').invalid && barcodeFormGroup.get('barcodepassword').touched">
+      * Password is
+      required
+    </label>
+    <span class="symbol-input100 positiobarcode">
+      <i class="fa fa-lock" aria-hidden="true"></i>
+    </span>
+  </div>
+  <div class="form_box">
+    <button class="blue_btn barcodepage" (click)="BarcodeLogin()"><i class="fa fa-sign-in mr-2"></i> Login</button>
+    <button class="blue_btn bg-inverse barcodepage" (click)="Loginwithbarcode()"><i class="fa fa-times mr-2"></i> Cancel</button>
+
+  </div>
+
+
+</div>
+<p class="copy">&copy; 2018 INSTrutrack. All rights reserved</p>

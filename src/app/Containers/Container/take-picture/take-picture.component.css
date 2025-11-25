@@ -1,0 +1,29 @@
+.btn-primary
+{
+  font-size:13px;
+  margin-top:5px;
+}
+
+.img-responsive {
+  display: block;
+  /*height: auto;
+  max-width: 100%;*/
+  height: 250px;
+  width: 100%;
+}
+.ppm_upload .page_btn {
+  display: inline-block;
+  font-size: 15px;
+  text-transform: capitalize;
+  color: #fff;
+  background: #006a9a;
+  padding: 5px 20px 5px 20px;
+  border-radius: 5px;
+  border-top: 3px solid #00608c;
+  margin: 0;
+  vertical-align: top;
+}
+.text-danger
+{
+  font-size:14px !important;
+}

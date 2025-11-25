@@ -1,0 +1,260 @@
+<div class="con_box con_border">
+  <h3>System Configuration</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_mid">
+    <h3>Control Point Configuration</h3>
+    <div class="alert alert-danger text-center" *ngIf="isRequiredMsg">
+      <strong>Error!</strong> {{isRequiredMsg}}
+    </div>
+    <div class="alert alert-danger text-center" *ngIf="isDepends === false">
+      <strong>Error!</strong> {{isDependsMessage}}
+    </div>
+    <div class="control_point_box" *ngIf="controlPointList && controlPointList[0]">
+      <div class="control_point_box_in">
+        <div class="step_box">
+          <span>Step 1</span>
+        </div>
+        <div class="step_con_box">
+          <div class="step_con_row">
+            <div class="step_con_col">
+              <span>{{controlPointList[0].name}}</span>
+            </div>
+            <div class="step_con_col">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form #heroForm="ngForm">
+      <div class="control_point_box"
+        *ngFor="let item of controlPointStep; let i=index, let last = last, let first = first">
+        <div class="control_point_box_in">
+          <div class="step_box">
+            <span>Step {{i+2}}</span>
+          </div>
+          <div class="step_con_box">
+            <div class="step_con_row">
+              <div class="step_con_col">
+                <div class="step_con_feild">
+                  <select (change)="onSelect(item,$event, i)" name="{{i}}" [(ngModel)]="item.controlId" #name="ngModel">
+                    <option [value]=null selected>Select</option>
+                    <option [value]="d.id" *ngFor="let d of item.data; let i=index">
+                      {{d.name}}
+                    </option>
+                  </select>
+                  <div class="text-danger" *ngIf="heroForm && heroForm.controls[i] && heroForm.controls[i].invalid">
+                    <span *ngIf="heroForm.controls[i].errors.isDepends">This Field Depends on
+                      {{item.msg}} Please Select !!</span>
+                    <span *ngIf="heroForm.controls[i].errors.isSelect">Please Select Field
+                    </span>
+                  </div>
+                  <div *ngIf="item.flag" class="text-danger">
+                    <span>Please Select Field
+                    </span>
+                  </div>
+                  <span class="select_icon">
+                    <i class="fa fa-angle-down"></i>
+                  </span>
+                </div>
+                <br>
+                <p *ngFor="let data of controlPointList; let i=index">
+                  <span *ngIf="data.id == item.controlId">
+                    <strong>Note: </strong>
+                    {{data.note}}
+                  </span>
+                </p>
+              </div>
+              <div class="step_con_col add_remove_icon">
+                <span class="add_icon" *ngIf="last && item.data.length !== controlPointStep.length"
+                  (click)="item.controlId && addRow(item,i)">
+                  <i class="fa fa-plus"></i>
+                </span>
+                <span class="add_icon remove_button" *ngIf="controlPointStep.length !== 1" (click)="removeRow(i, item)">
+                  <i class="fa fa-minus"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div class="control_point_box" *ngIf="controlPointList && controlPointList[controlPointList.length -1]">
+      <div class="control_point_box_in">
+        <div class="step_box">
+          <span>Step {{controlPointStep.length + 2}}</span>
+        </div>
+        <div class="step_con_box">
+          <div class="step_con_row">
+            <div class="step_con_col">
+              <span>{{controlPointList[controlPointList.length -1].name}}</span>
+            </div>
+            <div class="step_con_col">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <form [formGroup]="systemConfigForm">
+      <div class="sterilization_box box_mid" *ngIf="systemConfigList">
+        <div class="sterilization_box_in">
+          <h3>Hospital Configuration</h3>
+          <div class="row">
+            <div class="col-md-12 operator_form">
+              <div class="sterilization_col">
+                <div class="module_form_label">
+                  <label>Hospital Name</label>
+                </div>
+                <div class="module_form_feild">
+                  <input [readonly]="hideDetails" type="text" placeholder="Enter Hospital Name"
+                    formControlName="hospitalName" [(ngModel)]="systemConfigList.hospitalName" />
+                </div>
+                <div class="text-danger set_bottom"
+                  *ngIf="systemConfigForm.get('hospitalName').hasError('required') && !systemConfigForm.controls.hospitalName.touched">
+                  *Hospital Name Is required
+                </div>
+              </div>
+              <div class="sterilization_col col_full">
+                <label>Hospital Logo</label>
+                <div class="module_form_feild">
+                  <div class="uploaded_image">
+                    <img [src]="imgurl" alt="" width="100px" />
+                  </div>
+                  <ng-container *ngIf="!hideDetails">
+                    <div class="ppm_upload">
+                      <input type="file" #file (change)="OnFileSelect()" accept="image/x-png,image/gif,image/jpeg" />
+                      <a href="#" class="page_btn">Change Logo</a>
+                    </div>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="">
+            <h3>Lot Number Configuration</h3>
+            <div class="row">
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col">
+                  <div class="module_form_label">
+                    <label>Initial Lot Number </label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [readonly]="hideDetails" [(ngModel)]="systemConfigList.initialLotNo"
+                      formControlName="initialLotNo" placeholder="Enter Initial Lot Number" />
+                  </div>
+                  <div class="text-danger text-center"
+                    *ngIf="systemConfigForm.get('initialLotNo').hasError('required') && !systemConfigForm.controls.initialLotNo.touched">
+                    *Initial Lot Number Is required
+                  </div>
+                </div>
+                <div class="sterilization_col col_full">
+                  <div class="module_form_label">
+                    <label>Increment Type</label>
+                  </div>
+                  <ng-container *ngIf="hideDetails; else superAdminData">
+                    <div class="module_form_feild">
+                      <ng-container *ngIf="systemConfigList.lotIncrementType === 1; else elseTemplateData">
+                        <label>Continuous Incremental</label>
+                      </ng-container>
+                      <ng-template #elseTemplateData>
+                        <label>Daily Incremental</label>
+                      </ng-template>
+                    </div>
+                  </ng-container>
+                  <ng-template #superAdminData>
+                    <div class="module_form_feild">
+                      <label>
+                        <input type="radio" value="1" formControlName="lotIncrementType" />
+                        Continuous Incremental
+                      </label>
+                      <label>
+                        <input type="radio" value="2" formControlName="lotIncrementType" />
+                        Daily Incremental
+                      </label>
+                    </div>
+                    <div class="text-danger text-center"
+                      *ngIf="systemConfigForm.get('lotIncrementType').hasError('required') && !systemConfigForm.controls.lotIncrementType.touched">
+                      *Increment Type Is required
+                    </div>
+                  </ng-template>
+                </div>
+              </div>
+            </div>
+          </div>
+          <hr>
+          <div class="">
+            <h3>Printer Configuration</h3>
+            <div class="row">
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col col_full col-half">
+                  <div class="module_form_label">
+                    <label>High Temperature Label Printer</label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [(ngModel)]="systemConfigList.highTempLabelPrinter"
+                      [ngModelOptions]="{standalone: true}" name="highTempLabelPrinter"
+                      placeholder="Enter Printer Configuration" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col col_full col-half">
+                  <div class="module_form_label">
+                    <label>Low Temperature Label Printer</label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [(ngModel)]="systemConfigList.lowTempLabelPrinter"
+                      [ngModelOptions]="{standalone: true}" name="lowTempLabelPrinter"
+                      placeholder="Enter Printer Configuration" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col col_full col-half">
+                  <div class="module_form_label">
+                    <label>High Temperature Barcode Printer</label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [(ngModel)]="systemConfigList.highTempBarcodePrinter"
+                      [ngModelOptions]="{standalone: true}" name="highTempBarcodePrinter"
+                      placeholder="Enter Printer Configuration" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col col_full col-half">
+                  <div class="module_form_label">
+                    <label>Low Temperature Barcode Printer</label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [(ngModel)]="systemConfigList.lowTempBarcodePrinter"
+                      [ngModelOptions]="{standalone: true}" name="lowTempBarcodePrinter"
+                      placeholder="Enter Printer Configuration" />
+                  </div>
+                </div>
+              </div>
+              <div class="col-sm-12 operator_form">
+                <div class="sterilization_col col_full col-half">
+                  <div class="module_form_label">
+                    <label>Countsheet/Report Printer</label>
+                  </div>
+                  <div class="module_form_feild">
+                    <input type="text" [(ngModel)]="systemConfigList.a4Printer" name="a4Printer"
+                      [ngModelOptions]="{standalone: true}" placeholder="Enter Printer Configuration" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-danger">Note: Please type exact name for printer</div>
+        </div>
+      </div>
+      <div class="page_form_btn">
+        <button type="button" class="page_btn" routerLink="/private/home"><i class="fa fa-times"></i> Cancel</button>
+        <button class="page_btn" type="submit" (click)="update(systemConfigForm, controlPointStep)"
+          [disabled]="systemConfigForm.invalid"><i class="fa fa-refresh"></i> Update</button>
+      </div>
+    </form>
+  </div>
+</div>

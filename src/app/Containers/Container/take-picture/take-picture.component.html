@@ -1,0 +1,87 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title">{{header}}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row" *ngIf="errors.length == 0">
+      <div class="col-sm-5">
+        <div>
+
+          <webcam [height]="300" [width]="300" [trigger]="triggerObservable" (imageCapture)="handleImage($event)" *ngIf="showWebcam"
+                  [allowCameraSwitch]="allowCameraSwitch" [switchCamera]="nextWebcamObservable"
+                  [videoOptions]="videoOptions"
+                  [imageQuality]="1"
+                  (cameraSwitched)="cameraWasSwitched($event)"
+                  (initError)="handleInitError($event)"></webcam>
+          <br />
+          <div class="text-center">
+            <button class="btn btn-primary" (click)="triggerSnapshot();">Take A Picture</button>
+          </div>
+          <!--<button class="btn btn-primary" (click)="toggleWebcam();">Toggle Webcam</button>-->
+          <!--<br />
+        <button class="actionBtn" (click)="showNextWebcam(true);" [disabled]="!multipleWebcamsAvailable">Next Webcam</button>
+        <input id="cameraSwitchCheckbox" type="checkbox" [(ngModel)]="allowCameraSwitch"><label for="cameraSwitchCheckbox">Allow Camera Switch</label>
+        <br />
+        DeviceId: <input id="deviceId" type="text" [(ngModel)]="deviceId" style="width: 500px">
+        <button (click)="showNextWebcam(deviceId);">Activate</button>-->
+        </div>
+      </div>
+      <div class="col-sm-2 text-center">
+
+      </div>
+      <div class="col-sm-5" *ngIf="webcamImage">
+        <img [src]="webcamImage.imageAsDataUrl" />
+        <br />
+        <div class="text-center">
+          <button class="btn btn-primary" (click)="SaveImage()">Save</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="errors.length > 0" class="row">
+      <!--<h4>Error :</h4>
+    <ul *ngFor="let error of errors">
+      <li>{{error | json}}</li>
+    </ul>-->
+      <div class="col-md-12">
+        <span class="text-danger text-left">
+          <!-- Please launch your application on secured port. -->
+        </span>
+      </div>
+    </div>
+    <hr />
+    <div class="row">
+
+      <div class="col-sm-10">
+        <div class="ppm_upload">
+          <input type="file" #file (change)="OnFileSelect()" />
+          <a href="#" class="page_btn">Browse Image</a>
+          <span *ngIf="errorMessage" class="text-danger text-left">
+            {{errorMessage}}
+          </span>
+        </div>
+      </div>
+
+      <div class="col-sm-2 text-center"></div>
+
+      <div class="col-sm-5" *ngIf="Files.length>0">
+        <div *ngIf="isImage">
+          <div *ngFor="let file of Files">
+            <div>
+              <img [src]="file.imgUrl" class="img img-responsive" alt="" />
+            </div>
+          </div>
+        </div>
+        <div *ngIf="!isImage" class="p-5 pl-0 pr-0">
+          <span>File preview not available.</span>
+        </div>
+
+        <div class="text-center">
+          <button class="btn btn-primary" (click)="ResponseBack(Files[0])">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

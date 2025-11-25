@@ -1,0 +1,10 @@
+.mandatory{
+    color: red;
+    font-size: 20px;
+}
+.edit_damaged_modal .sterilization_col label{
+    padding: 0px !important;
+}
+.module_form_label{
+    display: flex;
+}

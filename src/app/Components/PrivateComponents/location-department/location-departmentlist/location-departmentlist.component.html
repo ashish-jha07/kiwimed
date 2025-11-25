@@ -1,0 +1,94 @@
+<div class="con_box con_border">
+  <h3>Damaged Item List</h3>
+</div>
+
+  <div class="sterilization_box">
+
+
+    <div class="sterilization_box_in p-0">
+      <div class="">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="page_form pb-0">
+
+              <button type="submit">
+                <!-- <i class="fa fa-search" (click)="OnSearch()"></i> -->
+              </button>
+            </div>
+          </div>
+          <div class="col-md-3">
+            
+          </div>
+		  <div class="col-md-2">
+              
+              
+            </div>
+          <div class="col-md-4">
+            
+            <div class="page_form_btn pb-0 pt-0"  >
+              <!-- <a class="page_btn" (click)="ExportASXL()">Export as CSV</a> -->
+              <!-- <a class="page_btn" routerLink="/private/damagedEntry">Create new</a> -->
+              
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Damaged ID</td>
+              <td >Item ID</td>
+              <td >Item Name</td>
+              <td >Damaged On</td>
+              <!-- <td></td> -->
+              <td >Damage Location</td>
+              <td >Reported By</td>
+              <td >Updated By</td>
+              <td>Status</td>
+              <td>Status Date</td>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- <tr *ngFor="let damaged of damagedList">
+              <td>
+                <a routerLink="/private/editDamaged" (click)="updateDamaged(damaged.id)">{{damaged.damageCode}}</a>
+              </td>
+              <td>{{damaged.itemBarCode}}</td>
+              <td>{{damaged.itemName ? damaged.itemName : 'N/A' }}</td>
+              <td>{{damaged.damagedOn? (damaged.damagedOn | date: homeService.SystemDateFormats.clientShortDateFormat) : 'N/A'}}</td>              
+              <td>{{damaged.damageLocationName}}</td>
+              <td>{{damaged.reportedByName}}</td>
+              <td>{{damaged.updatedBy}}</td>
+              <td>{{damaged.statusName}}</td>
+              <td>{{damaged.statusDate | date: homeService.SystemDateFormats.clientShortDateFormat }}</td>
+            </tr>
+            <tr *ngIf="!damagedList || damagedList.length ==0">
+            <td colspan="8" class="text-center">
+             <strong> No records found matching your search criteria.</strong>
+            </td>
+            </tr> -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="limit"
+        [count]="total"></app-pagination> -->
+        <div class="row">
+          <!-- <div class="col-md-6">
+            <app-pagination (goPage)="goToPage($event)"
+            (goNext)="onNext()"
+            (goPrev)="onPrev()"
+            [pagesToShow]="5"
+            [page]="pageno"
+            [perPage]="limit"
+            [count]="total"></app-pagination>
+          </div> -->
+<div class="col-md-6">
+  <!-- <span style="width: 50%;float: right;">Total Number of Damage Items : {{total}}</span> -->
+</div>
+        </div>
+
+
+    </div>
+  </div>

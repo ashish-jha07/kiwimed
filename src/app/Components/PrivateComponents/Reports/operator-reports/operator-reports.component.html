@@ -1,0 +1,131 @@
+<div class="con_box con_border mb-0">
+  <h3>Operator Reports</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg pt-0">
+
+    <form [formGroup]="OperatorReportForm">
+      <div class="sterilization_box_in pt-0">
+    
+        <div class="damaged_search">
+         
+
+          <div class="row">
+
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="RoleId" (change)="OnOperatorTypeChange()">
+                <option value=''>Select Operator Type</option>
+                <option *ngFor="let operator of operatorTypes" value={{operator.roleId}}>{{operator.roleName}}</option>
+
+              </select>
+
+            </div>
+
+
+
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="DesignationId" (focus)="errmsg=null">
+                <option value=null>Select Designation</option>
+                <option *ngFor="let designation of designations" value="{{designation.designationId}}">{{designation.designation}}</option>
+              </select>
+              <label class="text-danger" *ngIf="errmsg!=null">{{errmsg}}</label>
+
+
+            </div>
+
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="gender">
+                <option value=''>Select Gender</option>
+                <option value='M'>Male</option>
+                <option value='F'>Female</option>
+                <!-- <option *ngFor="let category of categorylist" value="{{category.id}}">
+                  {{category.categoryname}}
+                </option> -->
+              </select>
+
+            </div>
+
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="Status">
+                <option value=''>Select Status</option>
+                <option value='True'>Active</option>
+                <option value='False'>In-Active</option>
+                <!-- <option *ngFor="let status of statuslist" value="{{status.id}}">{{status.name}}</option> -->
+              </select>
+             
+              <!-- <label class="text-danger" *ngIf="instrumentForm.get('Status').touched &&  instrumentForm.get('Status').value==null">*select Status</label> -->
+            </div>
+
+
+            <div class="col-md-2">
+              <input class="form-control" type="text" formControlName="search" maxlength="30"
+                     placeholder="Barcode or Name/Id" />
+            </div>
+
+
+            <div class="col-md-2 pl-0 pr-0">
+              <button href="#" type="submit" (click)="Search()" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2"  (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="OpratorReport" [url]="downloadUrl"></app-file-export>
+
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table"  *ngIf="OperatorReportList.length>0">
+            <thead>
+              <tr>
+                  <td align="center">
+                      S.No.
+                    </td>
+                <td class="bar-col-1">Operator ID</td>
+                <td>Operator Type</td>
+                <td>Name</td>
+                <td>Gender</td>
+                <td>Designation</td>
+                <td>Status</td> 
+                <td >Last Login</td>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let operator of OperatorReportList let i=index">
+                  <td style="text-align: center" >{{i+1}}</td>
+                <td class="bar-col-1"><a (click)="UpdateOperator(operator)">{{operator.barCode}}</a></td>
+                <!-- <td>{{operator.Name}}</td> -->
+                <td>{{operator.operatorType}}</td>
+                <td>{{operator.name }}</td>
+                <td>{{operator.gender}}</td>
+                <td>{{operator.designation}}</td>
+                <td>{{operator.status}}</td>
+                <td >{{operator.lastLogin | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+              </tr>
+
+            </tbody>
+           
+          </table>
+          <span  colspan="12"  *ngIf="OperatorReportList.length==0" class="text-danger text-center" >
+              <b>No Record Found</b>
+            </span>
+        </div>
+        <app-pagination
+        (goPage)="goToPage($event)"
+        (goNext)="onNext()"
+        (goPrev)="onPrev()"
+        [pagesToShow]="5"
+        [page]="pageno"
+        [perPage]="limit"
+        [count]="total"></app-pagination>
+
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

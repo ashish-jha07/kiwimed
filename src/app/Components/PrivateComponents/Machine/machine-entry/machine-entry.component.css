@@ -1,0 +1,230 @@
+.page_btn {
+  margin-left: 10px;
+}
+
+.checkbox_field input[type=checkbox]:not(old),
+.form_field input[type=radio]:not(old) {
+  width: 2em;
+  margin: 0;
+  padding: 0;
+  font-size: 1em;
+  opacity: 1;
+  height: 2em;
+  background: #666666;
+}
+
+.programeblecycle+.programeblecycle {
+  border-top: 1px solid #e0e0e0;
+  padding-top: 10px;
+  margin-top: 10px;
+}
+
+.uploaded_images {
+  overflow-x: auto;
+  padding: 10px 0;
+}
+
+.uploaded_image_table {
+  display: table;
+  width: 100%;
+}
+
+.uploaded_image_table .uploaded_image {
+  float: none;
+  display: table-cell;
+  width: 140px;
+  margin: 0;
+  padding-right: 15px;
+}
+
+.uploaded_image_table .uploaded_image img {
+  max-width: 100% !important;
+  height: 156px !important;
+}
+
+.uploaded_image_in {
+  position: relative;
+  display: inline-block;
+}
+
+.uploaded_image .uploaded_image_in .del_image {
+  position: absolute;
+  right: -8px;
+  top: -8px;
+  background: #006a9a;
+  padding: 0;
+  color: #fff;
+  width: 25px;
+  height: 25px;
+  text-align: center;
+  border-radius: 100%;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.machine-image {
+  max-height: 150px;
+}
+
+.example-container {
+  margin: 10px 50px;
+  display: flex;
+}
+
+.borderlogin {
+  color: black;
+}
+
+.mataddicon {
+  margin-left: 10px;
+}
+
+.programeblecycle label {
+  margin: 10px 7px;
+  white-space: pre;
+}
+
+.mataddicon {
+  margin: 10px 7px;
+}
+
+legend {
+  display: block;
+  position: absolute;
+  top: -13px;
+  background-color: #fff;
+  max-width: 160px;
+  left: 16px;
+  font-weight: 600;
+  padding: 0 10px;
+}
+
+.disabledlink {
+
+  background-color: #eceeef;
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.disabledlink a {
+
+  background-color: #eceeef;
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.programable-cycle-container fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.programable-cycle-container .inner-fieldset {
+  border: 1px solid #c0c0c0;
+  padding: 1em 0.625em 0.75em;
+  position: relative;
+}
+
+.programable-cycle-container .fields-box {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+}
+
+.programable-cycle-container .fields-box .form-group {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.programable-cycle-container .fields-action-btn {
+  width: 50px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.programable-cycle-container .fields-action-btn i {
+  height: 26px;
+  width: 26px;
+}
+
+.viewmode-cycle .part1 {
+  width: 12%;
+}
+
+.viewmode-cycle .part2 {
+  width: 20%;
+}
+
+.viewmode-cycle .part3 {
+  width: 20%;
+}
+
+.viewmode-cycle .part4 {
+  width: 48%;
+}
+
+.mandatory {
+  color: red;
+  font-size: 20px;
+}
+
+.requiredval {
+  position: absolute;
+  color: red !important;
+  bottom: -18px;
+  right: 52px;
+}
+
+.duplicatevalue {
+  color: red;
+  padding-left: 84px;
+  margin-top: 10px;
+}
+
+.flex1 {
+  display: -ms-flexbox;
+  display: inline-flex;
+  max-width: 1200px;
+  -ms-flex-pack: distribute;
+  justify-content: space-around;
+  margin: 40px auto;
+}
+
+.cycleval {
+  right: 11px !important;
+  position: absolute;
+  bottom: -18px;
+}
+
+.cyclevalname {
+  right: 5px !important;
+  position: absolute;
+  bottom: -18px;
+}
+
+.cyclevaltime {
+  right: 5px !important;
+  position: absolute;
+  bottom: -18px;
+}
+
+.defauluplus {
+  padding-left: 18px;
+  cursor: pointer;
+}
+
+.defauluplus i {
+  cursor: pointer;
+}
+
+.deleteBtn i {
+  cursor: pointer;
+}
+
+.fa-plus {
+  cursor: pointer;
+}

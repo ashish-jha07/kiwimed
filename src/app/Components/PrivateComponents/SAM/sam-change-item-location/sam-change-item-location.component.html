@@ -1,0 +1,144 @@
+<div class="con_box con_border">
+  <h3>Item Location</h3>
+</div>
+
+<div class="pb-4">
+  <div class="scan_box">
+    <div class="sterilization_col col_full">
+      <div class="module_form_label">
+        <label>Scan Item</label>
+      </div>
+      <div class="module_form_feild form-group">
+        <input type="text"
+               [(ngModel)]="barcode"
+               [typeahead]="itemsList"
+               typeaheadOptionField="itemFullName"
+               (typeaheadOnSelect)="onSelect($event)"
+               #barcodeInput (input)="OnBarCodeScan()"
+               class="form-control" placeholder="Enter Name / Keydot / BarCode / Unique label id" [disabled]="isShowDetails ? 'disabled' : null">
+        <!-- <label class="text-danger" *ngIf="barcodeerror!=null || barcodeerror!=''">* {{barcodeerror}}</label> -->
+      </div>
+    </div>
+  </div>
+  <div *ngIf="isShowDetails">
+    <div class="">
+      <div class="row m-0">
+        <div class="col-md-12 operator_form">
+          <h3>Item Details</h3>
+        </div>
+      </div>
+      <div class="table-responsive fixed-table">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Item Name</td>
+              <td>Item Specification</td>
+              <td>Item Picture</td>
+              <td>Item Weight (Grams)</td>
+              <td>Item Value ({{homeService.getCurrencyName()}})</td>
+              <td>Current Location</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{itemDetails.itemName}}</td>
+              <td>{{itemDetails.specification }}</td>
+              <td>
+                <img [src]="imgurl" alt="" />
+              </td>
+              <td>{{itemDetails.weight}}</td>
+              <td>{{itemDetails.itemValue}}</td>
+              <td>
+                {{itemDetails.location}}
+                <br />
+                Rack No.- {{itemDetails.rackNo}}
+                <br />
+                Shelf No.- {{itemDetails.shelfNo}}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              Scan New Location
+            </div>
+            <div class="card-body">
+              <div class="row m-0 mt-2">
+                <div class="col-md-12 operator_form">
+                  <form [formGroup]="changeLocationForm" focusOnFirstInvalidControl>
+                    <div class="location">
+                      <div class="sterilization_col">
+                        <div class="module_form_label"><label>Location</label></div>
+                        <div class="module_form_feild">
+                          <select formControlName="LocationId">
+                            <option value=null>Select Location</option>
+                            <option *ngFor="let location of Locations" value="{{location.id}}">
+                              {{location.name}}
+                            </option>
+                          </select>
+
+                          <label class="text-danger" *ngIf="changeLocationForm.get('LocationId').touched &&   (changeLocationForm.get('LocationId').value=='' || changeLocationForm.get('LocationId').value==null)">
+                            * Select Location
+                          </label>
+                          <!--<span class="select_icon"><i class="fa fa-angle-down"></i></span>-->
+                        </div>
+                      </div>
+                      <div class="clear-div"></div>
+                      <div class="sterilization_col">
+                        <div class="module_form_label"><label>Rack No</label></div>
+                        <div class="module_form_feild">
+                          <input type="text" placeholder="" formControlName="RackNo" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                          <label class="text-danger"
+                                 *ngIf="changeLocationForm.get('RackNo').touched && changeLocationForm.get('RackNo').hasError('pattern')">
+                            *
+                            Please Enter Rack No.
+                          </label>
+                          <label class="text-danger" *ngIf="changeLocationForm.get('RackNo').touched &&  (changeLocationForm.get('RackNo').value=='' || changeLocationForm.get('RackNo').value==null)">
+                            * Rack No. is Required
+                          </label>
+                        </div>
+                      </div>
+                      <div class="clear-div"></div>
+                      <div class="sterilization_col">
+                        <div class="module_form_label"><label>Shelf No</label></div>
+                        <div class="module_form_feild">
+                          <input type="text" placeholder="" formControlName="ShelfNo" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                          <label class="text-danger"
+                                 *ngIf="changeLocationForm.get('ShelfNo').touched && changeLocationForm.get('ShelfNo').hasError('pattern')">
+                            *
+                            Please Enter Shelf No.
+                          </label>
+                          <label class="text-danger" *ngIf="changeLocationForm.get('ShelfNo').touched &&  (changeLocationForm.get('ShelfNo').value=='' || changeLocationForm.get('ShelfNo').value==null)">
+                            * Shelf No. is Required
+                          </label>
+
+                        </div>
+
+                      </div>
+
+                      <div class="clear-div"></div>
+                      <div class="sterilization_col">
+                        <button type="button" class="page_btn" (click)="Cancel()">{{calledFrom==0?'Cancel':'Back'}}</button>
+                        <button type="submit" class="page_btn" (click)="Save()">Save</button>
+                      </div>
+                    </div>
+
+
+                  </form>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

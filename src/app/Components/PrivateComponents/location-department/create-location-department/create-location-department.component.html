@@ -1,0 +1,252 @@
+<div class="con_box">
+  <div class="sterilization_box">
+
+
+    <div class="sterilization_box_in">
+
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">Departments</div>
+            <div class="card-body">
+              <!-- CSSD START -->
+              <div>
+                <div class="row mb-2">
+                  <div class="col-md-3">
+                    <input #input1 class="" (change)="cssdchanged()" type="checkbox" value=""
+                      [(ngModel)]="CSSDisChecked">
+                    <label class="" for="flexCheckDefault">
+                      CSSD
+                    </label>
+                  </div>
+                </div>
+                <ng-container *ngIf="CSSDisChecked">
+                  <form [formGroup]="cssd" focusOnFirstInvalidControl>
+                    <div class="row mb-3">
+                      <div class="col-md-3 text-right ">
+                        <input class="" (change)="validateDecontamination()" type="checkbox" value=""
+                          formControlName="isDecontaminationRoom">
+                        <label class="" for="flexCheckDefault">
+                          Decontamination
+                        </label>
+                        <span class="mandatory">*</span>
+                      </div>
+                      <div class="col-md-6">
+                        <input maxlength="50" [readonly]="!cssd.get('isDecontaminationRoom').value "
+                          class="form-control" type="text" value="" formControlName="decontaminationRoom">
+                        <div class="error">
+                          <label class="text-danger"
+                            *ngIf="cssd.get('decontaminationRoom').touched && cssd.get('decontaminationRoom').hasError('required')">
+                            *Decontamination Room is Required
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-md-3 text-right ">
+                        <input class="" (change)="validatepackage()" type="checkbox" value=""
+                          formControlName="isPackingAssemblyRoom">
+                        <label class="" for="flexCheckDefault">
+                          Packing and Assembly
+                        </label>
+                        <span class="mandatory">*</span>
+                      </div>
+                      <div class="col-md-6">
+                        <input maxlength="50" [readonly]="!cssd.get('isPackingAssemblyRoom').value "
+                          class="form-control" type="text" value="" formControlName="packingAssemblyRoom">
+                        <div class="error">
+                          <label class="text-danger"
+                            *ngIf="cssd.get('packingAssemblyRoom').touched && cssd.get('packingAssemblyRoom').hasError('required')">
+                            *Packing and Assembly Room is Required
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row mb-3">
+                      <div class="col-md-3 text-right ">
+                        <label class="" for="flexCheckDefault">
+                          Storage
+                        </label>
+                        <label class="mandatory">*</label>
+                      </div>
+
+                      <div class="col-md-6">
+                        <input maxlength="50" [readonly]="!cssd.get('isPackingAssemblyRoom').value "
+                          class="form-control" type="text" value="" formControlName="storageRoom">
+                        <div class="error">
+                          <label class="text-danger"
+                            *ngIf="cssd.get('storageRoom').touched && cssd.get('storageRoom').hasError('required')">
+                            *Storage Room is Required
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+
+                  </form>
+                  <div class="row mb-3 text-danger"
+                    *ngIf="CSSDisChecked && ( !cssd.get('isDecontaminationRoom').value && !cssd.get('isPackingAssemblyRoom').value) && isSubmited">
+                    <div class="col-md-6">
+                      Please select either Decontamination or Packing and Assembly
+                    </div>
+                  </div>
+                </ng-container>
+              </div>
+              <!-- CSSD END -->
+
+              <!-- OT START -->
+
+              <div class="row mb-2">
+                <div class="col-md-3">
+                  <input #otcheckedloc id="otcheckedloc" class="" type="checkbox" value="" [(ngModel)]="OTisChecked">
+                  <label class="" for="flexCheckDefault">
+                    OT
+                  </label>
+                </div>
+
+                <div class="col-md-3 text-danger" *ngIf="errorMsg">
+                  {{errorMsg}}
+                </div>
+              </div>
+
+              <app-OT [ngClass]="OTisChecked ?  'displayblock' : 'displaynone' "
+                (otToCreateLocationDepartment)="dataOfOT($event)"
+                (otToCreateLocationDepartmentOTrooms)="OTRooms($event)" [opdDataPass]="otdatapass"></app-OT>
+              <!-- OT -->
+
+              <div class="row" [ngClass]="OTisChecked ?  'displayblock' : 'displaynone' ">
+                <div class="col-md-12">
+                  <div class="my-3 card">
+                    <!-- && otStorageRooms?.length> 1 -->
+                    <!-- *ngIf=" otMappingList?.invalid " -->
+                    <div class=" card-header" > Room - Storage Mapping  </div>
+                    <div class="card-body">
+              <!-- mapping -->
+
+              <ng-container>
+                <!-- borderot pb-2 -->
+                <div [ngClass]="OTisChecked ?  'displayblock' : 'displaynone' ">
+                  <div class="" *ngIf="isOTMapped && otData">
+                    <form [formGroup]="otMappingList">
+                      <div class="row">
+                        <ng-container formArrayName="otMappingList" *ngFor="let group of OTMap.controls; let i = index">
+                          <ng-container [formGroupName]="i">
+                            <div class="col-md-4 mb-3">
+                              <label> {{OTMap.controls[i].get('roomName').value}} </label>
+                              <select class="form-control" formControlName="storageName">
+                                <option value=null disabled>Select Storage </option>
+                                <!-- [selected]="otStorageRooms?.length ==1 ? otStorageRooms[0] : null  " -->
+                                <option  value="{{i.storageName}}" *ngFor="let i of otStorageRooms">
+                                  {{i.storageName}}
+                                </option>
+                              </select>
+                              <label class="text-danger text-left" *ngIf="OTMap.controls[i].get('storageName')?.hasError('required')">No storage assigned.</label>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                        <!-- <button type="button" (click)="save()">SAVE</button> -->
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </ng-container>
+              <!-- mapping -->
+                    </div>
+                    <!-- <button *ngIf="isAdd" class="page_btn"  [class.disabledlink]="otData == undefined"
+                                type="submit" (click)="OTmapping()" >
+                                Add Mapping
+                                </button> -->
+                  </div>
+                </div>
+              </div>
+
+
+              <!-- opd -->
+              <div class="row mb-2">
+                <div class="col-md-3">
+                  <input #opdcheckedloc id="opdcheckedloc" class="" type="checkbox" value="" [(ngModel)]="OPDisChecked">
+                  <label class="" for="flexCheckDefault">
+                    OPD
+                  </label>
+                </div>
+                <div class="col-md-3 text-danger" *ngIf="errorMsgOPD">
+                  {{errorMsgOPD}}
+                </div>
+              </div>
+              <app-OPD [ngClass]="OPDisChecked ?  'displayblock' : 'displaynone' "
+                (opdToCreateLocationDepartment)="dataOfopd($event)" [opdDataPass12]="opddatapass"></app-OPD>
+              <!-- OT -->
+
+              <div class="row" [ngClass]="OPDisChecked ?  'displayblock' : 'displaynone' ">
+                <div class="col-md-12 ">
+                  <div class="my-3 card">
+                    <div class=" card-header" > Room - Storage Mapping  </div>
+                    <div class="card-body">
+              <!-- mapping -->
+              <ng-container>
+                <!-- borderot pb-2 -->
+                <div [ngClass]="OPDisChecked ?  'displayblock' : 'displaynone' ">
+                  <div class="" *ngIf="isOPDMapped && opdData">
+                    <form [formGroup]="opdMappingList">
+                      <div class="row">
+                        <ng-container formArrayName="opdMappingList"
+                          *ngFor="let group of OPDMap.controls; let i = index">
+                          <ng-container [formGroupName]="i">
+                            <div class="col-md-4 mb-3">
+                              <label> {{OPDMap.controls[i].get('roomName').value}} </label>
+                              <select class="form-control" formControlName="storageName">
+                                <option value="null" disabled>Select Storage </option>
+                                <option value="{{i.storageName}}" *ngFor="let i of opdStorageRooms ">
+                                  {{i.storageName}}
+                                </option>
+                              </select>
+                              <label class="text-danger text-left" *ngIf="OPDMap.controls[i].get('storageName')?.hasError('required')">No storage assigned.</label>
+                            </div>
+                          </ng-container>
+                        </ng-container>
+                        <!-- <button type="button" (click)="save()">SAVE</button> -->
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </ng-container>
+              <!-- mapping -->
+                    </div>
+                    <!-- <span class="text-danger" *ngIf="opdMappingList?.invalid"> Mapping is missing </span> -->
+                    <!-- <button  class="page_btn"  [class.disabledlink]="opdData == undefined"
+                                type="submit" *ngIf="isAdd" (click)="opdMapping()" >
+                                Add Mapping
+                                </button> -->
+                  </div>
+                </div>
+              </div>
+
+
+
+              <!-- opd -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12 text-right">
+          <div class="page_form_btn pb-0 pt-0 ">
+            <a class="page_btn" (click)="navigateToviewPAge()">Cancel</a>
+            <!-- [disabled]="(opdMappingList?.invalid || otMappingList?.invalid || (OTisChecked && otData == undefined) || (OPDisChecked && opdData == undefined) )" -->
+            <!-- title="{{(opdMappingList?.invalid || otMappingList?.invalid || (OTisChecked && otData == undefined) || (OPDisChecked && opdData == undefined) ) ? 'mapping is missing' : ''}}" -->
+            <button class="page_btn" type="submit" (click)="saveLocDept()">
+              {{isAdd ? 'Submit' : 'Update'}}</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+

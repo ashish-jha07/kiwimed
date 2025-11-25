@@ -1,0 +1,17 @@
+.page_form {
+    padding: 0px 0 25px;
+    width: 100%;
+    position: relative;
+}
+.page_form input[type="text"] {
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 8px 10px;
+    border-radius: 2px;
+}
+.page_form button {
+    position: absolute;
+    right: 15px;
+    bottom: 4px;
+    background: #fff;
+}

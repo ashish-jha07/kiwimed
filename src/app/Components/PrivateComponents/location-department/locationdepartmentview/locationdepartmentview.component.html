@@ -1,0 +1,350 @@
+<div id='locationanddepartment'>
+  <tabset #tabset>
+
+
+
+
+    <!-- Department -->
+    <tab heading="Department">
+
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card mb-4">
+            <div class="card-header">Departments</div>
+            <div class="card-body">
+              <!-- CSSD START -->
+              <div>
+                <div class="row mb-4">
+                  <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header">CSSD</div>
+                      <div class="card-body">
+                        <div class="mb-1">
+                          <input *ngIf='locationData?.cssd!=null' type="checkbox" checked disabled="true">
+                          <input *ngIf='locationData?.cssd==null' type="checkbox" disabled="true">
+                          <label>CSSD</label>
+                        </div>
+                        <div class="px-3">
+                          <div class="row mb-1">
+                            <div class="col-md-6">
+                              <input *ngIf="locationData?.cssd?.isDecontaminationRoom==true" type="checkbox" value=""
+                                checked disabled="true">
+                              <input
+                                *ngIf="locationData?.cssd==null || locationData?.cssd?.isDecontaminationRoom==false"
+                                type="checkbox" value="" disabled="true">
+                              <label>
+                                Decontamination
+                              </label>
+                            </div>
+                            <div class="col-md-6">
+                              {{locationData?.cssd?.decontaminationRoom}}
+                            </div>
+                          </div>
+                          <div class="row">
+                            <div class="col-md-3">
+                              <input *ngIf="locationData?.cssd?.isPackingAssemblyRoom==true" type="checkbox" value=""
+                                checked disabled="true">
+                              <input
+                                *ngIf="locationData?.cssd==null || locationData?.cssd?.isPackingAssemblyRoom==false"
+                                type="checkbox" value="" disabled="true">
+                              <label for="flexCheckDefault">
+                                Packing and Assembly
+                              </label>
+                            </div>
+                            <div class="col-md-3">
+                              {{locationData?.cssd?.packingAssemblyRoom}}
+                            </div>
+                            <div class="col-md-3" *ngIf="locationData?.cssd?.storageRoom!=null">
+                              <label class="" for="flexCheckDefault">
+                                Storage
+                              </label>
+                            </div>
+                            <div class="col-md-3">
+                              {{locationData?.cssd?.storageRoom}}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- CSSD END -->
+
+              <!--OT START -->
+              <div>
+                <div class="row mb-4">
+                  <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header">OT</div>
+                      <div class="card-body">
+                        <div class="row mb-1">
+
+                          <div class="col-md-3">
+                            <input *ngIf="locationData?.ot?.otRooms?.length>0" type="checkbox" value="" checked
+                              disabled="true">
+                            <input *ngIf="locationData?.ot==null || locationData?.ot?.otRooms?.length==0"
+                              type="checkbox" value="" disabled="true">
+                            <label>
+                              OT
+                            </label>
+
+                          </div>
+                        </div>
+                        <div class="px-3">
+                          <div class="row mt-2">
+                            <div class="col-md-3">
+                              <label>
+                                No. of OT Rooms
+                              </label>
+                            </div>
+                            <div class="col-md-1">
+                              {{locationData?.ot?.otRooms?.length}}
+                            </div>
+                          </div>
+
+                          <div class="row mt-2">
+                            <div class="col-md-3">
+                              <label>
+                                No. of OT Storage
+                              </label>
+                            </div>
+                            <div class="col-md-1">
+                              {{locationData?.ot?.otStorageRooms?.length}}
+                            </div>
+                          </div>
+
+                          <div class="row mt-2">
+                            <div class="col-md-12" *ngIf="locationData?.ot?.otMappingList?.length>0">
+                              <div class="borderlocation">
+                                <div class="my-3 card">
+                                  <div class=" card-header"> Room - Storage Mapping </div>
+                                  <div class="card-body">
+                                    <!-- <label>OTRooM</label><label>OT STorage</label> -->
+                                    <!-- <label class="col-md-2">
+                                             {{item.roomName}} : {{item.storageName}}
+                                          </label> -->
+                                    <table class="table">
+                                      <tbody>
+                                        <tr>
+                                          <th>OT Rooms</th>
+                                          <th>OT Storages</th>
+                                        </tr>
+                                        <tr *ngFor="let item of locationData?.ot?.otMappingList; let i=index">
+                                          <td>{{item.roomName}}</td>
+                                          <td>{{item.storageName}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+
+                                    <!-- <div class="row">
+                                      <div class="col-md-6 col-sm-6 col-12"
+                                        *ngFor="let item of locationData?.ot?.otMappingList; let i=index">
+                                        <div class="roomStorageContainer">
+                                          <div class="locinnerdiv">
+                                            <p *ngIf="i==0 || i==1" class="roomClass">OT Room</p>
+                                            <p class="roomClass"></p>
+                                            <p class="locinnerparagraph"><span
+                                                class="locinnerlabel">{{i+1}}.</span>{{item.roomName}}
+                                            </p>
+                                          </div>
+                                          <div class="locinnerdiv">
+                                            <p *ngIf="i==0 || i==1" class="roomClass">OT Storage</p>
+                                            <p class="roomClass"></p>
+                                            <p class="locinnerparagraph">{{item.storageName}} </p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div> -->
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--OT END-->
+
+              <!--OPD START-->
+              <div>
+                <div class="row mb-4">
+                  <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header">OPD</div>
+                      <div class="card-body">
+                        <div class="row mb-1">
+                          <div class="col-md-3">
+                            <input *ngIf="locationData?.opd?.opdRooms?.length>0" type="checkbox" value="" checked
+                              disabled="true">
+                            <input *ngIf="locationData?.opd==null || locationData?.opd?.opdRooms?.length==0"
+                              type="checkbox" value="" disabled="true">
+                            <label>
+                              OPD
+                            </label>
+                          </div>
+                        </div>
+                        <div class="px-3">
+                          <div class="row mt-2">
+                            <div class="col-md-3">
+                              <label>
+                                No. of OPD Rooms
+                              </label>
+                            </div>
+                            <div class="col-md-1">
+                              {{locationData?.opd?.opdRooms?.length}}
+                            </div>
+                          </div>
+                          <div class="row mt-2">
+                            <div class="col-md-3">
+                              <label>
+                                No. of OPD Storage
+                              </label>
+                            </div>
+                            <div class="col-md-1">
+                              {{locationData?.opd?.opdStorageRooms?.length}}
+                            </div>
+                          </div>
+                          <!-- <div class="mapping">
+                                  Mapping
+                                </div> -->
+                          <div class="row mt-2">
+                            <div class="col-md-12" *ngIf="locationData?.opd?.opdMappingList?.length>0">
+                              <div class="borderlocation">
+                                <div class="my-3 card">
+                                  <div class=" card-header"> Room - Storage Mapping </div>
+                                  <div class="card-body">
+
+                                    <table class="table">
+                                      <tbody>
+                                        <tr>
+                                          <th>OPD Rooms</th>
+                                          <th>OPD Storages</th>
+                                        </tr>
+                                        <tr *ngFor="let item of locationData?.opd?.opdMappingList; let i=index">
+                                          <td>{{item.roomName}}</td>
+                                          <td>{{item.storageName}}</td>
+                                        </tr>
+                                      </tbody>
+                                    </table>
+
+                                    <!-- <div class="row">
+                                      <div class="col-md-6 col-sm-6 col-12"
+                                        *ngFor="let item of locationData?.opd?.opdMappingList; let i=index">
+                                        <div class="roomStorageContainer">
+
+                                          <div class="locinnerdiv">
+                                            <p *ngIf="i==0 || i==1" class="roomClass">OPD Room</p>
+                                            <p class="roomClass"></p>
+                                            <p class="locinnerparagraph"><span
+                                                class="locinnerlabel">{{i+1}}.</span>{{item.roomName}}
+                                            </p>
+                                          </div>
+                                          <div class="locinnerdiv">
+                                            <p *ngIf="i==0 || i==1" class="roomClass">OPD Storage</p>
+                                            <p class="roomClass"></p>
+                                            <p class="locinnerparagraph">{{item.storageName}} </p>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </div> -->
+
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- <div class="row mt-2 ml-3">
+                                  <div class="col-md-4" *ngFor="let item of locationData?.opd?.opdMappingList">
+
+                                      <label>
+                                         {{item.roomName}} : {{item.storageName}}
+                                      </label>
+                                  </div>
+                              </div>  -->
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!-- OPD END -->
+
+              <div class="text-right">
+                <div *ngIf="isAdmin==false" class="page_form_btn py-0" style="display:inline-block;">
+                  <a class="page_btn" (click)="EditConfirm()"><i class="fa fa-pen"></i> Edit</a>
+                  <!-- <button class="page_btn bg-inverse" type="button" (click)="EditConfirm()"
+                                ><i  class="fa fa-pen"></i> Edit</button> -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </tab>
+    <!-- Department -->
+
+
+    <!-- location -->
+
+    <tab heading="Location">
+      <div class="row mb-4">
+        <div class="col-md-12">
+          <div class="card mb-4">
+            <div class="card-header">Locations</div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr class="trbody">
+                      <td class="tdbody locheadertab">Sr. No</td>
+                      <td class="tdbody locheadertab">Location ID</td>
+                      <td class="tdbody locheadertab">Location</td>
+                      <!-- <td class="tdbody locheadertab" >Bar Code</td>     -->
+                      <td class="tdbody locheadertab">Print Barcode</td>
+
+                    </tr>
+                  </thead>
+                  <tbody>
+
+                    <ng-container *ngFor="let locations of locationList; let i=index">
+                      <tr>
+                        <td class="locheader">{{i+1}}</td>
+                        <td class="locheader">
+                          <a>{{locations.barCode}}</a>
+                        </td>
+                        <td class="locheader">{{locations.name}}</td>
+                        <td colspan="2" class="locheader">
+                          <app-barcode class="app-barcode" *ngIf="locations.barCode!=null && locations.barCode!=''"
+                            [barcode]="locations.barCode" [specification]="" [printername]="printername">
+                          </app-barcode>
+                        </td>
+
+
+                      </tr>
+                    </ng-container>
+                  </tbody>
+                  <tbody>
+                    <tr *ngIf="!locationList || locationList.length==0">
+                      <td colspan="5">
+                        <p class="data-not-found"><b>No records found .</b> </p>
+                      </td>
+                    </tr>
+                  </tbody>
+
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </tab>
+
+
+    <!-- location -->
+  </tabset>
+</div>

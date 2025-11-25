@@ -1,0 +1,44 @@
+#imageZoomModal {
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 10px auto;
+  text-align: -webkit-center;
+  max-width: 800px;
+}
+
+  #imageZoomModal img {
+    padding: 30px 10px 10px;
+    background: #fff;
+    max-width: 800px;
+    border-radius: 5px
+  }
+  #imageZoomModal .close {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: 1;
+    position: absolute;
+    right: 3px;
+    z-index: 99;
+    top: 3px;
+    background: #fff;
+    text-align: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    box-shadow: 1px 2px 2px #333;
+    border: 1px solid #ddd;
+    cursor:pointer;
+  }
+
+
+.user_image img {
+  width: auto;
+  height: 117px;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+  margin: auto;
+}

@@ -1,0 +1,138 @@
+<!-- <app-navbar></app-navbar> -->
+<div class="con_box row con_border">
+
+  <h3 class="col-md-7 text-right">Receive Items</h3>
+
+  <div class="pull-right col-md-5 text-right">
+    <b> {{locationName}}</b>
+  </div>
+</div>
+
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="sterilization_box">
+
+
+    <div class="sterilization_box_in">
+
+      <div>
+        <div class="row">
+          <div class="col-md-6">
+            <div class="sterilization_col">
+
+              <label>Scan Item ID</label>
+
+            </div>
+            <div class=" sterilization_col">
+              <input type="text" [(ngModel)]="ItemID" #barcodeInput (change)="getItemByBarCode()" (input)="getItemByBarCode()" />
+            </div>
+            <div *ngIf="CountSheetData.length>0">
+              <div class="sterilization_col"><label>Item Name</label></div>
+              <div class="sterilization_col"><span>{{barcodeDetails.name}}</span></div>
+              <div class="sterilization_col"><label>Item Speficiation</label></div>
+              <div class="sterilization_col"><span>{{barcodeDetails.specificationName}}</span></div>
+              <!--<div class="sterilization_col"><label>Item Picture</label></div>
+              <div class="sterilization_col"><span></span></div>-->
+              <div class="sterilization_col"><label>Item Weight</label></div>
+              <div class="sterilization_col"><span>{{barcodeDetails.itemWeight}}</span></div>
+              <!--<div class="sterilization_col"><label>Item Value</label></div>
+              <div class="sterilization_col"><span>{{barcodeDetails.itemWeight}}</span></div>-->
+            </div>
+          </div>
+
+          <div *ngIf="CountSheetData.length>0" class="col-md-6 right_view_image">
+            <img [src]="imgUrl" alt="" style="max-height: 180px;" class="img-responsive" />
+
+          </div>
+          <div class="clearfix"></div>
+          <div *ngIf="CountSheetData.length>0" class="login_detail col-sm-12 ml-0 mr-0">
+            <div class="row">
+
+              <div class="sterilization_col">
+                <div class="module_form_label"><label>View CountSheet</label></div>
+                <div class="module_form_feild">
+                  <div class="checkbox_field">
+                    <input id="CheckViewCountSheet" type="checkbox" [(ngModel)]="CheckViewCountSheet" (change)="checkViewCountSheetValue()">
+                    <label for="CheckViewCountSheet"><span></span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="sterilization_col">
+                <div class="module_form_label"><label>Validate Item Weight</label></div>
+                <div class="module_form_feild">
+                  <div class="checkbox_field">
+                    <input id="CheckValidateItem" type="checkbox" [(ngModel)]="CheckValidateItem" (change)="checkValidateItemValue()">
+
+                    <label for="CheckValidateItem"><span></span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div *ngIf="ShowCountSheet" class="row">
+            <div class="col-sm-9 pr-0" *ngIf="CountSheetData.length>0">
+              <div class="table-responsive">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <td>S. No.</td>
+                      <td>Category Name</td>
+                      <td>  Catalog Number            </td>
+                      <td>              Vendor</td>
+                      <td>Item Description              </td>
+                      <td>  Required Quantity            </td>
+                      <td>           Actual Quantity   </td>
+                      <td>   Damaged           </td>
+                      <td>          Missing    </td>
+                      <td>          OR 1st Count    </td>
+                      <td>          OR Added TO Count    </td>
+                      <td>          OR Final Count    </td>
+                      <!--<td>Item Type</td>-->
+                    </tr>
+                  </thead>
+                  <tbody>
+
+
+                    <tr *ngFor="let countsheet of CountSheetData let i= index">
+                      <td>{{(countsheet.categoryName)!=''?i+1:''}}</td>
+                      <td>{{countsheet.categoryName}}</td>
+
+                      <td>{{countsheet.vendorCatalogNo}}</td>
+                      <td>{{countsheet.vendorName}}</td>
+                      <td>{{countsheet.itemDesc}}</td>
+                      <td>{{countsheet.required}}</td>
+                      <td>{{countsheet.actual}}</td>
+                      <td>{{countsheet.damaged}}</td>
+                      <td>{{countsheet.missing}}</td>
+                      <td>{{countsheet.oRFirstCount}}</td>
+                      <td>{{countsheet.oRAddedCount}}</td>
+                      <td>{{countsheet.oRFINALCount}}</td>
+                      <!--<td>{{countsheet.isReplacement==true?'Replacement':'Original'}}</td>-->
+                    </tr>
+
+                  </tbody>
+
+                </table>
+              </div>
+              <div class="page_form_btn">
+                <!--<i  class="fa fa-print print" title="Print" (click)="Print()"></i>-->
+                <button class="page_btn" type="button" (click)="print()"> Print Count Sheet </button>
+              </div>
+            </div>
+          </div>
+          <div class="row" *ngIf="ShowValidateTextBox">
+            <div>
+              <label>Enter Item Weight</label>
+              <input type="text" id="txtWeight" [(ngModel)]="ItemWeight" (change)="Validateweight($event.target.value)" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

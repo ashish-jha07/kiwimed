@@ -1,0 +1,18 @@
+.modal-body .table-responsive tbody td {
+  padding: 4px 10px;
+  font-size: 12px;
+  text-align: center;
+  border-left: 1px solid #e6e6e6;
+}
+
+
+.modal-body .table-responsive {
+  background: #fff;
+  border: none;
+}
+.modal-body .table-responsive .table {
+  margin-bottom: 0;
+}
+  .modal-body .table-responsive tr:nth-child(even) {
+  background: #f9f9f9
+}

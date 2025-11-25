@@ -1,0 +1,80 @@
+
+    <div class="modal-content">
+     
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()" ><span aria-hidden="true">&times;</span></button>
+    <h3>Add New Schedule</h3>
+  </div>
+  <div class="modal-body" [formGroup]="MaintenanceForm">
+    
+          <div class="operator_form">
+            <div class="">
+                <div class="module_form_label"><label>Last Date Of Maintenance</label></div>
+                <div class="module_form_feild"><input type="text" formControlName="LastPPMDate" [minDate]="LastPPMDate" (bsValueChange)="OnLastPPmDateChange($event)" placeholder="" [bsConfig]="bsdatepickerConfig" #dptempassign="bsDatepicker"  autocomplete="off" 
+                    #datePicker (onHidden)="onValueChange()" bsDatepicker   placeholder="" />
+                  <label class="text-danger" *ngIf="MaintenanceForm.get('LastPPMDate').touched && (MaintenanceForm.get('LastPPMDate').value=='' || MaintenanceForm.get('LastPPMDate').value==null)">* Date of maintenance is required</label>
+                    <span class="calendar_icon" (click)="dptempassign.toggle()"><i class="fa fa-calendar"></i></span>
+                </div>
+            </div>
+          </div>
+          <div class="operator_form">
+          <div class="">
+              <div class="module_form_label"><label>Next Schedule Date</label><label class="mandatory">*</label></div>
+              <div class="module_form_feild"><input type="text" placeholder="" formControlName="NextPPMDate" [bsConfig]="bsdatepickerConfig" [minDate]="minPPMDate" #dptemptackback="bsDatepicker"  autocomplete="off" bsDatepicker   placeholder="" />
+                <label class="text-danger" *ngIf="MaintenanceForm.get('NextPPMDate').touched && (MaintenanceForm.get('NextPPMDate').value=='' || MaintenanceForm.get('NextPPMDate').value==null)">* Next Schedule Date is required</label>
+                
+                <span class="calendar_icon" (click)="dptemptackback.toggle()"><i class="fa fa-calendar"></i></span>
+              </div>
+          </div>
+          </div>
+          <div class="operator_form">
+          <div class="">
+              <div class="module_form_label"><label>Maintenance By</label><label class="mandatory">*</label></div>
+              <div class="module_form_feild">
+                  <input formControlName="MaintenanceBy" (change)="OnMaintainedByChange($event.target.value)"
+                  [typeahead]="UserList"
+                  [(ngModel)]="purchaesdByUser"
+                  [typeaheadOptionsLimit]="5"
+                  [typeaheadMinLength]="0"
+                  typeaheadOptionField="name"
+                  (typeaheadOnSelect)="onSelect($event)"
+                  placeholder=""
+                  type="text">
+                  <label class="text-danger" *ngIf="MaintenanceForm.get('MaintenanceBy').touched && (MaintenanceForm.get('MaintenanceBy').value=='' || MaintenanceForm.get('MaintenanceBy').value==null)">* Maintenance By is required</label>
+
+              </div>
+              
+          </div>
+          </div>
+       
+          
+          <div class="operator_form">
+          <div class="">
+              <div class="module_form_label" ><label>Maintenance Note</label><label class="mandatory">*</label></div>
+              <div class="module_form_feild">
+                <textarea class="" formControlName="PPMNotes" maxlength="4000"></textarea>
+                <label class="text-danger" *ngIf="MaintenanceForm.get('PPMNotes').touched && (MaintenanceForm.get('PPMNotes').value=='' || MaintenanceForm.get('PPMNotes').value==null)">* Maintenance Note is required</label>
+              
+              </div>
+          </div>
+          </div>
+          <div class="operator_form">
+              <div class="module_form_label" ><label>Upload Document</label></div>
+              <div class="module_form_feild">
+                  <div class="ppm_upload">
+                      <input type="file" #file (focus)="FileErrorMessage=null"  (change)="onFileChange()"/>
+                      <a href="#">upload File</a>
+                  </div>
+                  <label class="machinedocs" >{{machinedoc}}</label>
+                  <label class="text-danger" for="" *ngIf="FileErrorMessage!=null && FileErrorMessage!=''">{{FileErrorMessage}}</label>
+              </div>
+          </div>
+        </div>  
+        <div class="modal-footer">
+            <div class="modal-footer_in">
+                <button  class="page_btn"  (click)="Cancel()">Cancel</button>
+                <button class="page_btn" type="submit"  (click)="Add()">Add Schedule</button>
+            </div>
+        </div>
+
+        </div>

@@ -1,0 +1,19 @@
+<div class="con_box">
+  <div class="con_box_scan">
+    <app-userprofile></app-userprofile>
+
+    <div class="scan_box">
+      <h4>{{headingLabel}}</h4>
+      <!-- <div class="scan_id_number"><span>c</span></div> -->
+      <div class="module_form_feild">
+        <!--<input type="text" #barcodeInput (input)="OnBarCodeScan()"  (focus)="barcodeerror=null"  placeholder="" maxlength="30" [(ngModel)]="barcode" />-->
+        <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+        <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+

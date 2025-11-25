@@ -1,0 +1,58 @@
+<div class="con_box row con_border">
+  <h3>Import Instruments</h3>
+</div>
+<div class="row">
+  <div class="col-sm-12">
+    <div class="card mb-4">
+      <div class="card-header"> Select File </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6">
+            <input type="file" #excelReader (change)="onFileChange($event)" multiple="false" accept=".xlsx, .xls" />
+          </div>
+          <div class="col-sm-6 text-right">
+        <button class="btn btn-primary f-12"  (click)="onImportClick()">Import</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" id="invalidRecordsDialog">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Error Summary</h3>
+      </div>
+      <div class="modal-body">
+        <p class="text-danger">Some records have errors please correct them and try again.</p>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td style="width:60px">S. No</td>
+                <td style="min-width:100px">Item Name</td>
+                <td>Error Message</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of recordsWithError">
+                <td>{{item.SNo}}</td>
+                <td>{{item.ItemName}}</td>
+                <td>{{item.ErrorMessage}}</td>
+                <!--<td>{{item.SNo}}</td>-->
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

@@ -1,0 +1,114 @@
+<app-cssdheader></app-cssdheader>
+
+<div class="con_box">
+ <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in" >
+        <app-userprofile></app-userprofile>
+    
+        <div class="login_detail" *ngIf="machinedata !=null">
+          <div class="row">
+            <div class="col-md-12 ">
+              <h3>Machine Details</h3>
+            </div>
+            
+                  <div class="col-md-6">
+                      <div class="sterilization_col"><label>Lot Number </label></div>
+                      <div class="sterilization_col"><span>{{LotNumber}}</span></div>
+                      <div class="sterilization_col"><label>Machine Barcode</label></div>
+                      <div class="sterilization_col"><span>{{machinedata.barcode}}</span></div>
+                      <div class="sterilization_col"><label>Machine Name</label></div>
+                      <div class="sterilization_col"><span>{{machinedata.name}}</span></div>
+                   
+            
+                    </div>
+                    <div class="col-md-6">
+                      <div class="sterilization_col"><label>Operator ID</label></div>
+                      <div class="sterilization_col"><span>{{OperatorId}}</span></div>
+                      <div class="sterilization_col"><label>Machine Type</label></div>
+                      <div class="sterilization_col"><span>{{machinedata.specificationName}}</span></div>
+                      <div class="sterilization_col"><label>Maximum Allowed Weight</label></div>
+                      <div class="sterilization_col"><span>{{machinedata.maxAllowedWeight}}</span></div>
+                    </div> 
+    
+        </div>
+      </div>
+        <div class="login_detail">
+          <div class="row">
+            <div class="col-md-12 operator_form">
+              <h3>Item Details</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="table" >
+                  <thead>
+                      <tr>
+                          <td>Sr. No</td>
+                          <td>Item Barcode</td>
+                            <td>Item Name</td>
+                            <td>Specification</td>
+                            <td>Item type</td>
+                            <td>Weight</td>
+                           
+                            <td>Remove</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item of items; let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{item.ItemBarCode}}</td> 
+                        <td>{{item.ItemName}}</td>
+                        <td>{{item.ItemSpecificationName}}</td>
+                        <td>{{item.ItemType}}</td>
+                        <td>{{item.ItemWeight}}</td>
+                       
+                        <td><a (click)="removeItem(item)"><i  class="text-danger fa fa-trash"></i></a></td>
+                      </tr>
+                      
+                    </tbody>
+                    <tfoot>
+                      <tr >
+                        <td>Total Weight</td>
+                        <td colspan="4"></td>
+                        <td style="text-align: center">{{totalWeight}}</td>
+                        <td></td>
+                     
+                      </tr>
+                    </tfoot>
+             
+                </table>
+            </div>
+            
+        </div>
+      </div>
+      <div class="sterilization_box_btn">
+         
+          <a (click)="Finish()">Finish Load Process</a>
+          <a (click)="AddMore()">Add More Item</a>
+          <a (click)="Cancel()">Cancel</a>
+        
+      </div>
+    </div>
+ </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="deleteconfirm" >
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Delete Operator</h3>
+      </div>
+      <div class="modal-body" >
+      
+            <P>Item will be deleted permanently</P>
+          
+        
+     </div>
+     <div class="modal-footer">
+        <div class="">
+            <button class="page_btn" (click)="deleteItems()">Yes</button>
+            <button class="page_btn" data-dismiss="modal" >NO</button>
+        </div>
+     </div>
+
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

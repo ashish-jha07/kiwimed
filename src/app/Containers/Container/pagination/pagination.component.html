@@ -1,0 +1,36 @@
+<!-- <div class="pagination" *ngIf="count > 0">
+  <span>{{ getMin() }} of {{ getMax() }} of {{ count }}</span>
+  <span>{{ totalPages() }} pages</span>
+  <button (click)="onPrev()" [disabled]="page === 1 || loading">Previous</button>
+  <button *ngFor="let pageNum of getPages()" (click)="onPage(pageNum)"></button>
+  <button (click)="onNext()" [disabled]="lastPage() || loading">Next</button>
+</div> -->
+
+<!-- <div class="pagination" *ngIf="count > 0">
+
+	<div class="numbers">
+		<button class="link" (click)="onPrev()" [disabled]="page === 1 || loading" [ngClass]="{ 'disabled': page === 1 || loading }">&lt; Previous</button>
+		
+		<button
+			*ngFor="let pageNum of getPages()"
+			(click)="onPage(pageNum)"
+			[ngClass]="{'active': pageNum === page, 'disabled': loading}">{{ pageNum }}</button>
+
+		<button class="link" (click)="onNext(true)" [disabled]="lastPage() || loading" [ngClass]="{ 'disabled': lastPage() || loading }">Next &gt;</button>
+	</div> -->
+<!-- </div>  -->
+<nav aria-label="Page navigation example"  *ngIf="count > 0">
+    <ul class="pagination">
+<li class="page-item">
+    <button class="page-link" (click)="onPrev()" [disabled]="page === 1 || loading" [ngClass]="{ 'disabled': page === 1 || loading }"> <span class="fa fa-angle-double-left"> </span>  </button>
+
+</li>
+  <li  *ngFor="let pageNum of getPages()">
+      <button class="page-link"  (click)="onPage(pageNum)" [ngClass]="{'active': pageNum === page, 'disabled': loading}">{{ pageNum }}</button>
+  </li>
+ <li class="page-item">
+  <button  class="page-link" (click)="onNext(true)" [disabled]="lastPage() || loading" [ngClass]="{ 'disabled': lastPage() || loading }"> <span class="fa fa-angle-double-right"></span> </button>
+
+</li>
+</ul>
+</nav>

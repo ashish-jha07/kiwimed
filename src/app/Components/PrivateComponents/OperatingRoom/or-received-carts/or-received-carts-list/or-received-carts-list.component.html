@@ -1,0 +1,116 @@
+<div class="con_box con_border">
+  <h3>Received Carts</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="filterForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-3">
+              <input type="text" class="form-control" placeholder="Cart Id" formControlName="CartId" />
+            </div>
+            <div class="col-md-3">
+              <input type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="From" class="form-control"
+                     #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+            <div class="col-md-3">
+              <input type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="To" class="form-control"
+                     #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!='' ">{{errormsg}}</span>
+            </div>
+            <div class="col-md-3">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="OnSearch()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="OnReset()" title="Reset"><i class="fa fa-refresh"></i></button>
+              <!--<app-file-export *ngIf="insttrumentExpirelist.length>0" [pdfUrl]="pdfUrl" filename="ItemNearExpiryReports" [url]="downloadUrl"></app-file-export>-->
+            </div>
+
+          </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <!--<td class="bar-col-5" align="center">S.No</td>-->
+                <td>Cart Id </td>
+                <td>Received On</td>
+                <td>Received By </td>
+                <td>Cart Status </td>
+                <td>Action </td>
+              </tr>
+            </thead>
+            <tbody *ngIf="cartsList.length>0">
+              <ng-container *ngFor="let item of cartsList; let i=index">
+                <tr [ngStyle]="{'backgroundColor': item.cartStatus == 0? 'transparent':item.cartStatus==1? '#c8e6c9':'#ffcdd2' }">
+                 <!-- <td class="bar-col-5" style="text-align: center">{{i+1}}</td>-->
+                  <td>
+                    <a class="a-link" (click)="showItemsDetails(item)">{{item.cartId}}</a>
+                  </td>
+                  <td>{{item.receivedOn | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td>{{item.receivedBy}}</td>
+                  <td>{{item.cartStatus==1?'Completed':item.cartStatus==2?'Proceed Without Complete':'Not Completed'}}</td>
+                  <td><button type="button" class="btn btn-primary" (click)="completeCart(item)" *ngIf="item.cartStatus==0">Complete Cart</button></td>
+                </tr>
+                <tr *ngIf="item.showItemsDetails">
+                  <td colspan="11">
+                    <div class="table-responsive fixed-table">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <td>
+                              Item Id
+                            </td>
+                            <td>
+                              Item Name
+                            </td>
+                            <td>
+                              Label Code
+                            </td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let listItem of itemsList; let i=index">
+                            <ng-container>
+                              <td>
+                                <a *ngIf="listItem.itemTypeId==1" (click)="showSetItemsDetails(listItem.id)">{{listItem.itemId }}</a>
+                                <label *ngIf="listItem.itemTypeId!=1">{{listItem.itemId }}</label>
+                              </td>
+                              <td>{{listItem.itemName }}</td>
+                              <td>{{listItem.labelCode }}</td>
+                            </ng-container>
+                          </tr>
+                        </tbody>
+                        <tbody *ngIf="itemsList.length==0">
+                          <tr>
+                            <td colspan="6">
+                              <p class="data-not-found"><b>No Record Found</b> </p>
+                            </td>
+                          </tr>
+                        </tbody>
+
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+            <tbody *ngIf="cartsList.length==0">
+              <tr>
+                <td colspan="6">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+      </div>
+    </form>
+  </div>
+</div>

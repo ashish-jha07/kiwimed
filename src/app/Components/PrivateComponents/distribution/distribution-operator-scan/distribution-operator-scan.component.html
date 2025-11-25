@@ -1,0 +1,24 @@
+<div class="con_box con_border mb-0">
+  <h3> Advanced Distribution <i class='fa fa-angle-double-right'></i> <span class='sub-heading'> Operator Scan</span></h3>
+</div>
+
+<div class="sterilization_box_in sterilization_box_in_assembly">
+  <div class="scan_box">
+    <div class="sterilization_col col_full">
+      <div class="module_form_label">
+        <label>Scan Your Operator Id</label>
+      </div>
+      <div class="module_form_feild">
+        <input type="text" #barcodeInput (input)="OnBarCodeScan()" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+        <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+      </div>
+      <div class="scan_box_btn" style="display:none">
+        <a (click)="onTextChanged()">Next</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

@@ -1,0 +1,19 @@
+<div class="con_box con_border">
+  <h3>Receive Items <i class='fa fa-angle-double-right'></i> <span class='sub-heading'> Cart / Receiver Scan</span></h3>
+</div>
+
+<div class="scan_box" buttonScanDetector (onScanButtonScan)='onScanButtonScan($event)'>
+  <div class="sterilization_col col_full">
+    <div class="module_form_label">
+      <label>{{headingLabel}}</label>
+    </div>
+    <div class="module_form_feild">
+      <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+      <label class="text-danger error-label-text" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+    </div>
+  </div>
+</div>
+
+
+
+

@@ -1,0 +1,101 @@
+<div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title">Add Instrument</h4>
+    </div>
+    <div class="modal-body" >
+      <!-- <div class="sterilization_col">
+        <div class="module_form_label"><label>Do you Want to add</label>
+          <label class="text-danger" *ngIf="(errorMsg!=null && errorMsg!='')">{{errorMsg}}</label>
+        </div>
+        <div class="module_form_feild col_full">
+            <label><input (focus)="errorMsg=null" (change)="OnChangeChkBox()" type="radio"  [(ngModel)]="addCheckBoxValue" value="1"/> New Instrument</label> 
+          <label><input type="radio" (change)="OnChangeChkBox()" type="radio" (focus)="errorMsg=null"  value="2"  [(ngModel)]="addCheckBoxValue"/> Existing Instrument</label>
+          
+        
+        </div>
+        
+    </div> -->
+    
+    <div *ngIf="addCheckBoxValue=='2'">
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Scan Barcode/Name</label></div>
+            <div class="module_form_feild col_full">
+              <input type="text" maxlength="30"  [(ngModel)]="barCode" (change)="OnBarcodeChange()"/>
+              
+              <label class="text-danger" *ngIf="barCodeErrorMessage!=null && barCodeErrorMessage!=''">{{barCodeErrorMessage}}</label>
+            </div>
+            
+        </div>
+</div>
+    <div class="" *ngIf="addCheckBoxValue=='2' && InstrumentData!=null">
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Name</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.name}}</label></div>
+          
+            
+        </div>
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Instrument Type</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.instrumentType}}</label></div>
+          
+            
+        </div>
+  
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Sterilization mode</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.specification}}</label></div>
+          
+            
+        </div>
+
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Category</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.category}}</label></div>
+          
+            
+        </div>
+        <div class="sterilization_col">
+            <div class="module_form_label"><label>Sub Category</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.subCategoryName}}</label></div>
+          
+            
+        </div>
+        
+        <div class="sterilization_col" >
+            <div class="module_form_label"><label>Inventory Type</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.inventoryType}}</label></div>
+          
+            
+        </div>
+      
+        <div class="sterilization_col" *ngIf="this.InstrumentData.inventoryType=='Stock'">
+            <div class="module_form_label"><label>Available Quantity</label></div>
+            <div class="module_form_feild"><label>{{this.InstrumentData.availableQty}}</label></div>
+          
+            
+        </div>
+        <div [formGroup]="SetAddForm" class="sterilization_col" *ngIf="this.InstrumentData.inventoryType=='Stock'">
+            <div class="module_form_label"><label>Quantity To Add</label></div>
+
+            <div class="module_form_feild">
+                <input formControlName="Quantity" type="text" [(ngModel)]="quantity" maxlength="3" (keypress)="keyPress($event)" pattern="^[0-9]*$" [numbersOnly]="this.InstrumentData.availableQty">
+                <label class="text-danger"  *ngIf="quantityErrormessage!=null && quantityErrormessage!=''">{{quantityErrormessage}}</label>
+            <label class="text-danger"  *ngIf="InstrumentData.availableQty==0 && this.InstrumentData.inventoryType=='Stock'">* You Cannot add the scanned instrument to this Set</label>
+            <label class="text-danger"  *ngIf="SetAddForm.get('Quantity').hasError('maxLength')">* Maximum available quantity is {{this.InstrumentData.availableQty}}</label>
+                
+            </div>
+          
+            
+        </div>
+</div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn modal_btn" (click)="Cancel()">Cancel</button>
+        <button *ngIf="barCodeErrorMessage==null" type="submit" class="btn modal_btn" (click)="OnOkClick()" >Ok</button>
+       
+    </div>
+    </div>
+
+    

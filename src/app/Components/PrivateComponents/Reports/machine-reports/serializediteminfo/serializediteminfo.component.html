@@ -1,0 +1,130 @@
+<div class="con_box con_border mb-0">
+  <h3>Sterilized Set Report</h3>
+</div>
+<form>
+  <div class="con_box">
+    <div class="sterilization_box box_lg">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <form class="search-form-details">
+            <div *ngIf="GetsetItemdetail!=null">
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Machine Barcode :</label>
+                  <span>{{GetsetItemdetail.machineBarcode}}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Machine Name :</label>
+                  <span>{{GetsetItemdetail.machineName}}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Operator Name :</label>
+                  <span>{{GetsetItemdetail.operatorName}}</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Sterilized On :</label>
+                  <span>{{GetsetItemdetail.sterilizedOn| date: homeService.SystemDateFormats.longDateFormatClient}}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Set Name :</label>
+                  <span>{{GetsetItemdetail.setName }}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Specification :</label>
+                  <span>{{GetsetItemdetail.specification }}</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-md-4">
+                  <label>Set Barcode :</label>
+                  <span>{{GetsetItemdetail.setBarcode }}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Association Id:</label>
+                  <span>{{GetsetItemdetail.associationId }}</span>
+                </div>
+                <div class="col-md-4">
+                  <label>Association On:</label>
+                  <span>{{GetsetItemdetail.associationOn | date: homeService.SystemDateFormats.longDateFormatClient}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-right">
+                <button class="page_btn" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+                <app-file-export [url]="downloadUrl" filename="SterilizationiteminfoReport" [pdfUrl]="pdfUrl">
+                </app-file-export>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="GetsetItemdetailinfo.length>0">
+            <thead>
+              <tr>
+                <td align="center">
+                  S.No.
+                </td>
+                <td>
+                  Item Id
+                </td>
+                <td>
+                  VendorCatalog No
+                </td>
+                <td>
+                  Vendor Name
+                </td>
+                <td>
+                  Item Desc
+                </td>
+                <td>
+                  Category Name
+                </td>
+                <td>
+                  Required
+                </td>
+                <td>
+                  Actual
+                </td>
+                <td>
+                  Damaged
+                </td>
+                <td>
+                  Missing
+                </td>
+                <td>
+                  Instrument Type
+                </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let lotnumber of GetsetItemdetailinfo let i=index">
+                <ng-container>
+                  <td style="text-align: center">{{i+1}}</td>
+                  <td>{{lotnumber.barcode }}</td>
+                  <td>{{lotnumber.vendorCatalogNo}}</td>
+                  <td>{{lotnumber.vendorName}}</td>
+                  <td>{{lotnumber.itemDesc}}</td>
+                  <td>{{lotnumber.categoryName}}</td>
+                  <td>{{lotnumber.required}}</td>
+                  <td>{{lotnumber.actual}}</td>
+                  <td>{{lotnumber.damaged}}</td>
+                  <td>{{lotnumber.missing}}</td>
+                  <td>{{lotnumber.instrumentType}}</td>
+                </ng-container>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="GetsetItemdetailinfo.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,34 @@
+<!-- <app-navbar></app-navbar> -->
+
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <app-userprofile></app-userprofile>
+    <div class="scan_box">
+      <h4>Scan Storage Area</h4>
+      <!-- <div class="scan_id_number"><span>c</span></div> -->
+      <div class="module_form_feild">
+        <!--<select type="text" (focus)="errorMsg=null" placeholder="" maxlength="30" [(ngModel)]="Location">
+          <option value=null>Select Location</option>
+          <option [value]=location.id *ngFor="let location of locationList">{{location.name}}</option>
+        </select>-->
+
+        <input type="text"
+               [(ngModel)]="Location"
+               [typeahead]="locationList"
+               typeaheadOptionField="name"
+               (typeaheadOnSelect)="onSelect($event)"
+               #barcodeInput (input)="OnBarCodeScan()"
+               class="form-control">
+
+        <label class="text-danger" *ngIf="errorMsg">{{errorMsg}}</label>
+        <span class="select_icon">
+          <i class="fa fa-angle-down"></i>
+        </span>
+      </div>
+    </div>
+    <!--<div class="scan_box_btn">
+      <a (click)="Next()">Next</a>
+    </div>-->
+  </div>
+</div>

@@ -1,0 +1,30 @@
+.btn {
+    background-color: DodgerBlue; /* Blue background */
+    border: none; /* Remove borders */
+    color: white; /* White text */
+    font-size: 10px; /* Set a font size */
+    cursor: pointer; /* Mouse pointer on hover */
+  }
+  
+  /* Darker background on mouse-over */
+  .btn:hover {
+    background-color: RoyalBlue;
+  }
+#quantityConfirmation .modal-body
+{
+  padding:20px 20px 50px;
+}
+
+.sterilization_box_in .table td a {
+  font-size: 13px;
+  color: #074982;
+  font-weight: bold;
+}
+.btn {
+  background-color: DodgerBlue;
+  border: none;
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 14px;
+}

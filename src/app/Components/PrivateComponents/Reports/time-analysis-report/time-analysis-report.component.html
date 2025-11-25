@@ -1,0 +1,81 @@
+<div class="con_box con_border mb-0">
+  <h3>Instrument Reprocessing Cycle (Time Analysis Report)</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <form [formGroup]="TimeAnalysisForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-3">
+              <input type="text" placeholder="Search" class="form-control" maxlength="30" formControlName="search" />
+            </div>
+
+            <div class="col-md-3">
+              <input type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="fromDate" class="form-control"
+                      #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+
+            <div class="col-md-3">
+              <input type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="toDate" class="form-control"
+                    #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!='' ">{{errormsg}}</span>
+            </div>
+
+            <div class="col-md-3">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="dataList.length>0" [pdfUrl]="pdfUrl" filename="TimeAnalysisReport" [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Item Specification</td>
+                <td>Item Department</td>
+                <td>Reprocessing Date </td>
+                <td>Transit Time</td>
+                <td>Decon Time</td>
+                <td>Sterilization Time</td>
+                <td>Total Time</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="dataList.length>0">
+              <tr *ngFor="let item of dataList let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td>
+
+                  <!--<a style="cursor:pointer" [routerLink]="['/private/singleinstrumentreport']" [queryParams]="{itembarcode: purchase.barCode}">{{item.ItemId}}</a>-->
+                  {{item.itemId}}
+                </td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.specification}}</td>
+                <td>{{item.department}}</td>
+                <td>{{item.createdOn| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{item.transitTime}}</td>
+                <td>{{item.deconTime}}</td>
+                <td>{{item.sterilizationTime}}</td>
+                <td><strong>{{item.totalTime}}</strong></td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="dataList.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

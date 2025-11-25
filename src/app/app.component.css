@@ -1,0 +1,45 @@
+@media (max-width: 767px) {
+  /* On small screens, the nav menu spans the full width of the screen. Leave a space for it. */
+  .body-content {
+    padding-top: 50px;
+  }
+}
+
+.error_icon{
+background: red;
+color: #fff;
+display: block;
+width: 110px;
+height: 110px;
+margin: 30px auto 40px;
+text-align: center;
+border-radius: 100%;
+font-size: 62px;
+line-height: 108px;
+}
+.warn_icon{
+background:#f5ca43;
+color: #fff;
+display: block;
+width: 110px;
+height: 110px;
+margin: 30px auto 40px;
+text-align: center;
+border-radius: 100%;
+font-size: 62px;
+line-height: 108px;
+}
+
+.modelfooter{
+  margin: 0px auto !important;
+}
+.modelfooterbutton{
+  width: 66px;
+    color: white;
+    /* background: #00a651; */
+    border-radius: 5px;
+    padding: 8px;
+}
+.success_modal{
+  z-index:1051;
+}

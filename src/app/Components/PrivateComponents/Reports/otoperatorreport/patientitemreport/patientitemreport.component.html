@@ -1,0 +1,117 @@
+<div class="con_box con_border">
+  <h3>Patient Association Item Report</h3>
+</div>
+<form>
+  <div class="con_box">
+    <div class="sterilization_box box_lg">
+
+
+      <div class="sterilization_box_in">
+        <div class="damaged_search" align="right">
+          <form>
+            <div class="row" >
+
+
+            
+
+            </div>
+            <div class="page_form_btn" >
+              <button  class="page_btn" (click)="Back()">Back</button>
+              <app-file-export *ngIf="UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="PatientItemReport"[url]="downloadUrl"></app-file-export>
+            </div>
+           
+          </form>
+         
+   
+            <!-- <div class="page_form_btn" >
+                <button  class="page_btn" (click)="Back()">Back</button>
+              </div> -->
+
+          </div>
+          <div class="col-md-6" *ngIf="associationitemHeaderlist!=null && associationitemlist.length>0">
+            <div>
+              <div class="sterilization_col"><label>Association ID :</label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.associationID}}</span></div>
+              <div class="sterilization_col"><label>patient MRN No :</label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.patientMRNNo}}</span></div>
+              <div class="sterilization_col"><label>Operator Barcode: </label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.operatorBarcode}}</span></div>
+              <div class="sterilization_col"><label>Operator Name :</label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.operatorName}}</span></div>
+              <div class="sterilization_col"><label>Association On :</label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.associationOn}}</span></div>
+              <div class="sterilization_col"><label>Designation :</label></div>
+              <div class="sterilization_col"><span>{{associationitemHeaderlist.designation}}</span></div>
+             
+             
+              
+             
+            </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="associationitemlist.length>0">
+            <thead>
+              <tr>
+                  <td  class="bar-col-5" align="center">
+                      S.No.
+                    </td>
+                <td>
+                  Item Barcode
+                </td>
+                <td>
+                  Item Name
+                </td>
+                <td>
+                  Association On
+                </td>
+                <td>
+                  Label Code
+                </td>
+                <td>
+                  Quantity
+                </td>
+                <td>
+                  OT Operator
+                </td>
+              
+                <td>
+                  Type Name
+                </td>
+              
+              </tr>
+
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let patientitem of associationitemlist let i=index">
+                <ng-container>
+                    <td  class="bar-col-5" style="text-align: center" >{{i+1}}</td> 
+                    <td *ngIf="patientitem.itemType==2">{{patientitem.itemBarCode }}</td>
+                  <td *ngIf="patientitem.itemType==1"><a style="cursor:pointer" (click)="patientitemsetdetail(patientitem.itemBarCode,patientitem.associationId)">{{patientitem.itemBarCode }}</a></td>
+                  <td>{{patientitem.itemName}}</td>
+                  <td>{{patientitem.associationOn | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td><a style="cursor:pointer" (click)="GoToSteriliazationProcess(patientitem.sterilizationCode)">{{patientitem.labelCode}}</a></td>
+                  <td>{{patientitem.quantity }}</td>
+                  <td>{{patientitem.otOperator }}</td>
+                  <td>{{patientitem.typeName }}</td>
+                  
+
+
+                </ng-container>
+
+              </tr>
+
+            </tbody>
+            
+          </table>
+          <span  colspan="12"  *ngIf="associationitemlist.length==0" class="text-danger text-center" >
+              <b>No Record Found</b>
+            </span>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</form>

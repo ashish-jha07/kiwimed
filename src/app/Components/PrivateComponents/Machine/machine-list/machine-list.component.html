@@ -1,0 +1,101 @@
+<div class="con_box con_border">
+    <h3>Machine Inventory Module</h3>
+  </div>
+  
+  <div class="con_box p-0">
+      <div class="sterilization_box">
+        
+          
+          <div class="sterilization_box_in p-0">
+            <div class="row">
+                <div class="col-sm-8 col-md-3 ">
+                    <div class="page_form pb-0" >
+                       
+                        
+                          <input class="form-control" type="text" maxlength="30" placeholder="Type name or scan barcode" [(ngModel)]="SearchString" (keydown.enter)="OnSearch()" (focusout)="OnSearch()"  contextId="R"/>
+                          <button (click)="OnSearch()"><i class="fa fa-search"></i></button>
+                      </div>
+                  </div>
+                  <div class="col-sm-4 col-md-9">
+                    <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+                    <div class="page_form_btn pb-0 pt-0" >
+                      <button *ngIf="(UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport)" (click)="ExportASXL()" class="page_btn">Export as CSV</button>  
+                      <a *ngIf="( UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate)" routerLink="/private/machineentry" class="page_btn">Create New</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="table-responsive">
+                <table class="table" >
+                    <thead>
+                      <tr>
+                        <td>
+                          Machine ID
+                        </td>
+                        <td>
+                          Serial No.
+                        </td>
+                        <td>
+                          Machine Name
+                        </td>
+                        <td>
+                          Machine Type
+                        </td>
+                        <td>
+                          Sterilization Mode
+                        </td>
+                        <td>
+                          Vendor
+                        </td>
+                        <td>
+                          Status
+                        </td>
+                      </tr>
+                          
+                      </thead>
+
+                      <tbody>
+                        <tr *ngFor="let machine of machineList">
+                          <td><a   style="cursor:pointer" (click)="UpdateMachine(machine.id)">{{machine.barCode}}</a></td>
+                          <td>{{machine.serialNo}}</td>
+                          <td>{{machine.machineName}}</td>
+                          <td>{{machine.machineType}}</td>
+                          <td>{{machine.specification}}</td>
+                          <td>{{machine.vendor}}</td>
+                          <td>{{machine.status}}</td>
+                        </tr>
+                        
+                      </tbody>
+                      <tbody *ngIf="machineList.length==0">
+                        <tr>
+                          <td colspan="6">
+                            <p class="data-not-found"><b>No records found matching your search criteria.</b> </p>
+                          </td>
+                        </tr>
+                      </tbody>
+                  </table>
+              </div>
+  
+
+
+              <div class="row">
+                <div class="col-md-6">
+                  <app-pagination (goPage)="goToPage($event)"
+                  (goNext)="onNext()"
+                  (goPrev)="onPrev()"
+                  [pagesToShow]="5"
+                  [page]="pageno"
+                  [perPage]="limit"
+                  [count]="total"></app-pagination>
+                </div>
+      <div class="col-md-6">
+        <span style="width: 50%;float: right;">Total Number of Machine Items : {{total}}</span>
+      </div>
+              </div>
+
+
+          </div>
+          
+          
+          
+      </div>
+  </div>

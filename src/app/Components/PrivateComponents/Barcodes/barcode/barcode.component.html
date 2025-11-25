@@ -1,0 +1,5 @@
+<div class="barcode_area">
+  <div class="barcode_box" *ngIf="barcodeimg"><img [src]="domSanitizer.bypassSecurityTrustUrl(barcodeimg)" alt="" />
+  </div>
+  <a  (click)="PrintBarCode()" class="btn_light ml-0">Print Barcode</a>
+</div>

@@ -1,0 +1,20 @@
+#biIncubationconfirm .close {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #000;
+    text-shadow: 0 1px 0 #fff;
+    opacity: 1;
+    position: absolute;
+    right: 429px;
+    z-index: 99;
+    top: 29px;
+    background: #fff;
+    text-align: center;
+    width: 26px;
+    height: 23px;
+    border-radius: 50%;
+    box-shadow: 1px 2px 2px #333;
+    border: 1px solid #ddd;
+    cursor: pointer;
+}

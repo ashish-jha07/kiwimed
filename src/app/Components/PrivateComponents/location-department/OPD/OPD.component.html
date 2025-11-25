@@ -1,0 +1,174 @@
+<div>
+
+  <!-- no. of ot rooms -->
+  <div class="borderot pb-2">
+    <form [formGroup]="OTForm" focusOnFirstInvalidControl>
+
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="d-flex">
+            <label class="text-nowrap" for="flexCheckDefault">
+              No. of OPD Rooms <span class="mandatory">*</span>
+            </label>
+            <input class="form-control number-input" (focusout)="valueChange($event)"
+              [ngModelOptions]="{standalone: true}" [(ngModel)]="NumberOfOTRoom" type="number" min="1" max="15" value=""
+              (keypress)="numberOnly($event)" maxlength="2" [disabled]="isNumberOTRoomSaved">
+          </div>
+          <div class="text-danger" *ngIf="NumberOfOTRoom > 15 ">
+            Maximum no. of OPD rooms allowed 15
+          </div>
+          <div class="text-danger" *ngIf="NumberOfOTRoom <= 0 ">
+
+            No. of OPD Rooms can't be zero or blank.
+          </div>
+        </div>
+
+        <div class="col-md-6 text-right" *ngIf="OTRooms?.length > 0">
+          <div class="page_form_btn pb-0 pt-0">
+            <a class="page_btn" *ngIf="isNumberOTRoomSaved" (click)="editOTRoom()">Edit</a>
+            <a class="page_btn" (click)="OtRoomCancel()" *ngIf="OTForm.enabled">Cancel</a>
+            <button class="page_btn" *ngIf="!isNumberOTRoomSaved" type="submit" (click)="Save()">
+              Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 text-danger " *ngIf="duplicateerrormessageOT ">
+          {{duplicateerrormessageOT}}
+        </div>
+      </div>
+
+      <div class="row">
+        <ng-container formArrayName="opdRooms" *ngFor="let item of OTRooms.controls; let i = index;">
+          <ng-container [formGroupName]="i">
+            <div class="col-md-4 mb-3">
+              <div class="input-group">
+                <input maxlength="50" class="form-control" type="text" value="" formControlName="roomName" id="otroom"
+                  placeholder="Please enter OPD room">
+                <div class="input-group-append">
+                  <span *ngIf="OTForm.enabled" class="deleteBtn input-group-text" (click)="removeRoom(i)"><i
+                      class="fa fa-trash" aria-hidden="true"></i></span>
+                </div>
+              </div>
+              <div class="text-danger requiredval"
+                *ngIf=" OTRooms.controls[i].get('roomName')?.hasError('required') && this.OTRooms.touched ">
+                This field is required.
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </form>
+  </div>
+  <!-- no. of ot rooms -->
+
+  <!-- no. of storage  -->
+  <div class="borderot pb-2">
+    <form [formGroup]="OTFormNumberofStorage" focusOnFirstInvalidControl>
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <div class="d-flex">
+            <label class="text-nowrap" for="flexCheckDefault">
+              No of OPD Storage <span class="mandatory">*</span>
+            </label>
+            <input class="form-control number-input" (focusout)="valueChangeStorage($event)"
+              [ngModelOptions]="{standalone: true}" [(ngModel)]="NumberOfOTStorage" [disabled]="isNumberOTStorageSaved"
+              type="number" min="1" max="10" value="" (keypress)="numberOnly($event)" maxlength="2">
+          </div>
+          <div class="text-danger" *ngIf="NumberOfOTStorage > 10 ">
+            Maximum no. of OPD storage allowed 10
+          </div>
+          <div class="text-danger" *ngIf="NumberOfOTStorage <= 0 ">
+
+            No. of OPD storage can't be zero or blank.
+          </div>
+        </div>
+        <div class="col-md-6 text-right" *ngIf="OTStorage?.length >0">
+          <div class="page_form_btn pb-0 pt-0">
+            <a class="page_btn" *ngIf="isNumberOTStorageSaved" (click)="editOTStorageRoom()">Edit</a>
+            <a class="page_btn" (click)="OtStorageCancel()" *ngIf="OTFormNumberofStorage.enabled">Cancel</a>
+            <button class="page_btn" *ngIf="!isNumberOTStorageSaved" type="submit" (click)="saveStorage()">
+              Save</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-1">
+        <div class="col-md-6 text-danger " *ngIf="duplicateerrormessage ">
+          {{duplicateerrormessage}}
+        </div>
+      </div>
+
+      <div class="row">
+        <ng-container formArrayName="opdStorageRooms" *ngFor="let item1 of OTStorage.controls; let i = index;">
+          <ng-container [formGroupName]="i">
+            <div class="col-md-4 mb-3">
+              <div class="input-group">
+                <input maxlength="50" class="form-control" type="text" value="" formControlName="storageName"
+                  id="storage_{{i}}" placeholder="Please enter OPD storage">
+                <div class="input-group-append">
+                  <span *ngIf="OTFormNumberofStorage.enabled" class="deleteBtn input-group-text"
+                    (click)="removeStorage(i)"><i class="fa fa-trash" aria-hidden="true"></i></span>
+                </div>
+              </div>
+              <div class="text-danger requiredval"
+                *ngIf=" OTStorage.controls[i].get('storageName')?.hasError('required') && this.OTStorage.touched ">
+                This field is required.
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </div>
+    </form>
+  </div>
+  <!-- no. of storage -->
+
+</div>
+
+
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="filesaveopd">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>OPD Room</h3>
+      </div>
+      <div class="modal-body">
+
+        <P>OPD room save sucessfull.</P>
+
+
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" data-dismiss="modal">OK</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="filesaveOPDstorage">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>OPD Storage</h3>
+      </div>
+      <div class="modal-body">
+
+        <P>OPD Storage save sucessfull.</P>
+
+
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" data-dismiss="modal">OK</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

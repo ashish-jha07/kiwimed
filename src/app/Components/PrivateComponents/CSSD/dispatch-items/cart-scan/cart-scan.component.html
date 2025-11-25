@@ -1,0 +1,44 @@
+<div class="con_box con_border">
+  <h3>Dispatch Items</h3>
+</div>
+
+<div class="">
+  <div class="scan_box">
+    <div class="sterilization_col col_full">
+      <div class="module_form_label">
+        <label>{{headingLabel}}</label>
+      </div>
+      <div class="module_form_feild">
+        <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+        <!-- <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="sterilization_box box_lg" *ngIf="scanedCarts.length>0">
+    <div class="sterilization_box_in">
+      <h5>Recently Scanned Carts</h5>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Cart Id</td>
+              <td>Cart Name</td>
+              <td>Remove</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cart of scanedCarts">
+              <td><a (click)="UpdateCart(cart.id)">{{cart.id}}</a></td>
+              <td>{{cart.name}}</td>
+              <td><a (click)="RemoveCart(cart.id)"><i class="fa fa-trash-o"></i></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+

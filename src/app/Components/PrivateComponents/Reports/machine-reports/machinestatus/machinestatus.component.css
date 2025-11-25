@@ -1,0 +1,8 @@
+.calendar_icon {
+    position: absolute;
+    /* right: 10px; */
+    top: -7px;
+    font-size: 18px !important;
+    color: #666;
+    pointer-events: none;
+}

@@ -1,0 +1,23 @@
+<div class="con_box con_border">
+  <h3>Location Scan</h3>
+</div>
+
+<div class="scan_box">
+  <div class="sterilization_col col_full">
+    <div class="module_form_label">
+      <label>Select OT Location</label>
+    </div>
+    <div class="module_form_feild">
+      <input type="text"
+             [(ngModel)]="Location"
+             [typeahead]="locationList"
+             typeaheadOptionField="name"
+             (typeaheadOnSelect)="onSelect($event)"
+             #barcodeInput (input)="OnBarCodeScan()"
+             class="form-control">
+
+      <label class="text-danger" *ngIf="errorMsg">{{errorMsg}}</label>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,123 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title">{{header}}</h4>
+  </div>
+
+  <div class="modal-body">
+    <!------------ADD A LINE GRAPH ---------->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header"> CYCLE GRAPH </div>
+          <div class="card-body">
+            <div *ngIf="isVisibleChart">
+              <google-chart #chart
+                            [type]="type"
+                            [data]="customerChartData"
+                            [columnNames]="columnNames"
+                            [options]="options"
+                            [width]="width"
+                            [height]="height">
+              </google-chart>
+            </div>
+            <div *ngIf="!isVisibleChart" class="text-center">
+              <span class="text-danger text-center">Graph data not available.</span>
+            </div>
+          </div>
+          </div>
+
+
+      </div>
+    </div>
+
+    <!------------END LINE GRAPH------------->
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header"> CYCLE DATA: </div>
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>Phase No.</td>
+                    <td>Description</td>
+                    <td>Chamber Temperature (C °)</td>
+                    <td>Chamber Pressure (Bar)</td>
+                    <td>Phase start </td>
+                    <td>Phase end</td>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr *ngFor="let item of cycleResultData.ResultData; let i=index">
+                    <td>{{item.PhaseNumber}}</td>
+                    <td>{{item.Description}}</td>
+                    <td>{{item.ChamberTemperature}}</td>
+                    <td>{{item.ChamberPressure}}</td>
+                    <td>{{item.PhaseStart}}</td>
+                    <td>{{item.PhaseEnd}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-header"> CYCLE STATISTIC </div>
+          <div class="card-body">
+
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Min. Chamber temperature (°C)</b></td>
+                    <td width="50%">{{cycleResultData.MinChamberTemperature}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Chamber temperature (°C)</b></td>
+                    <td width="50%">{{cycleResultData.MaxChamberTemperature}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Min. Pressure (Bar)</b></td>
+                    <td width="50%">{{cycleResultData.MinPressureBar}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Max. Pressure (Bar)</b></td>
+                    <td width="50%">{{cycleResultData.MaxPressureBar}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Min. Steam Theoretical temperature (°C)</b></td>
+                    <td width="50%">{{cycleResultData.MinSteamTheoreticalTemperature}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Max. Steam Theoretical temperature (°C)</b></td>
+                    <td width="50%">{{cycleResultData.MaxSteamTheoreticalTemperature}}</td>
+                  </tr>
+                  <tr>
+                    <td width="50%" class="text-left"><b>Total cycle time</b></td>
+                    <td width="50%">{{cycleResultData.TotalCycleTime}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+    
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn modal_btn m-0" data-dismiss="modal" (click)="Cancel()">Close</button>
+  </div>
+</div>

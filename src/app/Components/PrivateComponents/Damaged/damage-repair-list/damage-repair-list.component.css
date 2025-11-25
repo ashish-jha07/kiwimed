@@ -1,0 +1,21 @@
+.damaged_search .module_form_feild {
+    margin-left: 0;
+    margin-right: 15px;
+    max-width: 300px;
+}
+.damaged_search .page_form {
+    width: 100%;
+    max-width: 400px;
+    padding-bottom: 0;
+}
+.damaged_search .page_form_btn {
+    text-align: right;
+    padding: 10px 0 20px;
+}
+.damaged_search .page_form button {
+    bottom: 10px;
+}
+.damaged_search .page_form .select_icon {
+    right: 15px;
+    top: 8px;
+}

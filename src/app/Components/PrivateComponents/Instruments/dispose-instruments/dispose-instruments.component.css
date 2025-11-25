@@ -1,0 +1,14 @@
+.sterilization_col label {
+    font-size: 15px
+}
+
+
+.sterilization_col .text-danger {
+    position: absolute;
+    bottom: -15px;
+    margin: 0 !important;
+    font-size: 12px !important;
+    padding: 0 !important;
+    line-height: 16px !important;
+    left: 0;
+  }

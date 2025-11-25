@@ -1,0 +1,35 @@
+
+.select_icon{
+
+    right: 15px !important;
+    top: 22px !important;
+
+}
+
+textarea.full_text_area {
+  width: 100%;
+  min-height: 70px;
+  border: none;
+  background: none;
+  resize: none;
+}
+
+.quantityText {
+  width: 50%;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  color: #8d9a9f;
+  padding: 6px 15px;
+  height: 42px;
+  border-radius: 5px
+}
+
+table.countsheet td {
+  width: 25% !important;
+  border: none;
+}
+
+  table.countsheet td > label {
+    font-size: 13px !important
+  }
+legend {width: auto;}

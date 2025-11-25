@@ -1,0 +1,69 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <!-- <h4 class="modal-title">{{header}}</h4> -->
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-12 operator_form" *ngIf="CountSheetData.length>0">
+      
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td>S. No.</td>
+                  <td>Category Name</td>
+                  <td>  Catalog Number            </td>
+                  <td>              Vendor</td>
+                  <td>Item Description              </td>
+                  <td>  Required Quantity            </td>
+                  <td>           Actual Quantity   </td>
+                  <td>   Damaged           </td>
+                  <td>          Missing    </td>
+                  <td>          Unmarked    </td>
+                  <td>          OR 1st Count    </td>
+                  <td>          OR Added TO Count    </td>
+                  <td>          OR Final Count    </td>
+                  <!--<td>Item Type</td>-->
+                </tr>
+              </thead>
+              <tbody>
+
+
+                <tr *ngFor="let countsheet of CountSheetData let i= index">
+                  <td>{{(countsheet.categoryName)!=''?i+1:''}}</td>
+                  <td>{{countsheet.categoryName}}</td>
+
+                  <td>{{countsheet.vendorCatalogNo}}</td>
+                  <td>{{countsheet.vendorName}}</td>
+                  <td>{{countsheet.itemDesc}}</td>
+                  <td>{{countsheet.required}}</td>
+                  <td>{{countsheet.actual}}</td>
+                  <td>{{countsheet.damaged}}</td>
+                  <td>{{countsheet.missing}}</td>
+                  <td>{{countsheet.unmarked}}</td>
+                  <td>{{countsheet.orFirstCount}}</td>
+                  <td>{{countsheet.orAddedCount}}</td>
+                  <td>{{countsheet.orfinalCount}}</td>
+<!--                  <td>{{countsheet.isReplacement==true?'Replacement':'Associated'}}</td>-->
+                </tr>
+
+              </tbody>
+
+            </table>
+          </div>
+          <div class="">
+            <i  class="btn btn-primary fa fa-2x fa-print print page_btn " title="Print" (click)="print()"></i>
+            <!--<button class="page_btn" type="button" (click)="print()"> Print Count Sheet </button>-->
+          </div>
+        
+      </div>
+    </div>
+  </div>
+  <!--<div class="modal-footer">
+    <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button>
+    <button class="btn modal_btn" (click)="save()">Save</button>
+  </div>-->
+</div>

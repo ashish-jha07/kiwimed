@@ -1,0 +1,135 @@
+<div class="con_box con_border mb-1">
+  <h3> Repair Instruments Report</h3>
+</div>
+
+<div class="con_box pt-0">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="InstrumentrepairReportForm">
+      <div class="sterilization_box_in">
+        <div class="damaged_search">
+          <div class="row">
+
+
+          </div>
+        </div>
+        <div class="damaged_search">
+          <div class="row">
+
+
+            <div class="col-md-2">
+
+              <input class="form-control" type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="from"
+                     #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+
+
+            <div class="col-md-2">
+
+              <input class="form-control" type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null"
+                     formControlName="to"  #dp1="bsDatepicker" autocomplete="off"
+                     bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span>
+
+            </div>
+
+
+
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="status">
+                <option value="0">Select Status</option>
+                <option *ngFor="let status of statusList" value="{{status.id}}">{{status.name}}</option>
+              </select>
+
+            </div>
+
+
+
+
+
+
+
+            <div class="col-md-2">
+              <input class="form-control" type="text" placeholder="Search Instrument Barcode" formControlName="search" maxlength="30" />
+              <!-- <button type="submit"><i class="fa fa-search"></i></button> -->
+            </div>
+
+
+
+
+
+            <div class="col-md-2">
+              <input class="form-control" type="text" placeholder="Vendor Name" formControlName="vendorname" maxlength="30" />
+              <!-- <button type="submit"><i class="fa fa-search"></i></button> -->
+            </div>
+
+
+
+
+            <div class="col-md-2  mt-0 pl-0 pr-0">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()" title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="repairdetaillist.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="SenttoRepairReport"
+                               [url]="downloadUrl"></app-file-export>
+
+
+            </div>
+
+          </div>
+
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Sr No.</td>
+                <td>Damaged Id</td>
+                <td>Item name</td>
+                <td>Item Barcode</td>
+                <td>Cost </td>
+                <td>Damaged On</td>
+                <td>Damaged Location</td>
+                <td>Expected Date</td>
+                <td>Sent By</td>
+                <td>Sent On</td>
+                <td>Status </td>
+                <td>Status Date </td>
+                <td>Vendor Name </td>
+              </tr>
+            </thead>
+            <tbody *ngIf="repairdetaillist.length>0">
+              <tr *ngFor="let set of repairdetaillist let i=index">
+                <td style="text-align: center">{{i+1}}</td>
+
+                <td>{{set.barcode}}</td>
+                <td>{{set.itemName}}</td>
+                <td>{{set.itemBarCode}}</td>
+                <td>{{set.cost}}</td>
+                <td>{{set.damagedOn | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{set.damageLocation}}</td>
+                <td>{{set.expectedDate| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{set.sentBy}}</td>
+                <td>{{set.sentOn| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{set.status}}</td>
+                <td>{{set.statusDate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{set.vendorName}}</td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="repairdetaillist.length==0">
+              <tr>
+                <td colspan="13">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

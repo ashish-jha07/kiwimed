@@ -1,0 +1,148 @@
+<div class="con_box con_border mb-0">
+  <h3> Reports</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <!--
+      <div class="sterilization_col" align="left">
+          <div class="module_form_label"><label>Search</label></div>
+          <div class="module_form_feild">
+            <input type="text" placeholder="" maxlength="30" [(ngModel)]="search" (change)="onTextChanged()" />
+          </div>
+        </div> -->
+    <!-- <div class="table-responsive ">
+        <table class="table">
+          <tbody>
+            <tr>
+              <td  width="280px" align="center"><a routerLink="/private/machineReports">Serialized Autoclave Information
+                  Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/operatorreports">Serialized Operator Information Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/machineperformancereport">Autoclave Performance Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/machineoperator">Serialized Lot Information Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/setreport">Serialized Set Information Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/missingreport">Missing Instruments Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/damagereport">Damaged Instruments Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/senttorepair">Under Repair Instruments Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/descarderreport">Discarded Instruments Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/frequentlyusedinstrumentreport">Frequently Used Instruments/Set Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/neverusedinstrumentreport">Never Used Instruments/Set Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/singleinstrumentreport">Single Instrument/Set Usage Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/instrumentpurchasereport">Instrument Purchase Report</a></td>
+            </tr>
+            <tr>
+              <td width="280px"><a routerLink="/private/patientmrno">Serialized Patient Tracking Information Report</a></td>
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div> -->
+    <div class="category_list reports">
+      
+      <ul class="report-icon" *ngIf="UserPermisionButton?.isView || UserPermisionButton?.isExport">
+        <li *ngFor="let item of reportpermission">
+          <a routerLink="{{item.routerLink}}">
+            <div class="category_box" [innerHTML]="item.displayName"></div>
+          </a>
+        </li>
+        <!-- <li> <a routerLink="/private/operatorreports">
+            <div class="category_box">
+              <p style="font-size:14px;">Serialized Operator Information Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/machineperformancereport">
+            <div class="category_box">
+              <p style="font-size:14px;">Autoclave Performance Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/machineoperator">
+            <div class="category_box">
+              <p style="font-size:14px;">Serialized Lot Information Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/setreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Serialized Set Information Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/missingreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Missing Instruments Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/damagereport">
+            <div class="category_box">
+              <p style="font-size:14px;">Damaged Instruments Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/senttorepair">
+            <div class="category_box">
+              <p style="font-size:14px;">Under Repair Instruments Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/descarderreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Discarded Instruments Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/frequentlyusedinstrumentreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Frequently Used Instruments/Set Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/neverusedinstrumentreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Never Used Instruments/Set Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/singleinstrumentreport">
+            <div class="category_box">
+              <p style="font-size:14px;">Single Instrument/Set Usage Report</p>
+            </div>
+          </a> </li>
+        <li> <a routerLink="/private/instrumentpurchasereport">
+            <div class="category_box">
+              <p style="font-size:14px;">Instrument Purchase Report</p>
+            </div>
+          </a> </li>
+          <li> <a routerLink="/private/patientmrno">
+            <div class="category_box">
+              <p style="font-size:14px;">Serialized Patient Tracking Information Report</p>
+            </div>
+          </a> </li> -->
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+

@@ -1,0 +1,59 @@
+<form [formGroup]="damagedInstrumentForm" focusOnFirstInvalidControl>
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="cancel()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title">Discard Damaged Item</h4>
+        </div>
+        <div class="modal-body">
+
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Discarded By </label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" formControlName="discardedBy" readonly />
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('discardedBy').hasError('required') && damagedInstrumentForm.controls.discardedBy.touched">
+                        *Discarded By Is Required
+                    </div>
+                </div>
+            </div>
+
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Discarded On</label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" id="date" [bsConfig]="bsdatepickerConfig" placeholder="" formControlName="discardedOn" #dp="bsDatepicker"
+                        [maxDate]="maximumDate" [minDate]="discardMinDate" autocomplete="off" bsDatepicker  #datePicker (onHidden)="onValueChange()"/>
+                    <span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                    </span>
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('discardedOn').hasError('required') && damagedInstrumentForm.controls.discardedOn.touched">
+                        *Discarded On Is Required
+                    </div>
+                </div>
+            </div>
+            <div class="clear-div"></div>
+
+            <div class="sterilization_col col_full">
+                <div class="module_form_label"> 
+                    <label>Comment / Reason</label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <textarea formControlName="comment" maxlength="4000"></textarea>
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('comment').hasError('required') && damagedInstrumentForm.controls.comment.touched">
+                            *Comment Is Required
+                        </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn modal_btn" data-dismiss="modal" (click)="cancel()">cancel</button>
+            <button *ngIf="UserPermisionButton?.isEdit" type="submit" class="btn modal_btn" (click)="save()">Save</button>
+        </div>
+    </div>
+    <!-- /.modal-content -->
+</form>

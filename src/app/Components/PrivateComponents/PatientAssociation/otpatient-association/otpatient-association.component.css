@@ -1,0 +1,19 @@
+.otp_col_table_col .module_form_feild {
+  margin-left: 15px;
+}
+  .otp_col_table_col .module_form_feild input {
+    height: 30px;
+  }
+
+  .checkbox_field input[type="checkbox"]:not(old)+label {
+
+    word-break: break-all;
+}
+.add_disposable_check .checkbox_field {
+
+  width: 60% !important;
+
+}
+.otp_col_table_col{
+  word-break: break-all;
+}

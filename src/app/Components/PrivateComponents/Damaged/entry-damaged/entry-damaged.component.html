@@ -1,0 +1,130 @@
+<form [formGroup]="damagedInstrumentForm" focusOnFirstInvalidControl>
+  <div class="con_box">
+    <div class="sterilization_box">
+
+
+      <div class="sterilization_box_in">
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header">Damaged Item</div>
+              <div class="card-body">
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Item ID</label>
+                    <label class="mandatory">*</label>
+                  </div>
+                  <div class="col-md-3">
+                    <input class="form-control" (input)="getByBarcode($event.target.value)" maxlength="50"
+                      placeholder="Enter Or Scan Barcode" formControlName="itemBarCode" type="text" />
+                    <div class="text-danger"
+                      *ngIf="damagedInstrumentForm.get('itemBarCode').hasError('required') && damagedInstrumentForm.controls.itemBarCode.touched">
+                      *Barcode Is Required
+                    </div>
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('itemBarCode').hasError('barcodeErrors')">
+                      {{barcodeErr}}
+                    </div>
+
+                    <div class="text-danger"
+                      *ngIf="damagedInstrumentForm.get('itemBarCode').hasError('barcodeidCheck')">
+                      Item Is Not Available
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-right" *ngIf="barcodeDetails && barcodeDetails.name">
+                    <label>Item Name</label>
+                  </div>
+                  <div class="col-md-3" *ngIf="barcodeDetails && barcodeDetails.name">
+                    <span class="filled_label"> {{barcodeDetails.name }}</span>
+                  </div>
+
+
+                </div>
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right" *ngIf="barcodeDetails && barcodeDetails.inventoryTypeId === 2 ">
+                    <label>Quantity</label>
+                  </div>
+                  <div class="col-md-3" *ngIf="barcodeDetails && barcodeDetails.inventoryTypeId === 2 ">
+                    <input class="form-control" formControlName="quantity" [numbersOnly]="availableQty" type="text"
+                      placeholder="Enter Quantity" />
+                    <label *ngIf="damagedInstrumentForm.get('quantity').hasError('maxLength')" class="text-danger">*
+                      Maxmimum available quantity is {{availableQty}}</label>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <label>Reported By </label>
+                  </div>
+                  <div class="col-md-3">
+                    <input readonly class="form-control" type="text" formControlName="reportedBy" placeholder="" />
+                    <div class="text-danger"
+                      *ngIf="damagedInstrumentForm.get('reportedBy').hasError('required') && damagedInstrumentForm.controls.reportedBy.touched">
+                      *Reported By Is Required
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Damaged On</label>
+                    <label class="mandatory">*</label>
+                  </div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" id="date" [bsConfig]="bsdatepickerConfig" placeholder=""
+                      formControlName="damagedOn" #dp="bsDatepicker" [maxDate]="maximumDate" autocomplete="off"
+                      bsDatepicker #datePicker (onHidden)="onValueChange()" />
+                    <span class="calendar_icon">
+                      <i class="fa fa-calendar"></i>
+                    </span>
+                    <div class="text-danger"
+                      *ngIf="damagedInstrumentForm.get('damagedOn').hasError('required') && damagedInstrumentForm.controls.damagedOn.touched">
+                      *Damaged On Is Required
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <label>Damage Location</label>
+                    <label class="mandatory">*</label>
+                  </div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="damageLocation">
+                      <option value='0'>Select </option>
+                      <option *ngFor="let location of damagelocations" value="{{location.id}}">{{location.name}}
+                      </option>
+                    </select>
+
+                    <div class="text-danger"
+                      *ngIf="(damagedInstrumentForm.get('damageLocation').value=='0') && damagedInstrumentForm.get('damageLocation').touched">
+                      *Damage location Is Required
+                    </div>
+                  </div>
+                </div>
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <label>Comment </label>
+                  </div>
+                  <div class="col-md-3">
+                    <textarea class="form-control" formControlName="comment" maxlength="4000"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-12 text-right">
+            <button class="page_btn" type="button" (click)="Cancel()"><i class="fa fa-times"></i> Cancel</button>
+            <button *ngIf="UserPermisionButton?.isCreate" class="page_btn" type="submit" (click)="save()"><i
+                class="fa fa-save"></i> Save</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</form>

@@ -1,0 +1,35 @@
+.uploaded_images {
+    overflow-x: auto;
+    padding: 10px 0;
+}
+.uploaded_image_table {
+    display: table;
+    width: 100%;
+}
+.uploaded_image_table .uploaded_image {
+    float: none;
+    display: table-cell;
+    width: 140px;
+    margin: 0;
+    padding-right: 15px;
+}
+
+.uploaded_image_table .uploaded_image img {
+    max-width: 140px;
+    height: 140px;
+}
+.uploaded_image_in { position: relative; display: inline-block; }
+.uploaded_image .uploaded_image_in .del_image {
+    position: absolute;
+    right: -8px;
+    top: -8px;
+    background: #006a9a;
+    padding: 0;
+    color: #fff;
+    width: 25px;
+    height: 25px;
+    text-align: center;
+    border-radius: 100%;
+    font-size: 14px;
+    cursor: pointer;
+}

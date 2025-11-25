@@ -1,0 +1,21 @@
+.trbody {
+  cursor: pointer;
+}
+
+.tdbody {
+  text-align: center !important;
+}
+
+td.tdbody.cat-sorting {
+  width: 50%;
+}
+
+.cat-sorting span .fa-sort-asc {
+  position: relative;
+  top: 4px;
+}
+
+.cat-sorting span .fa-sort-desc {
+  position: relative;
+  top: -2px;
+}

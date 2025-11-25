@@ -1,0 +1,42 @@
+<!-- <app-navbar></app-navbar> -->
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <h3 class="col-md-9">Scan Location For - {{PageTitle}}</h3>
+    <div class="col-md-3 text-right"><a routerLink="{{RedirectURL}}" class="page_btn" title="Back To {{PageTitle}}"><i class="fa fa-arrow-left"></i></a> </div>
+  </div>
+</div>
+
+
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <div class="scan_box">
+      <div class="module_form_label">
+        <label>Scan Location For - {{PageTitle}}</label>
+      </div>
+      <!-- <div class="scan_id_number"><span>c</span></div> -->
+      <div class="module_form_feild">
+        <!--<select type="text" (focus)="errorMsg=null" placeholder="" maxlength="30" [(ngModel)]="Location">
+      <option value=null>Select Location</option>
+      <option [value]=location.id *ngFor="let location of locationList">{{location.name}}</option>
+    </select>-->
+
+        <input type="text"
+               [(ngModel)]="Location"
+               [typeahead]="locationList"
+               typeaheadOptionField="name"
+               (typeaheadOnSelect)="onSelect($event)"
+               #barcodeInput (input)="OnBarCodeScan()"
+               class="form-control">
+
+        <label class="text-danger" *ngIf="errorMsg">{{errorMsg}}</label>
+        <!--<span class="select_icon">
+      <i class="fa fa-angle-down"></i>
+    </span>-->
+      </div>
+    </div>
+    <!--<div class="scan_box_btn">
+      <a (click)="Next()">Next</a>
+    </div>-->
+  </div>
+</div>

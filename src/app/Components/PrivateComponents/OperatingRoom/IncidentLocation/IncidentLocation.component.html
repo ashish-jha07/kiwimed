@@ -1,0 +1,41 @@
+<!-- <app-navbar></app-navbar> -->
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <div class="col-8">
+      <h3>Select OT Location</h3>
+    </div>
+    <div class="col-4 text-right">
+      <b> {{locationName}}</b>
+    </div>
+  </div>
+</div>
+
+
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <div class="scan_box">
+      <div class="sterilization_col col_full">
+        <div class="module_form_label">
+          <label>Select OT Location</label>
+        </div>
+        <div class="module_form_feild">
+          <input type="text"
+                 [(ngModel)]="Location"
+                 [typeahead]="locationList"
+                 typeaheadOptionField="name"
+                 (typeaheadOnSelect)="onSelect($event)"
+                 (input)="OnBarCodeScan()"
+                 class="form-control">
+
+          <!-- <label class="text-danger" *ngIf="errorMsg">{{errorMsg}}</label> -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div style="display:none" class="scan_box_btn">
+    <a (click)="Next()">Next</a>
+  </div>
+</div>
+

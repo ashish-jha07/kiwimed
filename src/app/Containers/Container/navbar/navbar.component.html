@@ -1,0 +1,59 @@
+<div class="con_box nav-left-panel square scrollbar-cyan bordered-cyan" id="sidebar-wrapper">
+  <!-- *ngIf="shownavbar==true" -->
+  <ul class="page_nav">
+    <!-- <li *appIfPermission="[UserPermision[0].menuName,UserPermision[0].contextId]"><a routerLink="/private/home" class="active">Home</a></li>
+
+    <li *appIfPermission="[UserPermision[1].menuName,UserPermision[1].contextId]"><a routerLink="/private/operaters">Operators</a></li>
+    <li *appIfPermission="[UserPermision[2].menuName,UserPermision[2].contextId]"><a routerLink="/private/machines">Machines</a></li>
+    <li *appIfPermission="[UserPermision[3].menuName,UserPermision[3].contextId]"><a routerLink="/private/categories">Category</a></li>
+    <li *appIfPermission="[UserPermision[4].menuName,UserPermision[4].contextId]"><a routerLink="/private/instruments">Instruments</a></li>
+    <li *appIfPermission="[UserPermision[5].menuName,UserPermision[5].contextId]"><a routerLink="/private/sets">Sets</a></li>
+    <li *appIfPermission="[UserPermision[6].menuName,UserPermision[6].contextId]"><a routerLink="/private/controlPoint">Control Point</a></li>
+    <li *appIfPermission="[UserPermision[7].menuName,UserPermision[7].contextId]"><a routerLink="/private/missingList">Missing</a></li>
+    <li *appIfPermission="[UserPermision[8].menuName,UserPermision[8].contextId]"><a routerLink="/private/damagedRepairList">Damaged</a></li>
+    <li *appIfPermission="[UserPermision[9].menuName,UserPermision[9].contextId]"><a routerLink="/private/reportlist">Reports</a></li>
+    <li *appIfPermission="[UserPermision[10].menuName,UserPermision[10].contextId]"><a routerLink="/private/alllocations">Locations Configuration</a></li> -->
+    <!-- <li class="navbarClassItem" ><a routerLink="user-roles-persmission-listing" [routerLinkActive]="'is-active'" class="active"><span [innerHTML]="'User Role and Permission'"></span></a></li> -->
+
+
+
+
+
+
+    <li class="navbarClassItem" *ngFor="let item of navbarList?.navBarMenuViewModelLists">
+      <a (click)="callmenu(item)" [routerLinkActive]="'is-active'" class="active">
+        <span [innerHTML]="item.displayName"></span>
+      </a></li>
+    <li *ngIf="navbarList?.moduleAccess?.isCSSD==true && navbarList?.moduleAccess?.isDecontamination==true">
+      <a href="#decon-menu" data-toggle="collapse" data-parent="#MainMenu"><i class="fa fa-kaaba"></i> Decontamination  <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+      <div class="collapse sub-menu" id="decon-menu">
+        <a routerLink="/private/de-con/decon-receive-cart-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Receive Items</a>
+        <a routerLink="/private/de-con/decon-cleaning-item-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Cleaning</a>
+        <a routerLink="/private/de-con/decon-disinfection"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Disinfection</a>
+        <a routerLink="/private/de-con/decon-unload-disinfection"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Disinfection Unload</a>
+        <a routerLink="/private/de-con/decon-receive-lonar-item"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Receive Loaner Items</a>
+      </div>
+    </li>
+    <li *ngIf="navbarList?.moduleAccess?.isCSSD==true && navbarList?.moduleAccess?.isPackingAssembly==true">
+      <a href="#control-menu" data-toggle="collapse" data-parent="#MainMenu"><i class="fa fa-boxes"></i> Control & Packing  <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+      <div class="collapse sub-menu" id="control-menu">
+        <a routerLink="/private/control-packing/assembly-packing"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Assembly And Packing</a>
+        <a routerLink="/private/control-packing/load-sterilizer-machine-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Load Sterilizer</a>
+        <a routerLink="/private/control-packing/unload-sterilizer-machine-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Unload Sterilizer</a>
+        <a routerLink="/private/control-packing/recall-lot/bi-recalls"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Recall LOT</a>
+        <a routerLink="/private/control-packing/bi-monitoring"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> BI Monitoring</a>
+      </div>
+    </li>
+    <!-- <li *ngIf="currentRoleId==4">
+      <a href="#ot-storage-menu" data-toggle="collapse" data-parent="#MainMenu"><i class='fa fa-tools f-18'></i> OT Storage Area <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+      <div class="collapse sub-menu" id="ot-storage-menu">
+        <a routerLink="/private/instruments"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>OT Storage </a>
+        <a routerLink="/private/near-expiry-items-report"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Near Expiry Report</a>
+        <a routerLink="/private/expired-items-report"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Expired Items Reports </a>
+      </div>
+    </li> -->
+  </ul>
+  
+</div>
+<!-- <app-cssd-navbar *ngIf="currentRoleId==3"></app-cssd-navbar> -->
+

@@ -1,0 +1,211 @@
+<div class="con_box con_border">
+  <h3>OR Scheduler <i class='fa fa-angle-double-right'></i> <span class='sub-heading'>Create New Case</span></h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box">
+    <div class="sterilization_box_in p-0">
+      <form [formGroup]="addCaseForm">
+        <div class="row">
+          <div class="col-sm-3">
+            <h2>Doctor</h2>
+            <input type="text" class="form-control" placeholder="" formControlName="Doctor" maxlength="30"
+                   [typeahead]="doctorsList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                   typeaheadOptionField="name" />
+            <label class="text-danger"
+                   *ngIf="addCaseForm.get('Doctor').touched &&  addCaseForm.get('Doctor').value==''">
+              * Doctor is required
+            </label>
+          </div>
+          <div class="col-sm-3">
+            <h2>Operating Room</h2>
+            <select class="form-control" formControlName="OperationRoom">
+              <option value="0">Select</option>
+              <option *ngFor="let location of otLocations" value="{{location.id}}">{{location.name}}</option>
+            </select>
+            <label class="text-danger"
+                   *ngIf="addCaseForm.get('OperationRoom').touched &&  addCaseForm.get('OperationRoom').value==0">
+              * Operating room is required
+            </label>
+          </div>
+          <div class="col-md-3">
+            <h2>Case Date/Time</h2>
+            <input class="form-control" type="text" placeholder="" formControlName="CaseDateTime" [bsConfig]="bsdatepickerConfig"
+                   #dp="bsDatepicker" autocomplete="off" bsDatepicker #datePicker (onHidden)="onValueChange()" [minDate]="minDate" /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            <label class="text-danger"
+                   *ngIf="addCaseForm.get('CaseDateTime').touched &&  addCaseForm.get('CaseDateTime').value==null">
+              *Case date/time is required
+            </label>
+          </div>
+          <div class="col-sm-3">
+            <h2>Priority</h2>
+            <label><input type="checkbox" formControlName="Priority"> High</label>
+          </div>
+        </div>
+      </form>
+
+      <div class="card mt-4">
+        <div class="card-header"> Add Case Requirements Details </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-2">
+              <label>Search Item</label>
+            </div>
+            <div class="col-md-4 pr-0">
+              <div class="input-group">
+                <input [(ngModel)]="barcode"
+                       [typeaheadAsync]="true"
+                       [typeahead]="dataSource"
+                       (typeaheadLoading)="changeTypeaheadLoading($event)"
+                       (typeaheadOnSelect)="onSelect($event)"
+                       (typeaheadNoResults)="onTypeaHeadNoResults($event)"
+                       [typeaheadOptionsLimit]="10"
+                       typeaheadOptionField="itemFullName"
+                       placeholder="Enter Name / Keydot / BarCode"
+                       typeaheadWaitMs="500"
+                       class="form-control h-30">
+              </div>
+              <!--<input type="text" [(ngModel)]="barcode" [typeahead]="itemsList" typeaheadOptionField="itemFullName"
+              (typeaheadOnSelect)="onSelect($event)" #barcodeInput (input)="onItemNameChange($event)"
+              class="form-control h-30" placeholder="Enter Name / Keydot / BarCode">-->
+              <div class="row p-absolute">
+                <label class="text-danger col-sm-12" *ngIf="typeaheadNoResults">No items found with entered text.</label>
+                <!-- <label class="text-danger col-sm-12" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label> -->
+              </div>
+            </div>
+            <div class="col-md-1 text-left mt-1">
+              <div *ngIf="typeaheadLoading">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="sr-only">Loading...</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-1">
+              <label>Comment</label>
+            </div>
+            <div class="col-md-4 input-group">
+              <textarea type="text" [(ngModel)]="otcomments" class="form-control"
+                        placeholder="Comment"></textarea>
+            </div>
+          </div>
+
+          <div class="table-responsive" *ngIf="caseCartItems.length>0">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td>Item Name</td>
+                  <td>Item Description</td>
+                  <td>Quantity</td>
+                  <td>Action</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let cartItem of caseCartItems; let i=index">
+                  <td>{{cartItem.itemName}}</td>
+                  <td>{{cartItem.description}}</td>
+                  <td width="200px">
+                    <input type="text" class="form-control p-1 m-0" [numbersOnly]
+                           [(ngModel)]="cartItem.quantity" [readonly]="cartItem.itemTypeId==1" maxlength="3" />
+                  </td>
+                  <td width="100px">
+                    <a (click)="removeCartItem(cartItem)" title="Delete">
+                      <i class="fa fa-trash"
+                         aria-hidden="true"></i>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()"  [pagesToShow]="5"
+                          [page]="pageNo" [perPage]="pageLimit" [count]="totalItems"></app-pagination> -->
+        </div>
+      </div>
+
+
+
+
+      <div id="print-section" class="custom-print" style="display:none;">
+        <div class="container">
+          <div class="row">
+            <div class="col-12 col-md-12 text-center">
+              <h3>Case Cart Details</h3>
+              <hr />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6 col-6">
+              Case Id : <strong>{{caseCartData.CaseId}}</strong>
+            </div>
+            <!--<div class="col-sm-6 col-6">
+              Operating Room : <strong>{{caseCartData.OTRoomName}}</strong>
+            </div>-->
+          </div>
+
+          <div class="row">
+            <div class="col-sm-6 col-6">
+              Doctor : <strong>{{caseCartData.Doctor}}</strong>
+            </div>
+            <div class="col-sm-6 col-6">
+              Operating Room : <strong>{{caseCartData.OTRoomName}}</strong>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-sm-6 col-6">
+              Case Date/Time : <strong>{{caseCartData.CaseDateTime | date:homeService.SystemDateFormats.longDateFormatClient }}</strong>
+            </div>
+            <div class="col-sm-6 col-6">
+              Priority : <strong>{{caseCartData.Priority?'High':'Normal'}}</strong>
+            </div>
+          </div>
+          <div class="card mt-4">
+            <div class="card-header"> Case Requirements Details </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-md-12">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <td>S. No.</td>
+                        <td>Item Name</td>
+                        <td>Item Description</td>
+                        <td>Quantity</td>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let cartItem of caseCartItems; let i=index">
+                        <td>{{i+1}}</td>
+                        <td>{{cartItem.itemName}}</td>
+                        <td>{{cartItem.description}}</td>
+                        <td>
+                          {{cartItem.quantity}}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12">
+              Comment : {{otcomments}}
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="row">
+        <div class="col-sm-3 col-md-4 mt-3 offset-md-8 text-right">
+          <button href="#" class="page_btn" type="submit" (click)="onSaveClick(1)">Save</button>
+          <button href="#" class="page_btn" type="submit" (click)="onSaveClick(2)">Print</button>
+          <button printSectionId="print-section" [useExistingCss]="true" class="page_btn" ngxPrint style="display:none;" #printButton>Print</button>
+
+          <button type="button" (click)="onCancelClick()" class="page_btn">Cancel</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

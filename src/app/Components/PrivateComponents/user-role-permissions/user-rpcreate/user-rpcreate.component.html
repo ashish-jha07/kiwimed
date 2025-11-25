@@ -1,0 +1,207 @@
+  <div class="con_box">
+    <div class="">
+  <form [formGroup]="userRPForm" (ngSubmit)="onSubmit()" class="userrole" focusOnFirstInvalidControl>
+  <div class="sterilization_box_in p-0">
+
+    <div class="row mb-4">
+      <div class="col-sm-12">
+        <div class="card">
+          <div class="card-header">
+             Roles and Permissions
+          </div>
+          <div class="card-body">
+
+
+    <!-- rolename -->
+    <div class="formInputs">
+      <div class="row mb-4" >
+        <div class="col-md-2 text-left"><label>Role Name</label><span class="mandatory">*</span></div>
+         <div class="col-md-3"><input (input)="getByRoleName($event.target.value)" class="form-control" type="text" 
+                 placeholder="" formControlName="name" 
+                 id="rolename" maxlength="50" />
+             <label class="text-danger text-left"
+                 *ngIf="userRPForm.get('name').touched && (userRPForm.get('name').value==null || userRPForm.get('name').value.trim()=='')">
+                 Please enter role name.</label>    
+                 <label class="text-danger text-left"
+                 *ngIf="roleerrormessage!=null && roleerrormessage!=''">{{roleerrormessage}}</label>        
+         </div>
+         
+     </div>
+
+
+      <div class="row mb-4">
+        <div class="col-md-2 text-left"><label>Description </label></div>
+        <div class="col-md-3">
+          <textarea class="form-control" formControlName="description" maxlength="4000"></textarea>
+
+        </div>
+      </div>
+
+      <!-- Module access -->
+      
+      <div formGroupName="moduleAccess" class="mb-4">
+        <div class="row mb-4">
+        <!-- <div class="checkbox"> -->
+          <div class="col-md-2 text-left">
+          <label>User Access
+          </label>
+          </div>
+          <div class="col-md-8">
+            
+            <ng-container *ngIf="userRPForm.get('moduleAccess').get('isCSSD').value == null && userRPForm.get('moduleAccess').get('isOT').value ==null && userRPForm.get('moduleAccess').get('isOPD').value ==null">
+              
+              
+                <label class="text-danger text-left">No department configured
+                </label>
+             
+            </ng-container>
+             
+          <label *ngIf="userRPForm.get('moduleAccess').get('isCSSD').value != null">
+            <input  type="checkbox" formControlName="isCSSD">CSSD
+          </label>
+          <label *ngIf="userRPForm.get('moduleAccess').get('isOT').value !=null">
+            <input type="checkbox" formControlName="isOT">OT
+          </label>
+          <label *ngIf="userRPForm.get('moduleAccess').get('isOPD').value !=null">
+            <input type="checkbox" formControlName="isOPD">OPD
+          </label>
+          </div>
+        <!-- </div> -->
+        </div>
+
+          <ng-container *ngIf="userRPForm.value.moduleAccess.isCSSD === true && userRPForm.get('moduleAccess').get('isCSSD').value">
+          <div class="row mb-4">
+            <div class="col-md-2 text-left">
+            <label>Restrict Access
+            </label>
+           </div>
+           <div class="col-md-8">
+          <label *ngIf="userRPForm.get('moduleAccess').get('isDecontamination').value != null">
+            <input #input1 type="checkbox" formControlName="isDecontamination">Decontamination Module
+          </label>
+          <label *ngIf="userRPForm.get('moduleAccess').get('isPackingAssembly').value != null">
+            <input type="checkbox" formControlName="isPackingAssembly">Packing and Assembly Module
+          </label>
+          <label class="text-danger text-left" *ngIf="userRPForm.get('moduleAccess').get('isDecontamination').value != null && userRPForm.get('moduleAccess').get('isPackingAssembly').value != null && userRPForm.get('moduleAccess').get('isDecontamination').value==false && userRPForm.get('moduleAccess').get('isPackingAssembly').value==false && isSubmited">
+            
+                Please select either decontamination module or packing and assembly module.
+           
+        </label>
+          </div>
+          
+          </div>
+          </ng-container>
+          
+        <!-- </div> -->
+
+         
+      </div>
+      
+      <!-- assign permission -->
+      <!-- <div class="row mb-1">
+        <div class="col-md-2">
+          <label class="tableLabel">Assign Permissions</label>
+        </div>
+        </div> -->
+      <div class="row assignPermissiontable" formArrayName="roleAssignPermissions">
+        
+          <div class="col-md-2">
+            <label class="tableLabel">Assign Permissions</label>
+      </div>
+      <div class="col-md-10">
+        <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr class="tableHeaderRow">
+              <th class="text-left">Modules</th>
+              <th style="width: 12%;" *ngFor="let tableHeader of tableHeaders">{{tableHeader}}</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let check of controls; let i=index" [formGroupName]="i">
+              <td ><input type="text" formControlName="menuName" class="tableInventoryNames" value="{{menuList[i]}}"
+                  readonly>
+              </td>
+              <td class="text-center" ><input (click)="permissionViewSelect(i,check.get('isCreate').value)" *ngIf="check.get('isCreate').value != null" type="checkbox" formControlName="isCreate"></td>
+              <td class="text-center" ><input (click)="permissionViewSelect(i,check.get('isEdit').value);edituncheck(i)" *ngIf="check.get('isEdit').value != null" type="checkbox" formControlName="isEdit"></td>
+              <td class="text-center" ><input (click)="unCheckAllpermission(i)" *ngIf="check.get('isView').value != null" type="checkbox" formControlName="isView"></td>
+              <td class="text-center" ><input (click)="permissionViewSelect(i,'isDiscard',check.get('isDiscard').value)" *ngIf="check.get('isDiscard').value != null" type="checkbox" formControlName="isDiscard"></td>
+              <td class="text-center" ><input (click)="permissionViewSelect(i,check.get('isExport').value)"  *ngIf="check.get('isExport').value != null" type="checkbox" formControlName="isExport"></td>
+              <td class="text-center" ><input (click)="permissionViewSelect(i,check.get('isImport').value)"  *ngIf="check.get('isImport').value != null" type="checkbox" formControlName="isImport"></td>
+
+            </tr>
+
+          </tbody>
+        </table>
+        </div>
+      </div>
+      </div>
+      <!-- </div> -->
+    </div>
+
+    <!-- <div id="formButtons" [ngClass]="{viewmode: viewModeActive=== true}">
+      <span>
+        <button type="reset" class="btn btn-danger">Reset</button>
+        <button type="button" class="btn btn-warning">Cancel</button>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </span>
+    </div> -->
+    <!-- <div class="row">
+      <div class="col-md-12 text-right">
+          <div class="page_form_btn pb-0 pt-0 "  >
+              <a class="page_btn" (click)="navigateToviewPAge()">Cancel</a>
+              
+              <button  class="page_btn" 
+              type="submit"   >
+              Save
+           </button>
+            </div>
+      </div>
+
+
+  </div> -->
+  
+
+  </div>
+  </div>
+  </div>
+
+  </div>
+  </div>
+  <div class="row">
+    <div class="col-10 text-right">
+
+      <div class="page_form_btn" style="display:inline-block;">
+        <button  class="page_btn"  *ngIf="!roleId"
+         (click)="reset()">
+         <i class="fa fa-refresh" aria-hidden="true"></i> Reset
+        </button>
+        <button class="page_btn" type="button" (click)="gotTolist()">
+          <i class="fa fa-times"></i>
+          Cancel
+        </button>
+        <button  class="page_btn" type="button" *ngIf="!isAddMode" (click)="editRolepermission()">
+          <i class="fa fa-pen"></i>
+          Edit
+        </button>
+        <button  class="page_btn"  *ngIf="isAddMode"
+                type="submit" >
+          <i class="fa fa-save"></i> {{roleId ? 'Update' :  'Save'}}
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+</form>  
+</div>
+</div>
+
+  <!-- Button for view mode -->
+  <!-- <div [ngClass]="{viewmode: viewModeActive=== false, viewmodeON: viewModeActive === true }">
+    <span>
+      <button type="button" class="btn btn-warning">Edit permissions</button>
+    </span>
+  </div> -->
+<!-- </div> -->

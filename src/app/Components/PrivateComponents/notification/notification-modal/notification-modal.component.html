@@ -1,0 +1,160 @@
+<div class="modal-content">
+  <div class="modal-header">
+      <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+      <h4 class="modal-title">Notification Details</h4>
+    </div>
+    <div class="modal-body" >
+
+        <div class="sterilization_col col_full">
+            <div class="module_form_label"><label><b>Title</b></label></div>
+            <div class="module_form_feild"><span>{{Notification.title}}</span></div>
+        </div>
+        <div class="sterilization_col col_full">
+            <div class="module_form_label"><label><b>Description</b></label></div>
+            <div class="module_form_feild"><span>{{Notification.description}}</span></div>
+        </div>
+        <div class="sterilization_col col_full">
+            <div class="module_form_label"><label><b>Notification On</b></label></div>
+            <div class="module_form_feild"><span>{{Notification.notificationDate | date: homeService.SystemDateFormats.longDateFormatClient}}</span></div>
+        </div>
+    
+        <div class="sterilization_col " *ngIf="Notification.isRead ==true">
+            <div class="module_form_label"><label><b>Read By</b></label></div>
+            <div class="module_form_feild"><span>{{Notification.readBy}}</span></div>
+        </div>
+    
+        <div class="sterilization_col " *ngIf="Notification.isRead==true">
+            <div class="module_form_label"><label><b>Read On</b></label></div>
+            <div class="module_form_feild"><span>{{Notification.readOn | date: homeService.SystemDateFormats.longDateFormatClient}}</span></div>
+        </div>
+    
+
+      <!-- Machine Maintanance Details -->
+      <div *ngIf="MachineMaintanenceDetails">
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Machine Name</b></label></div>
+              <div class="module_form_feild"><span>{{MachineMaintanenceDetails.machineName}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Machine Status</b></label></div>
+              <div class="module_form_feild"><span>{{MachineMaintanenceDetails.machineStatus}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Last Maintanance Date</b></label></div>
+              <div class="module_form_feild">
+                  <span *ngIf="MachineMaintanenceDetails.isFirstSchedule==false">{{MachineMaintanenceDetails.lastPPMDate | date : homeService.SystemDateFormats.longDateFormatClient}}</span>
+                  <span *ngIf="MachineMaintanenceDetails.isFirstSchedule==true">First Maintenance Schedule</span>
+                
+                </div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Next PPM Date</b></label></div>
+              <div class="module_form_feild"><span>{{MachineMaintanenceDetails.nextPPMDate | date:homeService.SystemDateFormats.clientShortDateFormat}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Maintenance By</b></label></div>
+              <div class="module_form_feild"><span>{{MachineMaintanenceDetails.maintenanceBy}}</span></div>
+          </div>
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Maintenance Doc</b></label></div>
+              <div class="module_form_feild"><span>{{MachineMaintanenceDetails.maintenanceDoc}}</span></div>
+          </div>
+       
+          
+      </div>
+
+      <div *ngIf="SterilizationItemExpiryDetails">
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Item Name</b></label></div>
+              <div class="module_form_feild"><span>{{SterilizationItemExpiryDetails.itemName}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Packaged On</b></label></div>
+              <div class="module_form_feild"><span>{{SterilizationItemExpiryDetails.packagedOn | date:homeService.SystemDateFormats.longDateFormatClient}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Lot Number</b></label></div>
+              <div class="module_form_feild"><span>{{SterilizationItemExpiryDetails.lotNumber}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Sterilized On</b></label></div>
+              <div class="module_form_feild"><span>{{SterilizationItemExpiryDetails.sterilizedOn | date:homeService.SystemDateFormats.longDateFormatClient}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Machine</b></label></div>
+              <div class="module_form_feild"><span>{{SterilizationItemExpiryDetails.machine}}</span></div>
+          </div>
+       
+
+      </div>  
+
+      <div *ngIf="OTModuleNotificationDetails">
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Association Id</b></label></div>
+              <div class="module_form_feild"><span>{{OTModuleNotificationDetails.associationId}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Association On</b></label></div>
+              <div class="module_form_feild"><span>{{OTModuleNotificationDetails.associationOn | date:homeService.SystemDateFormats.longDateFormatClient}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Patient MRN No</b></label></div>
+              <div class="module_form_feild"><span>{{OTModuleNotificationDetails.patientMRNNo}}</span></div>
+          </div>
+       
+          <div class="sterilization_col">
+              <div class="module_form_label"><label><b>Operator</b></label></div>
+              <div class="module_form_feild"><span>{{OTModuleNotificationDetails.operator}}</span></div>
+          </div>
+       
+          <div class="col-md-12">
+                <div class="login_detail instrument-individua-edit">
+                        <div class="row">
+                            <div class="col-md-12 operator_form" >
+                                <h3><b>Item List</b></h3>
+                            </div>
+                        </div>
+                        <div class="table-responsive scrolled_body">
+                  <table class="table">
+                      <thead>
+                          <tr>
+                              <td width="200px" align="left">Item BarCode</td>
+                              <td width="200px">Quantity</td>
+                              <td width="200px">Item Name</td>
+                              <td width="143px">Label Code</td>
+                              
+                          </tr>
+                      </thead>
+                      <tbody>
+                          <tr *ngFor="let items of OTModuleNotificationItemsDetails">
+                              <td width="200px" >{{items.itemBarCode}}</td>
+                              <td width="200px">{{items.quantity }}</td>
+                              <td width="200px">{{items.itemName}}</td>
+                              <td width="137px">{{items.labelCode}}</td>
+                          </tr>
+                      </tbody>
+                  </table>
+              </div>
+                          
+                   </div>
+          </div>
+       
+
+      </div>  
+      <!-- Machine Maintanance Details -->
+
+    </div>
+    <div class="modal-footer">
+            <button *ngIf="Notification.isRead==false && UserPermisionButton?.isView" class="page_btn" (click)="MarkAsRead()">Mark As Read</button>
+          </div>
+</div>

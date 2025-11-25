@@ -1,0 +1,71 @@
+.page_btn  { margin-left: 20px; }
+.scrolled_body tr {
+    display: table;
+    width: 100%;
+}
+.hiden{
+    display: none;
+    visibility: hidden;
+}
+.scrolled_body tbody {
+    margin-right: 0px;
+    display: block;
+    overflow-y: auto;
+    height: 180px;
+}
+.scrolled_body tbody td {
+    border: 1px solid #dedede;
+    padding: 10px 15px;
+    vertical-align: middle;
+    white-space: normal;
+    word-break: break-all;
+}
+.scrolled_body {
+    overflow: hidden;
+}
+.uploaded_image_in span.del_image {
+    background: #006a9a;
+    color: #fff;
+    display: block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    border-radius: 100%;
+    position: absolute;
+    right: 6px;
+    top: 5px;
+}
+.deleteBtn
+{
+    padding-left: 10px;
+}
+.subcatDiv{
+    padding-left: 13px;
+}
+.subcatnameBox{
+    width: 100%;
+}
+.outerDivSubCat{
+    width: 100%;
+}
+.bulkPlusDelBtn{
+    position: absolute;
+}
+.mandatory{
+    color: red;
+    font-size: 20px;
+}
+.disabled1{
+    pointer-events: none;
+    
+  }
+  .redtxt{
+    color: red;
+  }
+
+
+  a:not([href]):not([tabindex]) {
+    color: inherit !important;
+    /* text-decoration: none; */
+}
+

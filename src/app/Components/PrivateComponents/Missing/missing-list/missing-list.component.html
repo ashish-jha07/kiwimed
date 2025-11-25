@@ -1,0 +1,80 @@
+            <div class="con_box con_border">
+            	<h3>Missing Item List</h3>
+            </div>
+            
+            <div class=" con_box p-0">
+                <div class="sterilization_box ">
+                    
+                    <div class="sterilization_box_in p-0">
+                    	<div class="row">
+                        	<div class="col-sm-8 col-md-3">
+                            	<div class="page_form pb-0">
+                                	<input class="form-control" type="text" placeholder="Type name or scan barcode" [(ngModel)]="searchString" (keydown.enter)="OnSearch()" (focusout)="OnSearch()" />
+                                    <button (click)="OnSearch()" type="submit"><i class="fa fa-search"></i></button>
+                                </div>
+                            </div>
+                            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+                            <div class="col-sm-4 col-md-9" >
+                            	<div class="page_form_btn pb-0 pt-0">
+                                    <a *ngIf="UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport" class="page_btn" (click)="ExportASXL()">Export as CSV</a>
+                                	<a *ngIf="UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate" class="page_btn" routerLink="/private/missingEntry">Create New</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                        	<table class="table">
+                            	<thead>
+                                	<tr>
+                                    	<td>Missing ID</td>
+                                        <td>Barcode</td>
+                                        <td>Item Name</td>
+                                        <td>Missing Since</td>
+                                        <td>Missing Location</td>
+                                        <td>Reported By</td>
+                                        <td>Found By</td>
+                                        <td>Found On</td>
+                                        <td>Status</td>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                	<tr  *ngFor="let missing of missingList">
+                                        <!-- routerLink="/private/missingEdit" -->
+                                    	<td><a  (click)="updateMissing(missing.id)">{{missing.missingCode}}</a></td>
+                                        <td>{{missing.itemBarCode}}</td>
+                                        <td>{{missing.itemName}}</td>
+                                        <td>{{missing.missingSince | date:homeService.SystemDateFormats.longDateFormatClient}} </td>
+                                        <td>{{missing.missingLocationName}}</td>
+                                        <td>{{missing.missingReportedBy}}</td>
+                                        <td>{{missing.foundByName}}</td>
+                                        <td>{{missing.foundOn | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                                        <td>{{missing.status}}</td>
+                                    </tr>
+                                    <tr *ngIf="!missingList || missingList?.length ==0">
+                                        <td class="text-center" colspan="9">
+                                            <strong>
+                                             No records found matching your search criteria
+                                            </strong>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                  <app-pagination (goPage)="goToPage($event)"
+                                  (goNext)="onNext()"
+                                  (goPrev)="onPrev()"
+                                  [pagesToShow]="5"
+                                  [page]="pageno"
+                                  [perPage]="limit"
+                                  [count]="total"></app-pagination>
+                                </div>
+                      <div class="col-md-6">
+                        <span style="width: 50%;float: right;">Total Number of Missing Items : {{total}}</span>
+                      </div>
+                              </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            

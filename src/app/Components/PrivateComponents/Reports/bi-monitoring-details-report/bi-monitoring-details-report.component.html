@@ -1,0 +1,207 @@
+<div class="con_box con_border mb-0">
+  <h3>BI Monitoring Details Report</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="filterForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" class="form-control" placeholder="From" [bsConfig]="bsdatepickerConfig"
+                formControlName="fromDate" #dp="bsDatepicker" autocomplete="off"
+                bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+            <div class="col-md-2">
+              <input type="text" class="form-control" placeholder="To" [bsConfig]="bsdatepickerConfig"
+                (focus)="errormsg=null" formControlName="toDate"  #dp1="bsDatepicker"
+                autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!='' ">{{errormsg}}</span>
+            </div>
+            <div class="col-md-2">
+              <input type="text" class="form-control" placeholder="Lot Number" maxlength="30"
+                formControlName="lotNumber" />
+            </div>
+            <div class="col-md-2">
+              <input type="text" class="form-control" placeholder="BI Lot Number " maxlength="30"
+                formControlName="biLotNumber" />
+            </div>
+            <div class="col-md-4 mt-0 pl-0 pr-0">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()"
+                title="Search"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()" title="Back"><i
+                  class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="dataList?.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="BIMonitoringDetailsReport"
+                [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <td>Machine Name</td>
+                <td>Machine Specification</td>
+                <td>Lot Number</td>
+                <td>BI Lot Number</td>
+                <td>BI DateTimestamp </td>
+                <td>Type of BI</td>
+                <td>Time Of Incubation</td>
+                <td>BI Result</td>
+                <td>Recall Created</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="dataList.length>0">
+              <tr *ngFor="let item of dataList let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td>
+                  <!--<a style="cursor:pointer" [routerLink]="['/private/singleinstrumentreport']" [queryParams]="{itembarcode: purchase.barCode}">{{item.ItemId}}</a>-->
+                  {{item.machineName}}
+                </td>
+                <td>{{item.machineSpecification}}</td>
+                <td>{{item.lotNumber}}</td>
+                <td>{{item.biLotNumber}}</td>
+                <td>{{item.createdOn| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{item.biType}}</td>
+                <td>{{item.timeofIncubation| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td><a *ngIf="item.resultPicture" title="Click to view result"
+                    (click)="downloadResultPicture(item.resultPicture,item.id,item.lotNumber)">{{item.biResult}}</a>
+                  <span *ngIf="!item.resultPicture">{{item.biResult}}</span></td>
+                <td><a *ngIf="item.recallCreated=='Yes'"
+                    (click)="redirectToRecallDetailsReport(item)">{{item.recallCreated}}</a> <span
+                    *ngIf="item.recallCreated=='No'">{{item.recallCreated}}</span></td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="dataList.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="biIncubationconfirm">
+  <span class="close" (click)="onbiIncubationDialogClose()">&times;</span>
+  <div class="modal-dialog" role="document">
+    <div class="modal-content" >
+      <div class="modal-header">
+        <h3>BI-Incubation Result</h3>
+      </div>
+      <div class="modal-body" *ngIf="BiIncubationList">
+        <div class="row" >
+          <div class="col-md-6">
+            <label><b>Slot No :</b></label>
+            {{BiIncubationList.slot}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Serial No :</b></label>
+          {{BiIncubationList.serial}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Lot No :</b></label>
+            {{lotnumber}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Operator :</b></label>
+          <!-- {{ReportList.lot}} -->
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Start Time :</b></label>
+            {{BiIncubationList.start_time | date : homeService.SystemDateFormats.clientShortDateFormat}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Finish Time :</b></label>
+          {{BiIncubationList.finish_time | date : homeService.SystemDateFormats.clientShortDateFormat}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Brand :</b></label>
+            {{BiIncubationList.brand}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Product Code :</b></label>
+          {{BiIncubationList.product_code}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Batch :</b></label>
+            {{BiIncubationList.batch}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Mode :</b></label>
+          {{BiIncubationList.mode}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Process :</b></label>
+            {{BiIncubationList.process}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>DValue :</b></label>
+          {{BiIncubationList.dValue}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>SCBI status :</b></label>
+            {{BiIncubationList.scbI_status}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Result :</b></label>
+          {{BiIncubationList.result}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Avg temp :</b></label>
+            {{BiIncubationList.avg_temp}}
+          </div>
+       
+         <div class="col-md-6">
+          <label><b>Steril ID :</b></label>
+          {{BiIncubationList.steril_ID}}
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <label><b>Sterilizer :</b></label>
+            {{BiIncubationList.sterilizer}}
+          </div>
+         <div class="col-md-6">
+          <label><b>Steril serial :</b></label>
+          {{BiIncubationList.steril_serial}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

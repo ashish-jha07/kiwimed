@@ -1,0 +1,152 @@
+<div class="con_box con_border mb-0">
+  <h3>Sterilization Detail</h3>
+</div>
+<form>
+  <div class="con_box">
+    <div class="sterilization_box box_lg">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <form class="search-form-details">
+            <div *ngIf="Getsterilizationlist!=null">
+              <div class="row">
+                <div class="col-md-6">
+                  <label>Sterilized On : </label> <span>{{Getsterilizationlist.sterilizedOn| date: homeService.SystemDateFormats.longDateFormatClient}}</span>
+                </div>
+
+                <div class="col-md-6">
+                  <label>Operator Name : </label>
+                  <span>{{Getsterilizationlist.operatorName}}</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <label>Total Items : </label>
+                  <span>{{Getsterilizationlist.totalItems }}</span>
+                </div>
+
+                <div class="col-md-6">
+                  <label>Machine Name : </label>
+                  <span>{{Getsterilizationlist.machineName}}</span>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <label>Machine barcode : </label>
+                  <span>{{Getsterilizationlist.machineBarcode}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-12 text-right">
+                <button class="page_btn" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+                <app-file-export [url]="downloadUrl" filename="SterilizationReport" [pdfUrl]="pdfUrl"></app-file-export>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="center">
+                  S.No.
+                </td>
+                <td>
+                  Lot Number
+                </td>
+                <td>
+                  Item Id
+                </td>
+                <td>
+                  Item Description
+                </td>
+                <td>
+                  Production Date
+                </td>
+                <td>
+                  Expiry Value
+                </td>
+                <td>
+                  Label Code
+                </td>
+
+                <td>
+                  Sterilized On
+                </td>
+                <td>
+                  Machine Barcode
+                </td>
+                <td>
+                  Specification
+                </td>
+                <td>
+                  Cycle
+                </td>
+                <td>
+                  Sterilized By
+                </td>
+                <!-- <td>
+                  Item Type
+                </td> -->
+                <td>
+                  Patient MRN
+                </td>
+                <td>
+                  Association By
+                </td>
+                <td>
+                  Association Date
+                </td>
+              </tr>
+
+            </thead>
+
+            <tbody *ngIf="Getsterilizationinfo.length>0">
+              <tr *ngFor="let Sterilized of Getsterilizationinfo let i=index">
+                <ng-container>
+                  <td style="text-align: center">{{i+1}}</td>
+                  <td>
+                    <a style="cursor:pointer"
+                       (click)="GoToMachineLotNumber(Sterilized.lotNumber,Sterilized.sterilizedOn)">{{Sterilized.lotNumber }}</a>
+                  </td>
+                  <td *ngIf="Sterilized.itemType==2">{{Sterilized.itemId }}</td>
+                  <td *ngIf="Sterilized.itemType==1"><a style="cursor:pointer" (click)="seriallizeddetail(Sterilized.itemId)">{{Sterilized.itemId }}</a></td>
+
+
+
+                  <!-- <td>{{Sterilized.itemId }}</td> -->
+                  <td>{{Sterilized.itemName}}</td>
+                  <td>{{Sterilized.productionDate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td>{{Sterilized.expiryDate}}</td>
+                  <td>{{Sterilized.labelCode}}</td>
+                  <td>{{Sterilized.sterilizedOn | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <td>{{Sterilized.machineBarCode}}</td>
+                  <td>{{Sterilized.specification}}</td>
+                  <td>{{Sterilized.cycle}}</td>
+                  <td>{{Sterilized.sterilizedBy}}</td>
+
+
+
+                  <!-- <td>{{machine.itemType}}</td> -->
+                  <td>{{Sterilized.patientMRNNo}}</td>
+                  <td>{{Sterilized.associationBy}}</td>
+                  <td>{{Sterilized.associationDate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                </ng-container>
+              </tr>
+            </tbody>
+            <tbody *ngIf="Getsterilizationinfo.length==0">
+              <tr>
+                <td colspan="15">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</form>

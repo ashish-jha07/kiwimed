@@ -1,0 +1,12 @@
+.checkbox_field input[type=checkbox]:not(old), .form_field input[type=radio]:not(old){
+    opacity: 0.5 !important;
+    height: 4em !important;
+}
+
+.form-control {
+  font-size: 15px;
+  padding: 12px;
+}
+.dropdown-item {
+  font-size: 15px;
+}

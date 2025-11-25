@@ -1,0 +1,312 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <!--<button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>-->
+    <h4 class="modal-title">{{header}}</h4>
+  </div>
+  <div class="modal-body">
+    <div buttonScanDetector (onScanButtonScan)='onScanButtonScan($event)'>
+      <div class="sterilization_box_in sterilization_box_in_assembly">
+        <div class="row">
+          <div class="col-sm-4"><label>Item Name : <strong>{{currentItem.itemName}}</strong></label></div>
+          <div class="col-sm-4"><label>Sterilization Type: <strong>{{currentItem.specification}}</strong></label></div>
+          <div class="col-sm-4 text-right">
+            <button class="btn btn-success" (click)="SaveData()">Done</button>
+          </div>
+        </div>
+        <hr />
+        <div>
+          <div class="row" *ngIf="setProceedType==1">
+            <div class="col-sm-6">
+              <div class="col_full">
+                <div class="module_form_label">
+                  <label class="alert-ok-button">Scan Available Item</label>
+                </div>
+                <div class="module_form_feild">
+                  <input type="text" #barcodeInput (ngModelChange)="onAvailableBarCodeChange($event)" (focus)="availableBarcodeerror=null"
+                         placeholder="" maxlength="30" [(ngModel)]="availableBarcode" />
+                  <label class="text-danger" *ngIf="availableBarcodeerror!=null">* {{availableBarcodeerror}}</label>
+
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="col_full">
+                <div class="module_form_label">
+                  <label>Scan Damaged Item</label>
+                </div>
+                <div class="module_form_feild">
+                  <input type="text" #barcodeInput (ngModelChange)="onDamageBarCodeChange($event)" (focus)="damageBarcodeerror=null"
+                         placeholder="" maxlength="30" [(ngModel)]="damageBarcode" />
+                  <label class="text-danger" *ngIf="damageBarcodeerror!=null">* {{damageBarcodeerror}}</label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-sm-9">
+              <div class="sterilization_box box_lg">
+                <div class="">
+                  <div class="table-responsive">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <td>Quantity</td>
+                          <td>Catalog Number</td>
+                          <td>Item Description</td>
+                          <td>Missing</td>
+                          <td>Damaged</td>
+                          <td>Unmarked</td>
+                        </tr>
+                      </thead>
+                      <tbody *ngIf="setProceedType==1">
+                        <ng-container *ngFor="let item of currentItem.setItems| slice:((pageNo-1)*pageLimit); let i=index">
+                          <ng-container *ngIf="i<pageNo*pageLimit">
+                            <tr [ngStyle]="{'backgroundColor': item.available+item.subsititutes==item.quantity? '#a5d6a7':(item.damage>0)? '#e57373':'transparent' }"
+                                (click)="onParentSetItemRowClick(item)" [ngClass]="{'active-row':item.isVisible}">
+                              <td>{{item.available+item.subsititutes}}/{{item.quantity}}</td>
+                              <td>{{item.catalogNumber}}</td>
+                              <!--<td>{{item.description}}</td>-->
+                              <td>{{item.name}}</td>
+                              <ng-container *ngIf="item.inventoryTypeId==1">
+                                <td>{{item.missing}}</td>
+                                <td>{{item.damage}}</td>
+                                <td class="min-w-115">
+                                  <div class="input-group">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="SetUnMarkedIndividualItem(item,'unmarked',-1); $event.stopPropagation()">
+                                        <i class="fa fa-minus"></i>
+                                      </button>
+                                    </span>
+                                    <input type="text" [(ngModel)]="item.unmarked" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="SetUnMarkedIndividualItem(item,'unmarked',1); $event.stopPropagation()">
+                                        <i class="fa fa-plus"></i>
+                                      </button>
+                                    </span>
+                                  </div>
+                                </td>
+                              </ng-container>
+                              <ng-container *ngIf="item.inventoryTypeId==2">
+                                <!--<td colspan="3">
+                  <input type="text" placeholder="Available Quantity" [numbersOnly]="item.quantity" value="5" maxlength="30" class="set-quantity" [(ngModel)]="item.availablestock" (change)="onSetStockQuantityChange(item)" />
+                  <label class="text-danger" *ngIf="item.errormessage!=null">{{item.errormessage}}</label>
+                </td>-->
+                                <td class="min-w-115">
+                                  <div class="input-group">
+                                    <span class="input-group-btn">
+
+
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'missing',-1);$event.stopPropagation()">
+                                        <i class="fa fa-minus"></i>
+                                      </button>
+                                    </span>
+                                    <input type="text" [(ngModel)]="item.missing" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'missing',1);$event.stopPropagation()">
+                                        <i class="fa fa-plus"></i>
+                                      </button>
+                                    </span>
+                                  </div>
+                                </td>
+                                <td class="min-w-115">
+                                  <div class="input-group">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'damage',-1);$event.stopPropagation()">
+                                        <i class="fa fa-minus"></i>
+                                      </button>
+                                    </span>
+                                    <input type="text" [(ngModel)]="item.damage" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'damage',1);$event.stopPropagation()">
+                                        <i class="fa fa-plus"></i>
+                                      </button>
+                                    </span>
+                                  </div>
+                                </td>
+                                <td class="min-w-115">
+                                  <div class="input-group">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'unmarked',-1);$event.stopPropagation()">
+                                        <i class="fa fa-minus"></i>
+                                      </button>
+                                    </span>
+                                    <input type="text" [(ngModel)]="item.unmarked" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                    <span class="input-group-btn">
+                                      <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'unmarked',1);$event.stopPropagation()">
+                                        <i class="fa fa-plus"></i>
+                                      </button>
+                                    </span>
+                                  </div>
+                                </td>
+
+                              </ng-container>
+                            </tr>
+                            <tr *ngIf="item.isVisible == true && item.inventoryTypeId != 2">
+                              <td colspan="6" class="set-childrens">
+                                <div clas="info">
+                                  <ng-container *ngFor="let child of item.childItems; let x=index">
+                                    <div class="row">
+                                      <div class="col-sm-4">{{child.barCode}}</div>
+                                      <div class="col-sm-4">
+                                        <span style="color:orange" *ngIf="child.itemStatus==2">Missing</span>
+                                        <span style="color:green" *ngIf="child.itemStatus==1">Available</span>
+                                        <span style="color:red" *ngIf="child.itemStatus==3">Damage</span>
+                                        <span style="color:forestgreen" *ngIf="child.itemStatus==4">Supplementary</span>
+                                      </div>
+                                      <div class="col-sm-4" *ngIf="child.itemStatus==2 || child.itemStatus==4|| child.itemStatus==3">
+                                        <input type="text" #barcodeInput
+                                               placeholder="" maxlength="30" class="form-control" [(ngModel)]="child.supplementaryBarCode" value="{{child.supplementaryBarCode}}" (change)="onSupplementaryBarCodeChange(child.barCode)"
+                                               [disabled]="child.supplementaryBarCode!='' ? 'disabled' : null" />
+
+                                        <!--<label class="text-danger" *ngIf="damageBarcodeerror!=null">* {{damageBarcodeerror}}</label>-->
+                                      </div>
+                                    </div>
+                                    <hr />
+                                  </ng-container>
+                                </div>
+                              </td>
+                            </tr>
+                          </ng-container>
+                        </ng-container>
+                      </tbody>
+                      <tbody *ngIf="setProceedType==2">
+                        <ng-container *ngFor="let item of currentItem.setItems| slice:((pageNo-1)*pageLimit); let i=index">
+                          <tr *ngIf="i<pageNo*pageLimit" (click)="onParentSetItemRowClick(item)" [ngClass]="{'active-row':item.isVisible}" [ngStyle]="{'backgroundColor': item.available+item.subsititutes==item.quantity? '#a5d6a7':(item.damage>0)? '#e57373':'transparent' }">
+                            <td>{{item.available+item.subsititutes}}/{{item.quantity}}</td>
+                            <td>
+                              {{item.catalogNumber}}
+                            </td>
+                            <!--<td>{{item.description}}</td>-->
+                            <td>{{item.name}}</td>
+                            <td class="min-w-115">
+                              <div class="input-group">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'missing',-1); $event.stopPropagation()">
+                                    <i class="fa fa-minus"></i>
+                                  </button>
+                                </span>
+                                <input type="text" [(ngModel)]="item.missing" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'missing',1); $event.stopPropagation()">
+                                    <i class="fa fa-plus"></i>
+                                  </button>
+                                </span>
+                              </div>
+                            </td>
+                            <td class="min-w-115">
+                              <div class="input-group">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'damage',-1); $event.stopPropagation()">
+                                    <i class="fa fa-minus"></i>
+                                  </button>
+                                </span>
+                                <input type="text" [(ngModel)]="item.damage" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'damage',1); $event.stopPropagation()">
+                                    <i class="fa fa-plus"></i>
+                                  </button>
+                                </span>
+                              </div>
+                            </td>
+                            <td class="min-w-115">
+                              <div class="input-group">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'unmarked',-1); $event.stopPropagation()">
+                                    <i class="fa fa-minus"></i>
+                                  </button>
+                                </span>
+                                <input type="text" [(ngModel)]="item.unmarked" class="input-number" style="width:30px; padding:0px 6px" readonly="readonly">
+                                <span class="input-group-btn">
+                                  <button type="button" class="btn btn-default btn-number" (click)="ChangeSetItemQuantity(item,'unmarked',1); $event.stopPropagation()">
+                                    <i class="fa fa-plus"></i>
+                                  </button>
+                                </span>
+                              </div>
+                            </td>
+                          </tr>
+                        </ng-container>
+                      </tbody>
+
+                      <tbody *ngIf="showSetItemsLoader">
+                        <tr>
+                          <td colspan="6" class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                              <span class="sr-only">Loading...</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="row text-right">
+                    <div class="col-sm-3">
+                      <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                                      [count]="totalItems"></app-pagination>
+                    </div>
+                    <div class="col-sm-5 text-left">
+                      <p class="pagination-p"><strong>{{pageLimit}}</strong> ITEMS PER PAGE</p>
+                    </div>
+                    <div class="col-sm-4 text-right">
+                      <p class="pagination-p"><strong>{{pageNo*pageLimit>totalItems?totalItems:pageNo*pageLimit}}/{{totalItems}}</strong> ITEMS</p>
+                    </div>
+                  </div>
+
+                  <h5><strong>Add Comment</strong></h5>
+                  <div class="row">
+                    <div class="col-sm-12">
+                      <textarea class="form-control form-control_full" [(ngModel)]="currentItem.comment" maxlength="4000"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-sm-3">
+              <h5>Item's Status</h5>
+              <div class="row">
+                <div class="col-sm-10">Required Instruments </div>
+                <div class="col-sm-2">{{assemblyStatus.TotalRequired}}</div>
+              </div>
+              <hr />
+              <div class="row">
+                <div class="col-sm-10">Available </div>
+                <div class="col-sm-2">{{assemblyStatus.Available}}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-10">Damaged </div>
+                <div class="col-sm-2">{{assemblyStatus.Damaged}}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-10">Missing </div>
+                <div class="col-sm-2">{{assemblyStatus.Missing}}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-10">Unmarked </div>
+                <div class="col-sm-2">{{assemblyStatus.Unmarked}}</div>
+              </div>
+              <div class="row">
+                <div class="col-sm-10">Subsititutes </div>
+                <div class="col-sm-2">{{assemblyStatus.Subsititutes}}</div>
+              </div>
+              <hr />
+              <div class="row">
+                <div class="col-sm-10">Total Instruments Assembled </div>
+                <div class="col-sm-2">{{assemblyStatus.TotalAssembled}}</div>
+              </div>
+              <div>
+                <h5>Item Image</h5>
+                <div class="img-fluid text-center">
+                  <img [src]="imgUrl" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+

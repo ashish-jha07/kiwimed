@@ -1,0 +1,103 @@
+<header class="header">
+  <div class="container-fluid pl-0">
+    <div class="web_logo">
+      <a routerLink="/private/home"><img src="assets/images/logo1.png" alt="" /></a>
+
+    </div>
+    <div class="web_menu">
+      <i class="fa fa-bars ml-4 mt-4 f-21" id="menu-toggle"></i>
+
+      <ul>
+        <li class="w-400">
+          <div class="row">
+            <div class="col-sm-2 pr-0 mt-1 text-right">
+              <div class="spinner-border text-primary" role="status"  *ngIf="typeaheadLoading">
+                <span class="sr-only">Loading...</span>
+              </div>
+            </div>
+            <div class="col-sm-10 input-group mb-3">
+                <input [(ngModel)]="barcode"
+                       [typeaheadAsync]="true"
+                       [typeahead]="dataSource"
+                       (typeaheadLoading)="changeTypeaheadLoading($event)"
+                       (typeaheadOnSelect)="onSelect($event)"
+                       (typeaheadNoResults)="onTypeaHeadNoResults($event)"
+                       [typeaheadOptionsLimit]="20"
+                       typeaheadOptionField="itemFullName"
+                       placeholder="Enter Name / Keydot / BarCode / Unique label id"
+                       typeaheadWaitMs="500"
+                       class="form-control">
+              <!--<input type="text"
+         [(ngModel)]="barcode"
+         [typeahead]="itemsList"
+         typeaheadOptionField="itemFullName"
+         (typeaheadOnSelect)="onSelect($event)"
+         #barcodeInput (input)="OnBarCodeScan()"
+         class="form-control" placeholder="Enter Name / Keydot / BarCode / Unique label id" [disabled]="isShowDetails ? 'disabled' : null">-->
+              <!--<label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>-->
+              <!--<input type="text" class="form-control" placeholder="Recipient's username" aria-label="Recipient's username" aria-describedby="basic-addon2">-->
+              <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2"><i class="fa fa-search f-14"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <label class="text-danger col-sm-12 notfound" *ngIf="typeaheadNoResults">No items found with entered text.</label>
+          </div>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown"
+             aria-haspopup="true" aria-expanded="false" title="Notifications">
+            <i class="fa fa-bell"></i><span *ngIf="notifications.count>0" class="noti_f">{{notifications.count}}</span>
+          </a>
+          <div class="dropdown-menu ddlmenu" aria-labelledby="navbarDropdown">
+            <a routerLink="/private/notifications" *ngIf="notifications.count>0">
+              Notifications
+              ({{notifications.count}})
+            </a>
+            <a *ngIf="notifications.count==0">There are no notifications for this user.</a>
+            <div class="notificationlist">
+              <a (click)="OnNotificationClick(notification.id)"
+                 *ngFor="let notification of notifications.NotificationSliderList" class="dropdown-item">
+                <div>
+                  <p class="title">{{notification.title}}</p>
+                </div>
+                <div>
+                  <p style="font-size:11px"> {{homeService.GetDayDifference(notification.notificationDate)}}</p>
+                </div>
+              </a>
+            </div>
+            <!-- <a class="dropdown-item" href="#">Another action</a> -->
+            <div class="dropdown-divider"></div>
+            <a *ngIf="notifications.NotificationSliderList.length>0" routerLink="/private/notifications"
+               class="dropdown-item" href="#">View All</a>
+          </div>
+        </li>
+        <!--<li><a routerLink="/private/profile">Profile</a></li>
+        <li><a routerLink="/private/changepassword">Change Password</a></li>-->
+        <!-- <li><a href="#"><i class="fa fa-bell"></i><span class="noti_f">2</span></a></li> -->
+        <li><a routerLink="/private/ticketlist" title="Tickets"><i class="fa fa-receipt"></i></a></li>
+        <li><a (click)="chatSupport()" title="Chat Support"><i class="fa fa-comments"></i></a></li>
+        <!--<li><a href="javascript:void(0)" (click)="userservice.logout()">Logout</a></li>-->
+        <li>
+          <div class="dropdown ">
+            <a class="dropdown-toggle" href="#" id="userDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><img class="avatar" [src]="imgUrl" alt=""></a>
+            <div class="dropdown-menu dropdown-menu-right user-dropdown" aria-labelledby="userDropdown">
+              <div class="text-center mb-2">
+                <img class="mt-1 mb-2" [src]="imgUrl" alt="" width="50">
+                <div class="clearfix"></div>
+                Welcome <strong>{{name}}</strong>
+              </div>
+              <div class="clearfix"></div>
+              <a class="dropdown-item" routerLink="/private/profile"><i class="fa fa-user dropdown-icon"></i> Profile </a>
+              <a class="dropdown-item" href="#" routerLink="/private/changepassword"><i class="fa fa-key dropdown-icon"></i> Change Password</a>
+              <!--<a class="dropdown-item" href="#"><span class="float-right"><span class="badge badge-primary">6</span></span><i class="ik ik-mail dropdown-icon"></i> Inbox</a>
+              <a class="dropdown-item" href="#"><i class="fa fa-navigation dropdown-icon"></i> Message</a>-->
+              <a class="dropdown-item" href="javascript:void(0)" (click)="userservice.logout()"><i class="fa fa-sign-out dropdown-icon"></i> Logout</a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,75 @@
+
+
+			
+<div class="row mb-4">
+  <div class="col-md-12">
+  <div class="card">
+	<div class="card-header"> Associated Documents </div>
+	<div class="card-body">
+	 <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="">
+       
+          <a (click)="AddDocuments()" *ngIf="!reciveditem && UserPermisionButton?.isEdit" class="btn_light ml-0">Add  Document</a>
+        </div>
+      </div>
+      </div>
+	 <div class="row mb-4">
+	  <div class="col-12">
+      <div class="table-responsive "  *ngIf="UploadedFileList !=null && UploadedFileList.length>0">
+        <table class="table" style="margin-top: 10px">
+            <thead>
+                <tr>
+                    <td align="left">Sr No</td>
+                 
+                      <td>Title</td>
+                      <td>Description</td>
+                      <td *ngIf="!reciveditem && UserPermisionButton?.isEdit">Remove</td>
+              
+             
+                  </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let files of UploadedFileList let i=index">
+                  <td align="left">{{i+1}}</td>
+               
+                  <td><a (click)="downloadFile(files)">{{files.title}}</a></td>
+                  <td>{{files.description}}</td>
+                  <td *ngIf="!reciveditem && UserPermisionButton?.isEdit"><a  (click)="removeFile(files)"><i class="fa fa-trash text-danger" style="font-size:25px;"></i></a></td>
+              
+                  </tr>
+                  
+              </tbody>
+          </table>
+      </div>
+      </div>
+      </div>
+      </div>
+  </div>
+</div>
+</div>
+
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="filedeleteconfirm" >
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Delete Document</h3>
+      </div>
+      <div class="modal-body" >
+      
+            <P>File will be deleted permanently.</P>
+          
+        
+     </div>
+     <div class="modal-footer">
+        <div class="">
+            <button class="page_btn" (click)="deletefile()">Yes</button>
+            <button class="page_btn" data-dismiss="modal" >NO</button>
+        </div>
+     </div>
+
+    </div>
+  </div>
+</div>

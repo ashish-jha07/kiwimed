@@ -1,0 +1,97 @@
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <h3 class="col-md-7">Machine Status Report</h3>
+   
+  </div>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box">
+
+    <form [formGroup]="machinestatusform">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+
+
+            <div class="col-md-4">
+             
+              <div>
+
+                <input type="text" placeholder="" class="form-control" placeholder="From Date" [bsConfig]="bsdatepickerConfig" formControlName="from"
+                    #dp="bsDatepicker"
+                  autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              </div>
+          
+
+            </div>
+            <div class="col-md-4">
+             
+              <div>
+
+                <input type="text" class="form-control" placeholder="" placeholder="To Date" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="to"
+                   #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span
+                  class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                
+
+              </div>
+
+            </div>
+            <div class="col-md-4 page_form_btn">
+              <button href="#" class="page_btn" type="submit" (click)="Search()">Search</button>
+            <button  class="page_btn" (click)="Back()">Back</button>
+            <app-file-export *ngIf="machinestatuslist.length>0" filename="MachineStatusReport" [pdfUrl]="pdfUrl" [url]="downloadUrl"></app-file-export>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table" *ngIf="machinestatuslist.length>0">
+            <thead>
+              <tr>
+                <td align="center">
+                  S.No.
+                </td>
+                <td>
+                  From Status
+                </td>
+                <td>
+                  To Status
+                </td>
+                <td>
+                  Status Change Date
+                </td>
+                <td>
+                  Changed By
+                </td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let machine of machinestatuslist let i=index">
+                <ng-container>
+                  <td style="text-align: center">{{i+1}}</td>
+                  <td style="text-align: center">{{machine.fromStatus}}</td>
+                  <!-- <td ><img width="100%" [src]="machine.barCodeUrl" alt=""></td> -->
+                  <td>{{machine.toStatus}}</td>
+                  <!-- <td>{{machine.machineName}}</td> -->
+                  <td>{{machine.statusChangeDate}}</td>
+                  <td>{{machine.changedBy}}</td>
+
+                </ng-container>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+        </div>
+
+
+
+      </div>
+    </form>
+
+
+  </div>
+</div>

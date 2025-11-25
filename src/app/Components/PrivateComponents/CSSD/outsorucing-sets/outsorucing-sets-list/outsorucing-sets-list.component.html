@@ -1,0 +1,116 @@
+<div class="con_box con_border mb-0">
+  <h3>Outsourcing Sets</h3>
+</div>
+<div class="">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <form [formGroup]="filterForm">
+          <div class="damaged_search">
+            <div class="row">
+              <div class="col-sm-3">
+                <input class="form-control" type="text" placeholder="Item Name/Barcode" maxlength="30" formControlName="ItemName" />
+              </div>
+              <div class="col-sm-3">
+                <input class="form-control" type="text" placeholder="Vendor Name" maxlength="30" formControlName="VendorName" />
+              </div>
+              <!--<div class="col-sm-3">
+                <select class="form-control" formControlName="ItemType">
+                  <option value="0">All</option>
+                  <option value="1">Sets</option>
+                  <option value="2">Individual Instruments</option>
+                </select>
+              </div>-->
+              <div class="col-md-3">
+                <select class="form-control" formControlName="Department">
+                  <option value="0">Select Department</option>
+                  <option *ngFor="let department of departmentList" value="{{department.id}}">{{department.name}}</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select class="form-control" formControlName="Customer">
+                  <option value="0">Select Customer</option>
+                  <option *ngFor="let customer of customersList" value="{{customer.id}}">{{customer.name}}</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-3 col-md-4 mt-3 offset-md-8 text-right">
+                <button href="#" class="page_btn" type="submit" (click)="OnSearch()">Search</button>
+                <button type="button" (click)="Reset()" class="page_btn">Reset</button>
+                <a routerLink="/private/outsourcing-sets/create" class="page_btn">Create new</a>
+              </div>
+            </div>
+          </div>
+        </form>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Item Name</td>
+                <td>Item Specification</td>
+                <td>Department</td>
+                <td>Customer</td>
+                <td>Vendor Name</td>
+                <td>Vendor Contact</td>
+                <td>Vendor Company</td>
+                <td>Created On</td>
+                <td style="width:100px;">Action</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="setsList.length>0">
+              <tr *ngFor="let item of setsList; let i=index">
+                <td>{{item.itemName}}</td>
+                <td>{{item.specification}}</td>
+                <td>{{item.department}}</td>
+                <td>{{item.customer}}</td>
+                <td>{{item.vendorName}}</td>
+                <td>{{item.vendorContact}}</td>
+                <td>{{item.vendorCompany}}</td>
+                <td>{{item.createdOn | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>
+                  <a routerLink="/private/outsourcing-sets/edit/{{item.id}}" class="btn btn-primary mr-2"><i class="fa fa-edit text-white"></i></a>
+                  <a (click)="onPrintLabelClick(item.id)" class="btn btn-success" title="Print Label"><i class="fa fa-print text-white"></i></a>
+                </td>
+
+              </tr>
+            </tbody>
+            <tbody *ngIf="setsList.length==0">
+              <tr>
+                <td colspan="9" class="text-center">
+                  No Records Found
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" id="LabelPrintConfirmation">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Confirmation</h3>
+      </div>
+      <div class="modal-body">
+        <P>Please select option to print label.</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="btn btn-primary mr-3" type="button" (click)="onPrintLabelClickMain(1)">Re-Print Last Generated Label</button>
+          <button class="btn btn-success mr-3" type="button" (click)="onPrintLabelClickMain(2)">Generate New Label</button>
+          <button class="btn btn-warning" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

@@ -1,0 +1,71 @@
+<div class="con_box con_border mb-0">
+  <h3>Instrument Usage Count</h3>
+</div>
+<form [formGroup]="filterForm">
+  <div class="con_box">
+    <div class="sterilization_box box_lg">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-3">
+              <input type="text" class="form-control" placeholder="Search " maxlength="30" formControlName="search" />
+            </div>
+            <div class="col-md-3">
+              <select formControlName="department" class="form-control">
+                <option value="0">Department</option>
+                <option *ngFor="let department of DepartmentList" value="{{department.id}}">
+                  {{department.name}}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select formControlName="specification" class="form-control">
+                <option value="0">Specification</option>
+                <option *ngFor="let spec of specificationlistList" value="{{spec.id}}">{{spec.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <button href="#" class="page_btn page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="dataList.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="InstrumentUsageCount" [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="dataList.length>0">
+            <thead>
+              <tr>
+                <td class="bar-col-6" align="center">S.No</td>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Item Specification</td>
+                <td>Item Department</td>
+                <td>Usage Count</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of dataList let i=index">
+                <td class="bar-col-6" style="text-align: center">{{i+1}}</td>
+                <td>
+                  <a style="cursor:pointer" (click)="redirectToItemDetails(item)">{{item.itemId}}</a>
+                </td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.specification}}</td>
+                <td>{{item.department}}</td>
+                <td>{{item.usageCount}}</td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="dataList.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+
+
+

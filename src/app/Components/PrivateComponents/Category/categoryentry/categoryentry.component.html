@@ -1,0 +1,170 @@
+<div class="con_box">
+  <div class="sterilization_box box_mid">
+    <div class="sterilization_box_in">
+      <form [formGroup]="categoryForm" focusOnFirstInvalidControl>
+
+        <div class="row mb-4">
+          <div class="col-sm-12">
+            <div class="card">
+              <div class="card-header"> Instrument Category </div>
+              <div class="card-body">
+                <div class="row" *ngIf="categoryId !='' && categoryId!=null">
+                  <div class="col-md-3 text-right"><label>Category ID</label></div>
+                  <div class="col-md-3"><span>{{categoryId}}</span></div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Category Name</label><span class="mandatory">*</span></div>
+                  <div class="col-md-3"><input [readonly]="cansubmit==false" class="form-control" type="text"
+                      (focus)="categoryerrormessage=null" placeholder="" formControlName="Categoryname"
+                      (ngModelChange)="onCategoryChange()" id="category" maxlength="30" />
+                    <label class="text-danger"
+                      *ngIf="categoryForm.get('Categoryname').touched && (categoryForm.get('Categoryname').value==null || categoryForm.get('Categoryname').value.trim()=='')">
+                      Please Enter Category Name</label>
+                    <label class="text-danger"
+                      *ngIf="categoryerrormessage!=null && categoryerrormessage!=''">{{categoryerrormessage}}</label>
+
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+
+                  <div class="col-md-3 text-right"><label>Description</label></div>
+                  <div class="col-md-9"><textarea [readonly]="cansubmit==false" class="form-control"
+                      placeholder="Description" maxlength="4000" formControlName="description"
+                      [ngClass]="{ 'is-invalid': submitted && f.description.errors }"></textarea>
+                    <!-- <label class="text-danger"
+                                        *ngIf="categoryForm.get('description').touched && (categoryForm.get('description').value==null || categoryForm.get('description').value.trim()=='')">
+                                        Description is Required</label> -->
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+
+                  <div class="col-md-3 text-right"><label>Sub Category</label>
+
+                  </div>
+
+                  <div class="col-md-3">
+                    <div *ngIf="IsHide==false" class="plusBtn">
+                      <i class="fa fa-plus fa-lg" (click)="addSubCategory()"></i>
+                    </div>
+
+
+                    <div class="subcatDiv" formArrayName="subcategories">
+                      <div class="row position-relative mb-4" *ngFor="let item of subCategory.controls; let i=index">
+                        <div class="outerDivSubCat" [formGroupName]="i">
+                          <input style="display: none;" type="hidden" id="subcatId-{{ i }}" value="i"
+                            formControlName="subcatId">
+                          <input [readonly]="cansubmit==false" type="text" id="subCatName-{{ i }}"
+                            formControlName="subcategoryName" class="form-control subcatnameBox"
+                            (focus)="onKeypressEvent()">
+                        </div>
+                        <div *ngIf="IsHide==false">
+                          <div class="bulkPlusDelBtn">
+
+                            <div class="deleteBtn" *ngIf="i!=0 && UserPermisionButton.isDiscard"
+                              (click)="deleteSubCategory(i)">
+                              <i class="fa fa-trash"></i>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                    <div class="redtxt" class="text-danger" *ngIf="duplicateerrormessage">{{duplicateerrormessage}}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+        <div class="row">
+          <div class="col-12 text-right">
+            <div class="page_form_btn" style="display:inline-block;">
+              <ng-container *ngIf="!btnHide">
+                <button class="page_btn" type="button" (click)="EditConfirm()"
+                  *ngIf="(categoryId !='' && categoryId!=null && UserPermisionButton.isEdit)"><i class="fa fa-pen"></i>
+                  Edit</button></ng-container>
+            </div>
+            <div class="page_form_btn" style="display:inline-block;">
+              <button routerLink="/private/categories" type="button" class="page_btn"><i class="fa fa-times"></i>
+                Cancel</button>
+              <button *ngIf="UserPermisionButton.isEdit || UserPermisionButton.isCreate " class="page_btn" type="submit"
+                (click)="Save()" [disabled]="cansubmit==false"><i class="fa fa-save"></i> Save</button>
+
+            </div>
+
+          </div>
+        </div>
+      </form>
+      <div *ngIf="categoryId != null && this.categoryId !='' && model==true">
+        <div class="row">
+          <div class=" col-md-12">
+            <div class="card">
+              <div class="card-header">Instruments</div>
+              <div class="card-body">
+
+                <div class="table-responsive scrolled_body">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <td width="18%" align="left">Instrument ID</td>
+                        <td width="20%">Instrument Type</td>
+                        <td width="14%">Instrument Category</td>
+                        <td width="18%"> Instrument Sub-Category</td>
+                        <td width="14%">Name
+
+                        <td>Inventory Type</td>
+                        <!-- <td>Expiry</td> -->
+                        <!-- <td>Status</td> -->
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let instrument of instrumentlist">
+
+                        <td width="18%"><a
+                            (click)="UpdateInstrument(instrument.instrumentid)">{{instrument.barcode}}</a></td>
+                        <td width="20%">{{instrument.instrumentType}}</td>
+                        <td width="14%">{{instrument.categoryName}}</td>
+                        <!-- <td width="18%"><span *ngIf="instrument.subcategory==''">{{instrument.categoryName}}</span>
+                                        <span *ngIf="instrument.subcategory!=''">{{instrument.subcategory}}</span></td> -->
+                        <td width="18%">{{instrument.subcategory}}</td>
+                        <td width="14%">{{instrument.name}}</td>
+
+                        <td>{{instrument.inventoryType}}</td>
+                        <!-- <td>20/Jan/2019</td> -->
+                        <!-- <td>Available</td> -->
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade " tabindex="-1" role="dialog" id="categoryDeleteConfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Delete Category</h3>
+      </div>
+      <div class="modal-body">
+        <P>Category will be deleted permanently.</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" (click)="deleteCategory()">Yes</button>
+          <button class="page_btn" data-dismiss="modal">NO</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

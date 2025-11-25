@@ -1,0 +1,22 @@
+<div class="con_box con_border">
+  <div class="row">
+    <div class="col-sm-6 main-heading"><h3>Patient Association </h3></div>
+    <div class="col-sm-6 text-right">
+      <!--<a class="back-to-main text-right" (click)="changeLocation()"> <i class="fa fa-map-marker"></i> {{Location}}</a>-->
+      <b> {{locationName}}</b>
+    </div>
+  </div>
+</div>
+
+<div class="scan_box">
+  <div class="sterilization_col col_full">
+    <div class="module_form_label">
+      <label>Scan or Enter Patient MRN Number</label>
+    </div>
+    <div class="module_form_feild">
+      <input type="text" placeholder="" maxlength="30" (keyup.enter)="validateCode()" (focusout)="validateCode()" [(ngModel)]="barcode" />
+      <!--<label class="text-danger" *ngIf="errorMsg">{{errorMsg}}</label>-->
+    </div>
+  </div>
+</div>
+

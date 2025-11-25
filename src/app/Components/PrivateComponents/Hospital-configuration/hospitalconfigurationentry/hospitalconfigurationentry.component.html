@@ -1,0 +1,256 @@
+<div class="con_box">
+  <div class="sterilization_box box_mid">
+    <div class="sterilization_box_in">
+      <form [formGroup]="hospitalConfigureForm" focusOnFirstInvalidControl>
+
+        <div class="row mb-4">
+          <div class="col-sm-12">
+            <div class="card">
+              <div class="card-header"> Hospital Configuration </div>
+
+              <div class="card-body">
+                <ng-container>
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Hospital Name</label><span class="mandatory">*</span></div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" placeholder="" formControlName="Name" maxlength="50"
+                        (keydown)="space($event)" />
+                      <label class="text-danger"
+                        *ngIf="hospitalConfigureForm.get('Name').touched && (hospitalConfigureForm.get('Name').value==null || hospitalConfigureForm.get('Name').value.trim()=='')">
+                        *Hospital name is required</label>
+
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Hospital Logo</label><label class="mandatory">* </label>
+                    </div>
+
+                    <div class="col-md-3">
+                      <div class="input-group mb-3">
+                        <div class="input-group">
+
+
+                          <input class="hiden" type="file" #file (change)="OnFileSelect()" />
+                          <a class="page_btn btn_light" (click)="file.click()">Upload Picture</a>
+                          <span *ngIf="errmsg" class="text-danger text-left">
+                            {{errmsg}}
+                          </span>
+
+                          <span
+                            *ngIf="hospitalConfigureForm.get('HospitalLogo')?.touched && hospitalConfigureForm.get('Id')?.value==0 &&  (hospitalConfigureForm.get('HospitalLogo')?.value==null || hospitalConfigureForm.get('HospitalLogo')?.value.trim()=='')"
+                            class="text-danger text-left">
+                            *Hospital logo is required
+                          </span>
+
+                        </div>
+
+                      </div>
+
+
+                    </div>
+                    <div class="col-md-3">
+                      <div *ngIf="imgurl">
+                        <div class="uploaded_image_in">
+                          <img src="{{imgurl}}" alt="" class="img-responsive" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Hospital Address</label><span class="mandatory">*</span>
+                    </div>
+                    <div class="col-md-3">
+                      <!-- <input  class="form-control" type="text"
+                                         placeholder="" formControlName="Address"
+                                         id="category" maxlength="50" /> -->
+
+                      <textarea formControlName="Address" class="form-control" maxlength="4000"></textarea>
+
+
+                      <label class="text-danger"
+                        *ngIf="hospitalConfigureForm.get('Address').touched && (hospitalConfigureForm.get('Address').value==null || hospitalConfigureForm.get('Address').value.trim()=='')">
+                        *Hospital address is required.</label>
+
+
+                    </div>
+
+                  </div>
+                  <div class="row mb-4" *ngIf="hospitalConfigureForm.get('Id').value>0">
+                    <div class="col-md-3 text-right">
+                      <label>Hospital ID</label>
+                    </div>
+                    <div class="col-md-3">
+                      <span class="filled_label">{{hospitalConfigureDate?.hospitalId}}</span>
+                    </div>
+
+                  </div>
+
+                  <div class="row mb-4" *ngIf="hospitalConfigureForm.get('Id').value>0">
+                    <div class="col-md-3 text-right">
+                      <label>License Key</label>
+                    </div>
+                    <div class="col-md-3">
+                      <span class="filled_label">{{hospitalConfigureDate?.licenceKey}}</span>
+                    </div>
+
+                  </div>
+
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right">
+                      <label>Start Date </label><label class="mandatory">* </label>
+                    </div>
+                    <div class="col-md-3">
+                      <input class="form-control" [minDate]="maximumDate" [maxDate]="maxDate() " type="text" id="date12"
+                        [bsConfig]="bsdatepickerConfig" placeholder="" #dp="bsDatepicker" autocomplete="off"
+                        formControlName="StartDate" bsDatepicker #datePicker />
+                      <span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                      </span>
+                      <label class="text-danger"
+                        *ngIf="hospitalConfigureForm.get('StartDate').hasError('required') && hospitalConfigureForm.controls.StartDate.touched">
+                        *Start date is required.
+                      </label>
+                    </div>
+
+                  </div>
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right">
+                      <label>End Date </label><label class="mandatory">* </label>
+                    </div>
+                    <div class="col-md-3">
+                      <input class="form-control" formControlName="EndDate" type="text" id="date"
+                        [bsConfig]="bsdatepickerConfig" placeholder="" #dp="bsDatepicker" [minDate]="minDatebs()"
+                        autocomplete="off" bsDatepicker #datePicker />
+                      <span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                      </span>
+                      <label class="text-danger"
+                        *ngIf="hospitalConfigureForm.get('EndDate').hasError('required') && hospitalConfigureForm.controls.EndDate.touched">
+                        *End date Is required.
+                      </label>
+
+                    </div>
+
+
+
+                  </div>
+
+                </ng-container>
+
+
+
+                <!-- <ng-container *ngIf="!isAddmode">
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Hospital Name</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.name}}</span>
+                                </div>
+
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Hospital Logo</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <img [src]="imgurl" alt="">
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Hospital ID</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.hospitalId}}</span>
+                                </div>
+
+                            </div>
+
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>License Key</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.licenceKey}}</span>
+                                </div>
+
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Address</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.address}}</span>
+                                </div>
+
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Start Date</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.startDate | date: homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                                </div>
+
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>End  Date</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.endDate | date: homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                                </div>
+
+                            </div>
+
+
+
+                            <div class="row mb-4">
+                                <div class="col-md-3 text-right">
+                                    <label>Software version</label>
+                                </div>
+                                <div class="col-md-3">
+                                    <span class="filled_label">{{hospitalConfigureDate?.softwareversion}}</span>
+                                </div>
+                            </div>
+                        </ng-container> -->
+              </div>
+
+            </div>
+          </div>
+
+
+        </div>
+        <div class="row">
+          <div class="col-12 text-right">
+            <!-- <div class="page_form_btn"  style="display:inline-block;" *ngIf="!isAddmode">
+
+                <button class="page_btn bg-inverse" type="button" (click)="EditConfirm()"
+                ><i  class="fa fa-pen"></i> Edit</button>
+            </div> -->
+            <div class="page_form_btn" style="display:inline-block;">
+              <button (click)="Cancel()" type="button" class="page_btn"><i class="fa fa-times"></i> Cancel</button>
+              <ng-conatiner>
+                <button class="page_btn" type="submit" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+              </ng-conatiner>
+            </div>
+
+          </div>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>

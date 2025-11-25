@@ -1,0 +1,88 @@
+<div class="con_box">
+  <h3>Receive Items</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <div *ngFor="let cart of carts;" class="dispatch-cart">
+          <div class="row">
+            <div class="col-sm-6 text-left">
+              Cart Id : <strong>{{cart.id}}</strong>
+            </div>
+            <div class="col-sm-6 text-right">
+              Cart Name : <strong>{{cart.name}}</strong>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td align="left">Sr No</td>
+                  <td>Item Id</td>
+                  <td>Item Name</td>
+                  <td>Specification</td>
+                  <td>Customer</td>
+                  <td>Item Value</td>
+                  <td>Production Date</td>
+                  <td>Expiry Date</td>
+                  <td>Status</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of cart.items; let i=index" [ngStyle]="{'backgroundColor': item.itemStatus==1? '#a5d6a7':item.itemStatus==2? '#e57373':'transparent' }">
+                  <td>{{i+1}}</td>
+                  <td>{{item.itemId }}</td>
+                  <td>{{item.itemName }}</td>
+                  <td>{{item.specification }}</td>
+                  <td>{{item.itemCustomer }}</td>
+                  <td>{{item.itemValue }}</td>
+                  <!--<td>{{item.productionDate }}</td>-->
+                  <td>{{item.productionDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                  <!--<td>{{item.expiryDate}}</td>-->
+                  <td>{{item.expiryDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+
+                  <td>{{item.itemStatus==1?'Received':item.itemStatus==2?'Incident Created':'Not Scanned' }}</td>
+                </tr>
+              </tbody>
+
+            </table>
+          </div>
+          <!--<div>
+            <button type="button" class="page_btn" (click)="addMoreItem(cart.id)">Add More Items</button>
+            <button type="button" (click)="removeItem(cart.id)" class="page_btn">Remove Items</button>
+          </div>-->
+        </div>
+      </div>
+
+     <div class="row">
+       <div class="col-sm-6">
+         <fieldset>
+           <legend style="width:auto;">Receiver Details </legend>
+           <div class="row">
+             <div class="col-sm-8">
+               <p>Name : <strong> {{reciverRow.name}}</strong></p>
+               <p>Designation : <strong>{{reciverRow.designation}}</strong></p>
+               <p>ContactNo : <strong>{{reciverRow.contactNumber}}</strong></p>
+             </div>
+             <div class="col-sm-4">
+               <img [src]="imgUrl" alt="" class="img-responsive" />
+             </div>
+           </div>
+         </fieldset>
+       </div>
+       <!--<div class="col-sm-6 text-right">
+         <button type="button" class="page_btn" (click)="loadMoreCaseCartsClick()">Load More Case Carts</button>
+       </div>-->
+      </div>
+
+      <div class="text-right">
+        <!--<button type="button" class="page_btn" (click)="onDispatch()">Dispatch</button>-->
+        <button type="button" (click)="onCancel()" class="page_btn">Cancel</button>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>

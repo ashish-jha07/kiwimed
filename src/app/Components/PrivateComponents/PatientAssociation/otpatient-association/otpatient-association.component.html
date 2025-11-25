@@ -1,0 +1,116 @@
+<div class="page_con">
+  <div class="con_box con_border">
+    <h3>Patient Association Module</h3>
+  </div>
+
+  <div class="con_box">
+    <div class="sterilization_box">
+      <app-userprofile></app-userprofile>
+      <div class="sterilization_box_in">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="sterilization_col"><label>Operator Name</label></div>
+            <div class="sterilization_col"><span>{{name}}</span></div>
+            <div class="sterilization_col"><label>Patient MRN</label></div>
+            <div class="sterilization_col"><span>{{patientMRNNo}}</span></div>
+            <div class="sterilization_col">
+              <label>Scan Item Label </label>
+            </div>
+            <div class="sterilization_col">
+          
+              <div class="module_form_feild scan_label_feild">
+                <input type="text" placeholder="" maxlength="30" [(ngModel)]="itemBarcode" (input)="OnBarCodeScan()" (change)="onTextChanged()" />
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="">
+
+          <div class="table-responsive fixed-table">
+            <table class="table ">
+              <thead>
+                <tr>
+                  <td width="100px">Serial No.</td>
+                  <td width="160px">Item ID</td>
+                  <td width="160px">Item Name</td>
+                  <td width="160px">Item Category</td>
+                  <td width="160px">Quantity</td>
+                  <td width="100px">Association Time</td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let association of associationList; let i = index;">
+                  <td width="100px">{{i+1}}</td>
+                  <td width="160px">{{association.barcode}}</td>
+                  <td width="160px">{{association.name}}</td>
+                  <td width="160px">{{association.itemCategory}}</td>
+                  <td width="160px">{{association.quantity}}</td>
+                  <td width="143px">{{association.associationDate |date:'shortDate'}}    <span class="table_time">{{association.associationDate |date:'shortTime' }}</span></td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+          <div class="sterilization_box_btn btn_right">
+            <a href="#" data-toggle="modal" data-target="#add-disposable">Add Disposable</a>
+          </div>
+          <div class="sterilization_box_btn">
+            <a (click)="Back()">Back</a>
+            <button class="btn modal_btn" (click)="onFinishAssociation()">Finish Association</button>
+            <a (click)="Cancel()">CANCEL</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" id="add-disposable">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Add Disposable</h4>
+      </div>
+      <div class="modal-body">
+        <div class="otp_form">
+          <div class="otp_col first_col">
+            <div class="otp_col_head">Add Disposable Items <input type="text" [(ngModel)]="barcodeSearched"  (input)="OnSearchItemScan()"  (change)="seacrhIteminListByBarcode()"  placeholder="Search" /><button type="submit"><i class="fa fa-search"></i></button></div>
+            <div class="add_disposable_box">
+              <div class="add_disposable_check" *ngFor="let disposable of associationListNew">
+                <div class="checkbox_field">
+                  <input id="disposable.id"  (change)="AddItemIntoTray(disposable)" [(ngModel)]="disposable.ischeck"  type="checkbox"  name="checkbox" />
+                  <label for="checkbox1"><span></span>{{disposable.name}}</label>
+                </div>
+                <div class="checkbox_field_col"><span>{{disposable.barcode}}</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="otp_col sec_col">
+            <div class="otp_col_table">
+              <div class="otp_col_head">Instrument</div>
+              <div class="otp_col_head">Quantity</div>
+            </div>
+            <div class="otp_col_table" *ngFor="let selected  of associationItemIntoTray">
+              <div class="otp_col_table_col"><p>{{selected.name}}-{{selected.barcode}}</p></div>
+              <div class="otp_col_table_col">
+                <div class="module_form_feild">
+                  <input type="text" placeholder="" value="selected.quantity"  (keypress)="keyPress($event)" (focus)="selected.errorMsg=null" [(ngModel)]="selected.quantity" [numericOnly]="selected.maxAvailableQty"  />
+                  <span class="text-danger" *ngIf="selected.errorMsg!=null && selected.errorMsg!=''">{{selected.errorMsg}}</span>
+                </div>
+              </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+
+        <button type="submit"  (click)="OnAddDisposableItem()" class="btn modal_btn">Add</button>
+        <button type="button" class="btn modal_btn" data-dismiss="modal">cancel</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->

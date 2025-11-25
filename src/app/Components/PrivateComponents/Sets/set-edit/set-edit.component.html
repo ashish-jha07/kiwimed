@@ -1,0 +1,917 @@
+<div class="con_box con_border">
+  <h3>Set Item Inventory Module</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box">
+    <form [formGroup]="setEditForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header"> Inventory Details </div>
+              <div class="card-body">
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Set Id </label></div>
+                  <div class="col-md-3">
+                    <span>{{SetBarCode}}</span>
+                  </div>
+                  <div class="col-md-6">
+
+                    <app-barcode [class.disabledlink]="!isReadOnlyView" *ngIf="SetBarCode!=null && SetBarCode!=''"
+                      [barcode]="SetBarCode" [specification]="temperature" [printername]="printername"></app-barcode>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <!-- <div class="col-md-3 text-right"><label>Set Type </label></div>
+                  <div class="col-md-3">
+                    <span>{{SetType}}</span>
+                  </div> -->
+
+                  <div class="col-md-3 text-right"><label>Set Type </label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="SetType" (change)="OnSetTypeChange()">
+                      <option value=null disabled>Select Type</option>
+                      <option *ngFor="let set of settypelist" value="{{set.id}}">{{set.name}}</option>
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('SetType').touched &&  (setEditForm.get('SetType').value=='0' || setEditForm.get('SetType').value==null)">
+                      *
+                      Please select Set Type
+                    </label>
+
+                  </div>
+
+
+                  <!-- <div class="col-md-3 text-right"><label>Sterilization Mode</label></div>
+                  <div class="col-md-3">
+                    <span>{{Specification}}</span>
+                  </div> -->
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Association ID</label></div>
+                  <div class="col-md-3">
+                    <input type="text" class="form-control" formControlName="AssociationId" [readonly]="isReceivedItem"
+                      (focus)="AssociationError=null" (focusout)="OnAssociationChange()" maxlength="30" />
+                    <label for="" *ngIf="AssociationError" class="text-danger">{{AssociationError}}</label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Serial Number</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="SerialNo" maxlength="30" />
+                  </div>
+                </div>
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right"><label>Name</label><label class="mandatory">*</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="Name" maxlength="100" />
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('Name').touched &&  (setEditForm.get('Name').value==null || setEditForm.get('Name').value=='')">
+                      *
+                      Please Enter Name
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Description </label></div>
+                  <div class="col-md-3">
+                    <textarea class="form-control" formControlName="Description" maxlength="4000"></textarea>
+                  </div>
+                </div>
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right">
+                    <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+                    <div class="">
+                      <!--<input type="file" #file (change)="OnFileChange()" accept="image/*" multiple />
+                  <a href="#" class="page_btn">upload File</a>-->
+                      <a [class.disabledlink]="!isReadOnlyView" class="btn_light" (click)="TakePicture()">Upload
+                        Picture</a>
+                    </div>
+                  </div>
+                  <div class="col-md-3">
+                    <div class="uploaded_image_table">
+                      <div class="uploaded_image">
+                        <div *ngIf="image" [class.disabledlink]="!isReadOnlyView">
+                          <div class="uploaded_image_in">
+                            <img src="{{image}}" alt="" class="img-responsive" /> <span class="del_image"
+                              (click)="removeFile()">X</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Department</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="Department" maxlength="30"
+                      [typeahead]="DepartmentList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" (typeaheadOnSelect)="onSelectDepartment()" />
+                  </div>
+                </div>
+
+                <!-- <div class="row mb-4" *ngIf="!isReceivedItem">
+                  <div class="col-md-3 text-right"><label>Location</label></div>
+
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="Location">
+                      <option value=null>Select Location</option>
+                      <option *ngFor="let location of Locations" value="{{location.id}}">
+                        {{location.name}}
+                      </option>
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('Location').touched &&  setEditForm.get('Location').value==null">
+                      * Select Location
+                    </label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Rack No</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="RackNo"
+                      [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('RackNo').touched && setEditForm.get('RackNo').hasError('pattern')">
+                      *
+                      Please Enter Rack No.
+                    </label>
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('RackNo').touched &&  setEditForm.get('RackNo').value==null">
+                      * Rack No. is Required
+                    </label>
+
+                  </div>
+                </div> -->
+
+
+                <!-- <div class="row mb-4" *ngIf="!isReceivedItem">
+                  <div class="col-md-3 text-right"><label>Shelf No</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="ShelfNo"
+                      [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('ShelfNo').touched && setEditForm.get('ShelfNo').hasError('pattern')">
+                      *
+                      Please Enter Shelf No.
+                    </label>
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('ShelfNo').touched &&  setEditForm.get('ShelfNo').value==null">
+                      * Shelf No. is Required
+                    </label>
+
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Dimension</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="Dimension"
+                      pattern="^\d+(\.\d+)?x\d+(\.\d+)?x\d+(\.\d+)?$" maxlength="50" />
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('Dimension').touched && setEditForm.get('Dimension').hasError('pattern')">*
+                      Please enter dimension in LxBxH format</label>
+                  </div>
+                </div> -->
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Weight in Kg</label></div>
+                  <div class="col-md-3">
+                    <!-- <div class="input-group">
+                      <input class="form-control" formControlName="Weight" aria-describedby="basic-addon2"
+                             pattern="^(?:\d*\.\d{1,2}|\d+)$" type="text" placeholder="Weight in Gms"
+                             [numbersOnly]="999" maxlength="50"/>
+
+                      <div class="input-group-append">
+                        <span class="input-group-text" class="addon-suffix" id="basic-addon2">Gms</span>
+                      </div>
+                    </div> -->
+                    <div class="input-group">
+                      <input class="form-control" type="text" formControlName="Weightingrams" readonly />
+                      <div class="input-group-append">
+                        <span class="input-group-text" class="addon-suffix" id="basic-addon2">Kgs</span>
+                      </div>
+                    </div>
+                    <!-- <label class="text-danger"
+                      *ngIf="setEditForm.get('Weightingrams').touched && setEditForm.get('Weightingrams').hasError('pattern')">
+                      *
+                      Please Enter Valid Weight
+                    </label> -->
+
+                    <!-- <label class="text-danger"
+                      *ngIf="setEditForm.get('Weightingrams').value!=null && setEditForm.get('Weightingrams').value!='' && setEditForm.get('Weightingrams').value==0.00">
+                      *
+                      Weight Cannot be zero
+                    </label> -->
+
+                    <!-- <label class="text-danger" *ngIf="setEditForm.get('Weightingrams').hasError('maxLength')">
+                      *
+                      Maximum value of weight is 99999999.99
+                    </label> -->
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Customer </label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="Customer" maxlength="30"
+                      [typeahead]="CustomerList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" />
+                  </div>
+                </div>
+
+
+                <!-- <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Status</label></div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="Status" (change)="OnStatusChange()">
+                      <option value=null>Select Status</option>
+                      <option *ngFor="let status of statuslist" value="{{status.id}}">{{status.name}}</option>
+
+                    </select>
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('Status').touched &&  setEditForm.get('Status').value==null">
+                      *
+                      Please Select Status
+                    </label>
+
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Indicator Required</label></div>
+                  <div class="col-md-3">
+
+                    <input id="checkbox1" (change)="unchecked($event.target.checked)"
+                      type="checkbox" formControlName="Indicatorrequired">
+                    <label for="checkbox1"><span></span></label>
+
+                  </div>
+                </div> -->
+
+                <div class="row mb-4">
+                  <!-- <div class="col-md-3 text-right" *ngIf="Typeid==2"><label>Indicator Type</label></div>
+
+                  <div class="col-md-3" *ngIf="Typeid==2">
+                    <select class="form-control" formControlName="IndicatorType">
+                      <option value=null>Select Indicator Type</option>
+                      <option value='1'>Class 1</option>
+                      <option value='2'>Class 2</option>
+                      <option value='3'>Class 3</option>
+                      <option value='4'>Class 4</option>
+                      <option value='5'>Class 5</option>
+                      <option value='6'>Class 6</option>
+                    </select>
+
+
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('IndicatorType').touched &&  (setEditForm.get('IndicatorType').value==null) &&  (setEditForm.get('Indicatorrequired').value==true)">
+                      * Indicator Type is Required
+                    </label>
+                  </div>
+
+                  <div class="col-md-3 text-right" *ngIf="Typeid==1"><label>Indicator Type</label></div>
+
+                  <div class="col-md-3" *ngIf="Typeid==1">
+                    <input class="form-control" type="text" formControlName="IndicatorType" maxlength="100" />
+                    <label class="text-danger"
+                           *ngIf="setEditForm.get('IndicatorType').touched &&  (setEditForm.get('IndicatorType').value==null || setEditForm.get('IndicatorType').value=='')">
+                      *
+                      Please Enter Indicator Type
+                    </label>
+                  </div> -->
+
+
+                  <!-- <div class="col-md-3 text-right"><label>OneSource IFU URL</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="OneSourceIFUURL"
+                      maxlength="250" />
+                  </div> -->
+                </div>
+                <div class="row mb-4">
+
+
+                  <div class="col-md-3 text-right"><label>IFU</label></div>
+                  <div class="col-md-3">
+                    <label class="radio-inline">
+                      <input (change)="changeIFU($event.target.value)" type="radio" id="urlval" value="1" name="IFUType"
+                        formControlName="IFUType">URL
+                    </label>
+                    <label class="radio-inline">
+                      <input (change)="changeIFU($event.target.value)" type="radio" id="fileval" value="2"
+                        name="IFUType" formControlName="IFUType">File
+                    </label>
+                    <div *ngIf="setEditForm.get('IFUType').value==1">
+                      <input class="form-control" type="text" placeholder="" formControlName="OneSourceIFUURL"
+                        maxlength="500" />
+                      <a *ngIf="fileURLl" style="text-decoration:underline; cursor: pointer; word-break: break-all;"
+                        (click)="downloadifuurl(fileURLl)">{{fileURLl}}</a>
+
+                    </div>
+                    <div *ngIf="setEditForm.get('IFUType').value==2">
+                      <input *ngIf="isReadOnlyView" class="w-100" type="file" (change)="upload($event)" id="formFile"
+                        #formFile>
+
+                      <a class="filename" *ngIf="fileURL!=null"
+                        style="text-decoration:underline; word-break: break-all;" (click)="downloadFileDoc(fileURL)"
+                        target="_blank">{{ifuuFileName}}</a>
+                    </div>
+                    <div class="text-danger" *ngIf="fileErrorMessage">
+                      <label>{{fileErrorMessage}}</label>
+                    </div>
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Cost</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-2 mr-sm-2">
+                      <div class="input-group">
+                        <span class="input-group-addon">{{homeservice.getCurrencyName()}}</span>
+                        <input readonly class="form-control" type="text" formControlName="Cost"
+                          [numbersOnly]="99999999.99" />
+                      </div>
+                    </div>
+
+                    <!-- <label class="text-danger" *ngIf="setEditForm.get('Cost').hasError('maxLength')">
+                  *
+                  Maximum value of cost is 99999999.99
+                </label> -->
+
+                  </div>
+
+                  <!-- <div class="col-md-3 text-right"><label>OneSource IFU URL</label></div>
+                  <div class="col-md-3">
+                    <input type="text" placeholder="" formControlName="OneSourceIFUURL" maxlength="250" class="form-control" />
+                  </div> -->
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Status</label></div>
+                  <div class="col-md-3">
+                    <select class="form-control" formControlName="Status">
+                      <option value=null>Select Status</option>
+                      <option *ngFor="let status of statuslist" value="{{status.id}}">{{status.name}}</option>
+
+                    </select>
+                    <label class="text-danger"
+                      *ngIf="setEditForm.get('Status').touched &&  setEditForm.get('Status').value==null">
+                      *
+                      Please Select Status
+                    </label>
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>No. of Instruments</label></div>
+
+                  <div class="col-md-3">
+                    <span> {{Noofinstrument}} </span> <button (click)="viewSetInstrument()" type="button"
+                      class="page_btn border-radius">
+                      View Instruments
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="ShowLonerDetails">
+          <div class="row mb-4">
+            <div class="col-md-12">
+              <div class="card">
+                <div class="card-header"> Loaner Details </div>
+                <div class="card-body">
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Set Lended From</label><label class="mandatory">*</label>
+                    </div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" formControlName="LoanFrom">
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('LoanFrom').touched &&  (setEditForm.get('LoanFrom').value==null || setEditForm.get('LoanFrom').value=='')">
+                        *
+                        Lended From is required
+                      </label>
+                    </div>
+
+                    <div class="col-md-3 text-right"><label>Set Lended On</label><label class="mandatory">*</label>
+                    </div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" placeholder="" [bsConfig]="bsdatepickerConfig"
+                        [maxDate]="minmaxLendedDate" #dp="bsDatepicker" autocomplete="off" formControlName="LoanOn"
+                        bsDatepicker /><span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                      </span>
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('LoanOn').touched &&  (setEditForm.get('LoanOn').value==null || setEditForm.get('LoanOn').value=='')">
+                        *
+                        Lended On is required
+                      </label>
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('LoanOn').touched &&  (setEditForm.get('LoanOn').value!=null || setEditForm.get('LoanOn').value!='') && setEditForm.get('LoanOn').invalid">
+                        *
+                        Invalid Date
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label> Expected Date of Return</label></div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" placeholder="" [bsConfig]="bsdatepickerConfig"
+                        formControlName="ReturnDate" [minDate]="minmaxLendedDate" #dp="bsDatepicker" autocomplete="off"
+                        bsDatepicker /><span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                      </span>
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('LoanOn').touched &&  (setEditForm.get('ReturnDate').value!=null || setEditForm.get('ReturnDate').value!='') && setEditForm.get('ReturnDate').invalid">
+                        *
+                        Invalid Date
+                      </label>
+                    </div>
+
+                    <div class="col-md-3 text-right"><label>Received By</label></div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" maxlength="30"
+                        (change)="OnReceivedByChange($event.target.value)" [(ngModel)]="ReceivedByName"
+                        [typeahead]="UserList" formControlName="ReceivedBy" [typeaheadOptionsLimit]="5"
+                        [typeaheadMinLength]="0" typeaheadOptionField="name"
+                        (typeaheadOnSelect)="OnReceivedSelect($event)" placeholder="" />
+                      <!-- <label class="text-danger" *ngIf="setEditForm.get('IndicatorType').touched &&  (setEditForm.get('IndicatorType').value==null || setEditForm.get('IndicatorType').value=='')">*Indicator Type is Required</label>  -->
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header"> Decontamination Details </div>
+              <div class="card-body">
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right"><label>Disinfection Type</label><label class="mandatory">*</label>
+                  </div>
+                  <div class="col-md-4">
+                    <label>
+                      <input type="radio" [value]="1" formControlName="DisinfectionType"
+                        (change)="DisinfectionTypeChange()" /> Washer Disinfection
+                    </label>
+                  </div>
+                  <div class="col-md-4">
+                    <label>
+                      <input type="radio" [value]="2" formControlName="DisinfectionType"
+                        (change)="DisinfectionTypeChange()" /> High Level Disinfection
+                    </label>
+                  </div>
+                </div>
+
+
+                <!-- <div *ngIf="setEditForm.get('DisinfectionType').value==1">
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Indicator Required</label></div>
+                    <div class="col-md-3">
+
+                      <input id="checkbox2" (change)="uncheck($event.target.checked)"
+                        type="checkbox" formControlName="DeconIndicatorRequired" name="checkbox">
+                      <label for="checkbox2"><span></span></label>
+
+                    </div>
+
+                    <div class="col-md-3 text-right"><label>Indicator Type</label></div>
+                    <div class="col-md-3">
+                      <select class="form-control" formControlName="DeconIndicatorType">
+                        <option value=null>Select Indicator Type</option>
+                        <option value='1'>Class 1</option>
+                        <option value='2'>Class 2</option>
+                        <option value='3'>Class 3</option>
+                        <option value='4'>Class 4</option>
+                        <option value='5'>Class 5</option>
+                        <option value='6'>Class 6</option>
+                      </select>
+
+
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('DeconIndicatorType').touched &&  (setEditForm.get('DeconIndicatorType').value==null || setEditForm.get('DeconIndicatorType').value=='') &&  (setEditForm.get('DeconIndicatorRequired').value==true)">
+                        * Indicator Type is Required
+                      </label>
+                    </div>
+                  </div>
+
+
+                </div> -->
+                <!--Removed DetergentType,Decon Type,Temp of Water due to client change request-->
+                <!--<div>
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label> Detergent Type</label></div>
+                    <div class="col-md-3">
+                      <select class="form-control" formControlName="DetergentType">
+                        <option value=null>Select Detergent Type</option>
+                        <option *ngFor="let detergent of DetergentTypeList" value="{{detergent.id}}">
+                          {{detergent.name}}
+                        </option>
+                      </select>
+
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('DetergentType').touched &&  (setEditForm.get('DetergentType').value==null)">
+                        *Detergent
+                        Type is Required
+                      </label>
+                    </div>
+
+                    <div class="col-md-3 text-right"><label> Decon Type</label></div>
+                    <div class="col-md-3">
+                      <select class="form-control" formControlName="Decontype">
+                        <option value=null>Select Decon Type</option>
+                        <option *ngFor="let detergent of DeconTypeList" value="{{detergent.id}}">
+                          {{detergent.name}}
+                        </option>
+                      </select>
+
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('Decontype').touched &&  (setEditForm.get('Decontype').value==null)">
+                        *Decon
+                        Type is Required
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label> Temp of Water</label></div>
+                    <div class="col-md-3">
+                      <input class="form-control" type="text" placeholder="" pattern="^(?:\d*\.\d{1,2}|\d+)$"
+                        [numbersOnly]="" formControlName="TempOfWater" />
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('TempOfWater').touched &&  (setEditForm.get('TempOfWater').value==null || setEditForm.get('TempOfWater').value=='')">
+                        *Temperature
+                        is Required
+                      </label>
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('TempOfWater').touched && setEditForm.get('TempOfWater').hasError('pattern') ">
+                        *
+                        Please Enter valid temperature
+                      </label>
+                    </div>
+                  </div>
+                </div>-->
+
+
+
+                <div class="row mb-4" *ngIf="setEditForm.get('DisinfectionType').value==2">
+                  <div class="col-md-3 text-right"><label>Passthrough </label></div>
+                  <div class="col-md-3">
+                    <div class="checkbox_field">
+                      <input id="checkbox3" type="checkbox" [checked]="true" disabled formControlName="Passthrough"
+                        name="checkbox">
+                      <label for="checkbox3"><span></span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <!--<div class="row mb-4">
+      <div class="col-md-3 text-right"><label>Fastrack </label></div>
+      <div class="col-md-3">
+          <div class="checkbox_field">
+              <input id="checkbox4" type="checkbox" formControlName="Fastrack" name="checkbox">
+              <label for="checkbox4"><span></span></label>
+          </div>
+      </div>
+  </div>-->
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Ultrasonic </label></div>
+                  <div class="col-md-3">
+
+                    <input id="checkbox8" type="checkbox" formControlName="IsUltrasonic"
+                      (change)="IsUltrasonicChanged($event.target.checked)" name="checkbox">
+                    <label for="checkbox8"><span></span></label>
+
+                  </div>
+                </div>
+
+
+                <!-- <div *ngIf="setEditForm.get('IsUltrasonic').value==true">
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Indicator Required</label></div>
+                    <div class="col-md-3">
+
+                      <input id="checkbox2"
+                        (change)="UltrasonicIndicatorRequiredChanged($event.target.checked)" type="checkbox"
+                        formControlName="UltrIndicatorrequired">
+                      <label for="checkbox2"><span></span></label>
+
+
+                    </div>
+
+                    <div class="col-md-3 text-right"><label>Indicator Type</label></div>
+                    <div class="col-md-3">
+
+                      <select class="form-control" formControlName="UltrIndicatorType">
+                        <option value=null>Select Indicator Type</option>
+                        <option value='1'>Class 1</option>
+                        <option value='2'>Class 2</option>
+                        <option value='3'>Class 3</option>
+                        <option value='4'>Class 4</option>
+                        <option value='5'>Class 5</option>
+                        <option value='6'>Class 6</option>
+                      </select>
+
+
+                      <label class="text-danger"
+                        *ngIf="setEditForm.get('UltrIndicatorType').touched && (setEditForm.get('UltrIndicatorType').value==null) && (setEditForm.get('UltrIndicatorrequired').value==true)">
+                        * Indicator Type is Required
+                      </label>
+                    </div>
+
+                  </div>
+
+                </div> -->
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Add Special
+                      Instruction</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" maxlength="50"
+                      formControlName="SpecialInstruction" />
+                  </div>
+                  <!-- <div class="col-md-3 text-right"><label>IFU</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder=""
+                         maxlength="250" />
+                  </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+        <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="">
+              <!-- <div class="card-header"> Purchase Details </div> -->
+              <!-- <div class="card-body"> -->
+              <div class="example-container d-block m-0">
+                <div class="programable-cycle-container viewmode-cycle">
+                  <fieldset class="border borderlogin rounded-3 ">
+                    <div class="inner-fieldset">
+                      <legend>Sterilization Detail</legend>
+                      <div class="row mb-4">
+                        <div class="col-md-3 text-right"><label>Sterilization Mode </label><label
+                            class="mandatory">*</label></div>
+                        <div class="col-md-3">
+                          <select formControlName="SpecificationId" class="form-control">
+                            <option value=null disabled>Select Sterilization</option>
+                            <option *ngFor="let spec of specificationlistList" value="{{spec.id}}">
+                              {{spec.name}}
+                            </option>
+                          </select>
+                          <!-- <span> {{specification}}</span> -->
+
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('SpecificationId').touched &&  (setEditForm.get('SpecificationId').value==null || setEditForm.get('SpecificationId').value=='')">
+                            *
+                            Please select Sterilization
+                          </label>
+                        </div>
+
+                        <div class="col-md-3 text-right"><label>Biological
+                            Indicator
+                            Required</label></div>
+                        <div class="col-md-3">
+
+                          <input id="checkbox1" type="checkbox" value="1" formControlName="BiologicalIndicatorrequired">
+                          <label for="checkbox1"><span></span></label>
+
+                        </div>
+                      </div>
+                      <!-- <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Vendor Name</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" formControlName="Vendor" maxlength="30" [typeahead]="VendorList"
+                      [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name"
+                      (typeaheadOnSelect)="onSelectPurchasedBy($event)" placeholder="" type="text" />
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vendor Catalog No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" formControlName="Vendorcatlogno" maxlength="30" />
+                  </div>
+                </div> -->
+
+                      <!-- <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Purchased By</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" formControlName="Purchasedby"
+                      (change)="OnPurchasedByChange($event.target.value)" [typeahead]="UserList"
+                      [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name"
+                      (typeaheadOnSelect)="onSelectPurchasedBy($event)" placeholder="" type="text">
+                  </div>
+                  <div class="col-md-3 text-right"><label>Purchased On</label></div>
+                  <div class="col-md-3">
+
+                    <input class="form-control" type="text" placeholder="" formControlName="Purchasedon"
+                      [bsConfig]="bsdatepickerConfig" bsDatepicker #datePicker (onHidden)="onValueChange()"
+                      [maxDate]="maxdate" #dp="bsDatepicker" autocomplete="off" bsDatepicker /><span
+                      class="calendar_icon">
+                      <i class="fa fa-calendar"></i>
+                    </span>
+
+                  </div>
+                </div> -->
+                      <div class="row mb-4">
+                        <div class="col-md-3 text-right"><label>Expiry</label><label class="mandatory">*</label></div>
+                        <div class="col-md-3">
+                          <label>
+                            <input formControlName="Expiry" type="radio" value="1" (change)="unselected()" /> Expiry
+                            Related
+                          </label>
+                          <label>
+                            <input type="radio" formControlName="Expiry" (change)="selected()" value="2" />
+                            Event Related
+                          </label>
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('Expiry').touched &&  (setEditForm.get('Expiry').value==null || setEditForm.get('Expiry').value=='')">
+                            *
+                            Please Enter Indicator Type
+                          </label>
+
+                        </div>
+                        <div class="col-md-3 text-right" *ngIf="eventid==2"><label>Enter expiry value</label><label
+                            class="mandatory">*</label></div>
+                        <div class="col-md-3" *ngIf="eventid==2">
+                          <input class="form-control" formControlName="Enterexpiryvalue" type="text" maxlength="100" />
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('Enterexpiryvalue').touched &&  (setEditForm.get('Enterexpiryvalue').value==null || setEditForm.get('Enterexpiryvalue').value=='')">
+                            *
+                            Please Enter Indicator Type
+                          </label>
+
+                        </div>
+                        <div class="col-md-3 text-right" *ngIf="eventid==1"><label>Enter expiry value</label><label
+                            class="mandatory">*</label></div>
+                        <div class="col-md-3" *ngIf="eventid==1">
+                          <input class="form-control" formControlName="Enterexpiryvalue" placeholder="In Days"
+                            pattern="^[0-9]*$" [numbersOnly]="365" type="text" />
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('Enterexpiryvalue').touched &&  setEditForm.get('Enterexpiryvalue').value==null">
+                            *Enter
+                            expiry value is Required
+                          </label>
+
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('Enterexpiryvalue').touched &&  setEditForm.get('Enterexpiryvalue').hasError('pattern')">
+                            *
+                            Please Enter valid Days value
+                          </label>
+                          <label class="text-danger"
+                            *ngIf="setEditForm.get('Enterexpiryvalue').touched && (setEditForm.get('Enterexpiryvalue').value !=null && setEditForm.get('Enterexpiryvalue').value !='' &&  setEditForm.get('Enterexpiryvalue').value ==0)">
+                            *
+                            Days cannot be zero
+                          </label>
+                          <label class="text-danger" *ngIf="setEditForm.get('Enterexpiryvalue').hasError('maxLength')">
+                            *
+                            Maximum value of expiry days is 365
+                          </label>
+
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-3 text-right"><label>Add Special
+                            Instruction</label></div>
+                        <div class="col-md-3">
+                          <input class="form-control" type="text" placeholder="" maxlength="250"
+                            formControlName="SetSpecialInstruction" />
+                        </div>
+
+
+                      </div>
+                      <!-- <div class="row mb-b">
+                        <div class="col-md-3 text-right"><label>No. of Instruments</label></div>
+                        <div class="col-md-3">
+                          <span> {{Noofinstrument}} </span> <button (click)="viewSetInstrument()" type="button"
+                            class="btn_light">
+                            View Instruments
+                          </button>
+                        </div>
+                      </div> -->
+                      <div class="row mb-4 " *ngIf="StatusChanged==true">
+                        <div class="col-md-3 text-right"><label>Reason</label></div>
+                        <div class="col-md-3">
+                          <textarea class="form-control" formControlName="Reason" maxlength="4000"></textarea>
+                          <label class="text-danger"
+                            *ngIf="this.setEditForm.get('Reason').touched && (this.setEditForm.get('Reason').value==null || this.setEditForm.get('Reason').value=='')">
+                            Please
+                            Enter Reason
+                          </label>
+
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <!-- </div> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <!-- <div class="row mb-4">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header"> Set Status History </div>
+              <div class="card-body">
+                <div class="row mb-4 ">
+                  <div class="col-12 ">
+                    <div class="table-responsive fixed-table">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <td>Date of Event</td>
+                            <td>Status</td>
+                            <td>Comment</td>
+                            <td>Updated By</td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let history of SetHistory">
+                            <td align="right">
+                              {{history.eventDate | date: homeService.SystemDateFormats.clientShortDateFormat}}
+                            </td>
+                            <td>{{history.status}}</td>
+                            <td>{{history.comment}}</td>
+                            <td>{{history.updatedBy}}</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+
+            </div>
+          </div>
+        </div> -->
+        <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+        <!-- *ngIf="UserPermisionButton?.isEdit !=null && UserPermisionButton?.isEdit"  -->
+        <app-inventory-file-uploader [typeid]="3" [entityid]="SetId"
+          [reciveditem]="isReceivedItem"></app-inventory-file-uploader>
+
+        <div class="row mt-3">
+          <div class="col-md-12 text-right">
+            <button (click)="Cancel()" type="button" class="page_btn"><i class="fa fa-times"></i>
+              Cancel</button>
+            <ng-container *ngIf="UserPermisionButton?.isEdit !=null && UserPermisionButton?.isEdit">
+              <button *ngIf="!isReadOnlyView" (click)="EditMode()" type="button" class="page_btn"><i
+                  class="fa fa-pen"></i>
+                Edit</button>
+            </ng-container>
+            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+            <ng-container *ngIf="UserPermisionButton?.isEdit !=null && UserPermisionButton?.isEdit">
+              <span *ngIf="!isReceivedItem && isReadOnlyView"><button (click)="Save()" type="submit" class="page_btn"><i
+                    class="fa fa-save"></i> Save</button>
+              </span>
+            </ng-container>
+            <span *ngIf="!isReceivedItem && isReadOnlyView">
+              <!-- *appIfDeletePermission="[UserPermision.menuName,UserPermision.contextId]" -->
+
+              <button *ngIf="UserPermisionButton?.isDiscard !=null && UserPermisionButton?.isDiscard"
+                (click)="DeleteConfirm()" class="page_btn"><i class="fa fa-trash"></i> Discard</button>
+            </span>
+
+          </div>
+        </div>
+
+
+
+      </div>
+    </form>
+
+  </div>
+</div>
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="discardconfirm">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Discard Set</h3>
+      </div>
+      <div class="modal-body">
+        <P>Are you sure you want to discard this set?</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="delete()">Yes</button>
+          <button class="page_btn" type="button" data-dismiss="modal">NO</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

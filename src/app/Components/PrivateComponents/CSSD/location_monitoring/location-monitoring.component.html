@@ -1,0 +1,78 @@
+<div class="con_box con_border">
+  <div class="row">
+    <!--<div class="col-sm-3"><a routerLink="/private/cssd-dashboard" class="back-to-main">Back to Main Menus</a> </div>-->
+    <h3 class="col-sm-6">Location Monitoring</h3>
+    <div class="col-sm-6"><a class="back-to-main text-right" (click)="changeLocation()"><i class="fa fa-map-marker"></i> {{Location}}</a>
+    </div>
+  </div>
+</div>
+
+<div class="">
+  <div class="sterilization_box">
+
+    <form [formGroup]="locationMonitoringForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+        <div class="row">
+          <div class="col-md-12 operator_form">
+
+            <div class="sterilization_col col_full">
+              <div class="module_form_label">
+                <label>Temperature</label>
+              </div>
+              <div class="module_form_feild">
+                <input type="text" placeholder="" formControlName="Temperature" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                <label class="text-danger"
+                       *ngIf="locationMonitoringForm.get('Temperature').touched && locationMonitoringForm.get('Temperature').hasError('pattern')">
+                  * Please Enter Temperature
+                </label>
+                <label class="text-danger" *ngIf="locationMonitoringForm.get('Temperature').touched &&  locationMonitoringForm.get('Temperature').value==null">
+                  * Temperature is Required
+                </label>
+              </div>
+            </div>
+
+            <div class="sterilization_col col_full">
+              <div class="module_form_label">
+                <label>Pressure</label>
+              </div>
+              <div class="module_form_feild">
+                <input type="text" placeholder="" formControlName="Pressure" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                <label class="text-danger"
+                       *ngIf="locationMonitoringForm.get('Pressure').touched && locationMonitoringForm.get('Pressure').hasError('pattern')">
+                  * Please Enter Pressure
+                </label>
+                <label class="text-danger" *ngIf="locationMonitoringForm.get('Temperature').touched &&  locationMonitoringForm.get('Pressure').value==null">
+                  * Pressure is Required
+                </label>
+              </div>
+            </div>
+
+            <div class="sterilization_col col_full">
+              <div class="module_form_label">
+                <label>Humidity</label>
+              </div>
+              <div class="module_form_feild">
+                <input type="text" placeholder="" formControlName="Humidity" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                <label class="text-danger"
+                       *ngIf="locationMonitoringForm.get('Humidity').touched && locationMonitoringForm.get('Humidity').hasError('pattern')">
+                  * Please Enter Temperature
+                </label>
+                <label class="text-danger" *ngIf="locationMonitoringForm.get('Temperature').touched &&  locationMonitoringForm.get('Humidity').value==null">
+                  * Humidity is Required
+                </label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+
+        <!-- <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button> -->
+        <button class="btn modal_btn" (click)="save()">Save</button>
+
+      </div>
+
+    </form>
+
+  </div>
+</div>

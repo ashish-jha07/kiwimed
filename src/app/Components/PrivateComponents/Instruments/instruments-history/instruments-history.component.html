@@ -1,0 +1,32 @@
+<div class="modal-content">
+<div class="modal-header">
+    <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+    <h4 class="modal-title">Instrument Stock Log</h4>
+  </div>
+  <div class="modal-body" >
+    
+      <div class="table-responsive fixed-table">
+          <table class="table">
+              <thead>
+                  <tr>
+                      <td width="120px" align="left">Event Date</td>
+                      <td width="230px">Status</td>
+                      <td width="100px">Quantity</td>
+                      <td>Updated By</td>
+                      
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let history of StockLogList">
+                      <td width="120px">{{history.eventDate | date : homeService.SystemDateFormats.clientShortDateFormat }}</td>
+                      <td width="230px">{{history.status}}</td>
+                      <td width="100px">{{history.quantity}}</td>
+                      <td>{{history.updatedBy}}</td>
+                  </tr>
+                
+                  
+              </tbody>
+          </table>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,270 @@
+<app-cssdheader></app-cssdheader>
+
+<div class="con_box">
+  <div class="sterilization_box" [formGroup]="SterilizationForm">
+    <app-userprofile></app-userprofile>
+    <div class="sterilization_box_in">
+      <div class="row">
+        <div class="col-md-8">
+          <div class="sterilization_col"><label>Item Type</label></div>
+          <div class="sterilization_col"><span>{{ItemType}}</span></div>
+          <div class="sterilization_col"><label>Item ID</label></div>
+          <div class="sterilization_col"><span>{{ItemBarCode}}</span></div>
+          <div class="sterilization_col"><label>Item Name</label></div>
+          <div class="sterilization_col"><span>{{ItemName}}</span></div>
+          <div class="sterilization_col"><label>Sterilization Type</label></div>
+          <div class="sterilization_col"><span>{{SterilizationType}}</span></div>
+          <ng-container *ngIf="ItemInventoryTypeId==2">
+            <div class="sterilization_col"><label>Available Quantity</label></div>
+            <div class="sterilization_col"><label>{{AvailableQty}}</label></div>
+            <div class="sterilization_col"><label>Quantity</label></div>
+            <div class="sterilization_col">
+              <input type="text" class="quantityText" formControlName="Quantity" [numbersOnly]="AvailableQty">
+              <label class="text-danger" *ngIf="SterilizationForm.get('Quantity').hasError('maxLength')">*
+                Maximum Available Quantity is {{AvailableQty}}.</label>
+              <label class="text-danger"
+                *ngIf="(SterilizationForm.get('Quantity').value!=null && SterilizationForm.get('Quantity').value!='' && SterilizationForm.get('Quantity').value==0)">
+                Quantity Can not be 0 </label>
+            </div>
+          </ng-container>
+        </div>
+        <div class="col-md-4"><img [src]="imgUrl" alt="" /></div>
+      </div>
+    </div>
+    <div class="sterilization_box_in">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="sterilization_col"><label>Lot Number </label></div>
+          <div class="sterilization_col"><span>{{LotNumber}}</span></div>
+          <div class="sterilization_col"><label>Machine ID</label></div>
+          <div class="sterilization_col"><span>{{MachineId}}</span></div>
+        </div>
+        <div class="col-md-6">
+          <div class="sterilization_col"><label>Operator ID</label></div>
+          <div class="sterilization_col"><span>{{OperatorId}}</span></div>
+          <div class="sterilization_col"><label>Machine Type</label></div>
+          <div class="sterilization_col"><span>{{MachineType}}</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sterilization_box_in">
+      <!-- <h5 *ngIf="CountSheetList.length>0">Generate Countsheet </h5>
+      <div *ngIf="CountSheetList.length>0" class="checkbox_field">
+        <input id="checkbox1" type="checkbox" formControlName="GenerateCountSheet">
+        <label for="checkbox1"><span></span></label>
+      </div> -->
+      <div class="sterilization_col" *ngIf="CountSheetList.length>0">
+        <div class="module_form_label">
+          <label>Scan Available Item</label>
+        </div>
+        <div class="module_form_feild" *ngIf="CountSheetList.length>0">
+          <input maxlength="30" type="text" #availableBarcodeInput (keypress)="keyDownAvailableFunction($event)"
+            (input)="OnAllAvailabeBarCodeScan($event)" (focusout)="OnAvailabeChange($event)" />
+        </div>
+      </div>
+      <div class="sterilization_col" *ngIf="CountSheetList.length>0">
+        <div class="module_form_label">
+          <label>Scan Damaged Item</label>
+        </div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" (keypress)="keyDownDamagedFunction($event)"
+            (input)="OnAllDamagedBarCode($event)" (focusout)="OnDamageChanged($event)" />
+        </div>
+      </div>
+      <div class="sterilization_col" *ngIf="CountSheetList.length>0">
+        <div class="module_form_label">
+          <label>Generate Countsheet</label>
+        </div>
+        <div class="module_form_feild" *ngIf="CountSheetList.length>0">
+          <div *ngIf="CountSheetList.length>0" class="checkbox_field">
+            <input id="checkbox1" type="checkbox" formControlName="GenerateCountSheet">
+            <label for="checkbox1"><span></span></label>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="CountSheetList.length>0" class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>S. No.</td>
+              <td>Item ID</td>
+              <td>Item Name</td>
+              <td>Required</td>
+              <td>Missing</td>
+              <td>Damaged</td>
+              <td>Actual</td>
+            </tr>
+          </thead>
+          <tbody>
+            <ng-container formArrayName="CountSheet" *ngFor="let countsheet of CountSheetList; let i= index">
+              <tr [formGroupName]="i">
+                <td>{{i+1}}</td>
+                <td>{{countsheet.barCode}}</td>
+                <td>{{countsheet.name}}</td>
+                <td>{{countsheet.quantity}}</td>
+                <td><input type="number" formControlName="Missing" [numbersOnly]
+                    [attr.disabled]="countsheet.inventoryTypeId==1?true:null"
+                    (change)="OnMissingChanged($event.target.value, countsheet,i)" min="0"
+                    [max]="countsheet.quantity - this.SterilizationForm.value.CountSheet[i].Damaged" /></td>
+                <td><input type="number" formControlName="Damaged" [numbersOnly]
+                    [attr.disabled]="countsheet.inventoryTypeId==1?true:null"
+                    (change)="OnDamagedChanged($event.target.value,countsheet,i)" min="0"
+                    [max]="countsheet.quantity - this.SterilizationForm.value.CountSheet[i].Missing" /></td>
+                <td>
+                  {{countsheet.quantity - (this.SterilizationForm.value.CountSheet[i].Missing + this.SterilizationForm.value.CountSheet[i].Damaged)}}
+                </td>
+              </tr>
+              <tr [formGroupName]="i">
+                <td colspan="7">
+                  <div class="ster_in" *ngIf="countsheet.inventoryTypeId==1">
+                    <div class="sterilization_col">
+                      <div class="module_form_label"><label>Available Items</label></div>
+                      <!-- <div class="module_form_feild"><input maxlength="30" type="text" (input)="OnAllAvailabeBarCodeScan($event,i,countsheet.id)" (focusout)="OnAllAvailabeChange($event,i,countsheet.id)"  (focus)="this.SterilizationForm.value.CountSheet[i].AvailableError=null"/>
+                       <label class="text-success" *ngIf="this.SterilizationForm.value.CountSheet[i].AvailableErrorCode=='1'">{{this.SterilizationForm.value.CountSheet[i].AvailableError}}</label>
+                       <label class="text-danger" *ngIf="this.SterilizationForm.value.CountSheet[i].AvailableErrorCode=='2'">{{this.SterilizationForm.value.CountSheet[i].AvailableError}}</label>
+                      </div> -->
+                    </div>
+                    <table class="table countsheet">
+                      <tbody formArrayName="AvailableItems">
+                        <tr
+                          *ngFor="let availablecontrols of SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls; let j= index">
+                          <ng-container class="ster_row" [formGroupName]="j">
+                            <td>
+                              {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCode').value}}
+                            </td>
+                            <td>
+                              <span class="wrong_verified"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessageCode').value==2"><i
+                                  class="fa fa-times"></i>
+                                {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessage').value}}</span>
+
+                              <span class="items_verified"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessageCode').value==1"><i
+                                  class="fa fa-check"></i>
+                                {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessage').value}}</span>
+                           </td>
+                            <td>
+                              <input maxlength="30"
+                                (focus)="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').setValue(null)"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('ShowReplacement').value==true"
+                                type="text" formControlName="ReplacementBarCode" placeholder="Scan Replacement"
+                                (focusout)="OnAvailableReplacementBarCodeChange($event,i,j)"
+                                (input)="OnAvailableReplacementBarCodeScan($event,i,j)" />
+
+                            </td>
+                            <td>
+                              <label class="items_verified"
+                                *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessageCode').value=='1' && SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!='' &&
+                          SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value}}</label>
+                              <label class="wrong_verified"
+                                *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessageCode').value=='2' && SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!='' &&
+                          SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value}}</label>
+
+                            </td>
+                          </ng-container>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <div class="sterilization_col">
+                      <div class="module_form_label"><label>Damaged Items</label></div>
+                      <!-- <div class="module_form_feild"><input maxlength="30" type="text" (input)="OnAllDamagedBarCode($event,i,countsheet.id)"  (focusout)="OnAllDamagedChanged($event,i,countsheet.id)" (focus)="this.SterilizationForm.value.CountSheet[i].DamagedError=null"/>
+                          <label class="text-success" *ngIf="this.SterilizationForm.value.CountSheet[i].DamagedErrorCode=='1'">{{this.SterilizationForm.value.CountSheet[i].DamagedError}}</label>
+                          <label class="text-danger" *ngIf="this.SterilizationForm.value.CountSheet[i].DamagedErrorCode=='2'">{{this.SterilizationForm.value.CountSheet[i].DamagedError}}</label>
+                        </div> -->
+                    </div>
+                    <table class="table countsheet">
+                      <tbody formArrayName="DamagedItems">
+                        <tr
+                          *ngFor="let damagedcontrols of SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls; let k= index">
+                          <ng-container class="ster_row" [formGroupName]="k">
+                            <td>
+                              {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCode').value}}
+                            </td>
+                            <td>
+                              <span class="wrong_verified"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessageCode').value==2"><i
+                                  class="fa fa-times"></i>
+                                {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessage').value}}</span>
+
+                              <span class="items_verified"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessageCode').value==1"><i
+                                  class="fa fa-check"></i>
+                                {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessage').value}}</span>
+                            </td>
+                            <td>
+                              <input maxlength="30"
+                                (focus)="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').setValue(null)"
+                                *ngIf="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('ShowReplacement').value==true"
+                                type="text" formControlName='ReplacementBarCode' placeholder="Scan Replacement"
+                                (input)="OnDamagedReplacementBarCodeScan($event,i,k)"
+                                (focusout)="OnDamagedReplacementBarCodeChange($event,i,k)" />
+                            </td>
+                            <td>
+                              <label class="items_verified"
+                                *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessageCode').value==1 && SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!='' &&
+                              SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value}}</label>
+                              <label class="wrong_verified"
+                                *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessageCode').value==2 &&  SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!='' &&
+                              SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value}}</label>
+
+                            </td>
+                          </ng-container>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="ster_in"
+                    *ngIf="countsheet.inventoryTypeId==2 && this.SterilizationForm.value.CountSheet[i].ShowStockMissingDamaged==true">
+                    <div class="sterilization_col">
+                      <div class="module_form_label"><label>Missing And Damaged Items</label></div>
+                      <div class="module_form_feild">
+                        <label>{{this.SterilizationForm.value.CountSheet[i].Missing + this.SterilizationForm.value.CountSheet[i].Damaged}}</label>
+                      </div>
+                    </div>
+                    <div class="sterilization_col">
+                      <div class="module_form_label"><label>Number of Replacement</label></div>
+                      <div class="module_form_feild">
+                        <input type="text"
+                          (focus)="this.SterilizationForm.value.CountSheet[i].NoOfReplacementsError=null"
+                          pattern="^[0-9]*$" formControlName="NoOfReplacements"
+                          [numbersOnly]="this.SterilizationForm.value.CountSheet[i].Missing + this.SterilizationForm.value.CountSheet[i].Damaged">
+                        <label class="text-danger"
+                          *ngIf="this.SterilizationForm.value.CountSheet[i].NoOfReplacementsError !=null && this.SterilizationForm.value.CountSheet[i].NoOfReplacementsError !=''">{{this.SterilizationForm.value.CountSheet[i].NoOfReplacementsError}}</label>
+                        <label class="text-danger"
+                          *ngIf="SterilizationForm.get('CountSheet').controls[i].get('NoOfReplacements').hasError('maxLength')">Maximum
+                          limit of No of Replacement is
+                          {{this.SterilizationForm.value.CountSheet[i].Missing + this.SterilizationForm.value.CountSheet[i].Damaged}}
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </ng-container>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>Add your comment</td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><textarea maxlength="4000" class="full_text_area" formControlName="Comment"></textarea></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sterilization_box_btn">
+        <a (click)="Back()">Back</a>
+        <a (click)="AddMore()">Add More</a>
+        <a (click)="Next()" *ngIf="!ShowFinalLoad">Next</a>
+        <a (click)="FinalSave()" *ngIf="ShowFinalLoad">Finish Load</a>
+        <a (click)="Cancel()">Cancel</a>
+      </div>
+    </div>
+  </div>
+</div>

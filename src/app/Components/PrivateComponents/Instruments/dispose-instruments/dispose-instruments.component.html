@@ -1,0 +1,73 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" (click)="Cancel()"><span aria-hidden="true">&times;</span></button>
+    <h4 class="modal-title">Dispose/ Discard Instrument Stock</h4>
+  </div>
+  <form [formGroup]="DisposeForm" focusOnFirstInvalidControl>
+    <div class="modal-body">
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Disposed By</label></div>
+        <div class="col-md-3">
+          <input class="form-control" formControlName="DisposedBy" (change)="OnDisposedByChange($event.target.value)"
+            [typeahead]="UserList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name"
+            (typeaheadOnSelect)="onSelect($event)" [(ngModel)]="purchaesdByUser" placeholder="" type="text">
+          <label class="text-danger"
+            *ngIf="DisposeForm.get('DisposedBy').touched && (DisposeForm.get('DisposedBy').value=='' || DisposeForm.get('DisposedBy').value==null)">*
+            Disposed By is required</label>
+        </div>
+        <div class="col-md-3 text-right"><label>Disposed On </label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" placeholder="" formControlName="DisposedOn"
+            [bsConfig]="bsdatepickerConfig" #dptemptackback="bsDatepicker" bsDatepicker #datePicker
+            (onHidden)="onValueChange()" [maxDate]="madPurchaseDate" autocomplete="off" bsDatepicker placeholder="" />
+          <label class="text-danger"
+            *ngIf="DisposeForm.get('DisposedOn').touched && (DisposeForm.get('DisposedOn').value=='' || DisposeForm.get('DisposedOn').value==null)">*
+            Disposed On is required</label>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Quantity To Dispose</label></div>
+        <div class="col-md-3"><input class="form-control" type="text" placeholder="" formControlName="Quanity"
+            pattern="^[0-9]*$" [numbersOnly]="AvailableQuantity" />
+          <div>
+            <label class="text-danger" *ngIf="AvailableQuantity==0">*Available Quantity is 0</label>
+            <label class="text-danger"
+              *ngIf="DisposeForm.get('Quanity').value==0  && DisposeForm.get('Quanity').value!='' && DisposeForm.get('Quanity').value!=null">*Quanity
+              Cannot be zero</label>
+            <label class="text-danger"
+              *ngIf="DisposeForm.get('Quanity').touched && (DisposeForm.get('Quanity').value==null)">* Quantity is
+              required</label>
+            <label class="text-danger" *ngIf="DisposeForm.get('Quanity').hasError('pattern')">Please enter valid
+              quantity</label>
+            <label class="text-danger" *ngIf="DisposeForm.get('Quanity').hasError('maxLength')">Maximum Available
+              quantity is {{AvailableQuantity}}</label>
+          </div>
+        </div>
+        <div class="col-md-3 text-right"><label>Reason</label></div>
+        <div class="col-md-3">
+          <select class="form-control" formControlName="ReasonId">
+            <option value="0">Select</option>
+            <option *ngFor="let reason of Reasons" [value]=reason.id>{{reason.name}}</option>
+          </select>
+
+          <label class="text-danger"
+            *ngIf="DisposeForm.get('ReasonId').touched && (DisposeForm.get('ReasonId').value==0)">* Reason is
+            required</label>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Comment</label></div>
+        <div class="col-md-3"><textarea class="form-control" formControlName="Comment" maxlength="4000"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" type="button" class="page_btn" data-dismiss="modal" (click)="Cancel()"><i
+          class="fa fa-times"></i> cancel</button>
+      <button type="button" type="submit" class="page_btn" (click)="Save()" [disabled]="AvailableQuantity==0"><i
+          class="fa fa-save"></i> Save</button>
+    </div>
+  </form>
+</div><!-- /.modal-content -->

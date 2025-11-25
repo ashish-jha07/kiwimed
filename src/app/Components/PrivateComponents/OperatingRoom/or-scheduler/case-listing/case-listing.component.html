@@ -1,0 +1,224 @@
+<div class="con_box con_border">
+  <h3>OR SCHEDULER</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="filterForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-sm-3 col-md-2">
+              <input class="form-control" type="text" placeholder="Case Id" maxlength="30" formControlName="CaseId" />
+            </div>
+            <div class="col-sm-3 col-md-2">
+              <select class="form-control" formControlName="OperationRoom">
+                <option value="0">Operating Room</option>
+                <option *ngFor="let location of otLocations" value="{{location.id}}">{{location.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" formControlName="DoctorId">
+                <option value="0">Select Doctor</option>
+                <option *ngFor="let doctor of doctorsList" value="{{doctor.id}}">{{doctor.name}}</option>
+              </select>
+
+            </div>
+
+            <div class="col-md-2">
+              <select class="form-control" formControlName="CartStatus">
+                <option value="-1">Cart Status</option>
+                <option value="0">New Cart</option>
+                <option value="1">In-Progress</option>
+                <option value="2">Assembled</option>
+                <option value="3">Dispatched</option>
+                <option value="4">Received In OT</option>
+              </select>
+
+            </div>
+            <div class="col-md-2">
+              <input class="form-control" type="text" formControlName="SurgeryDate"
+                placeholder="Select Date"#dp="bsDatepicker"
+                autocomplete="off" bsDatepicker #datePicker /><span class="calendar_icon"><i
+                  class="fa fa-calendar"></i></span>
+            </div>
+
+          </div>
+          <div class="row">
+            <div class="col-sm-12 col-md-12 mt-3 text-right">
+              <button href="#" class="page_btn" type="submit" (click)="OnSearch()">Search</button>
+              <button type="button" (click)="Reset()" class="page_btn">Reset</button>
+              <a routerLink="/private/create-new-case" class="page_btn">Create new case</a>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <!--<td>S.No</td>-->
+                <td>Case Id</td>
+                <td>Surgery Date/Time</td>
+                <td>Operating Room</td>
+                <td>Doctor</td>
+                <td>Cart Priority</td>
+                <td>Estimated Time</td>
+                <td>Cart Status</td>
+                <td>Prepared By</td>
+                <td>Action</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="caselistdata.length>0">
+              <ng-container *ngFor="let item of caselistdata; let i=index">
+                <tr
+                  [ngStyle]="{'backgroundColor': item.cart_Priority == 0? 'transparent':(item.cart_Priority>0)? '#ef9a9a':'transparent' }">
+                  <ng-container>
+                    <!--<td style="text-align: center">{{i+1}}</td>-->
+                    <td>
+                      <a class="a-link" (click)="showDetails(item)">{{item.caseId}}</a>
+                    </td>
+                    <td>
+                      {{item.surgery_Date | date:homeService.SystemDateFormats.longDateFormatClient }}
+                    </td>
+                    <td>{{item.operatingRoom}}</td>
+                    <td>{{item.doctor}}</td>
+                    <td *ngIf="item.cart_Priority == 0">Normal</td>
+                    <td *ngIf="item.cart_Priority == 1">High</td>
+                    <td>{{item.estimatedTime}}</td>
+                    <td>{{item.cartStatusName}}</td>
+                    <td>{{item.prepairedBy}}</td>
+                    <td>
+                      <div *ngIf="item.cart_Status==0">
+                        <div style="display:inline-block"></div>
+                        <button class="btn mr-1" (click)="onDeletePopup(item.caseId)" title="Delete Request"><i
+                            class="fas fa-trash-alt"></i></button>
+                        <button class="btn" title="Edit Request" (click)="onEditClick(item)"><i
+                            class="fas fa-edit"></i></button>
+                      </div>
+                    </td>
+                  </ng-container>
+                </tr>
+                <tr *ngIf="item.showcaseDetails == true">
+                  <td colspan="11">
+                    <div class="table-responsive fixed-table">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <td>
+                              Item Id
+                            </td>
+                            <td>
+                              Item Name
+                            </td>
+                            <td>
+                              Requested Quantity
+                            </td>
+                            <td *ngIf="item.cart_Status>2">
+                              Assembled Quantity
+                            </td>
+                            <td>
+                              Status
+                            </td>
+                            <!--<td *ngIf="item.cart_Status == 0">
+                              Action
+                            </td>-->
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <ng-container *ngFor="let itemlist of casesubdetaildata; let i=index">
+                            <tr>
+                              <td>
+                                <a *ngIf="itemlist.itemTypeId == 1"
+                                   (click)="getcasedetailpopup(itemlist.id)">{{itemlist.itemId }}</a>
+                                <a *ngIf="item.cart_Status >= 2 && itemlist.itemTypeId == 2"
+                                   (click)="showScannedIndividualItems(itemlist)">{{itemlist.itemId }}</a>
+                                <span *ngIf="!(item.cart_Status >= 2 && itemlist.itemTypeId == 2) && itemlist.itemTypeId == 2">{{itemlist.itemId }}</span>
+                                <span *ngIf="itemlist.itemTypeId == 3">{{itemlist.itemId }}</span>
+                              </td>
+                              <td>{{itemlist.itemName }}</td>
+                              <td>{{itemlist.requestedQuantity }}</td>
+                              <td *ngIf="item.cart_Status>2">{{itemlist.quantity }}</td>
+                              <td>
+                                {{itemlist.itemStatus == 0 ? 'Not Assembled' : itemlist.itemStatus == 1 ? 'Assembled' : itemlist.itemStatus == 2 ? 'Partially Assembled' : ''}}
+                              </td>
+                              <!--<td *ngIf="item.cart_Status == 0"><button class="btn btn-primary" type="button">Edit</button></td>-->
+                              <!-- <td>{{itemlist.estimatedTime }}</td> -->
+                            </tr>
+                            <tr *ngIf="itemlist.showsubcartDetails">
+                              <td colspan="11">
+                                <div class="table-responsive fixed-table">
+                                  <table class="table">
+                                    <thead>
+                                      <tr>
+                                        <td>
+                                          Item Id
+                                        </td>
+                                        <td>
+                                          Label Code
+                                        </td>
+                                      </tr>
+                                    </thead>
+                                    <tbody>
+                                      <tr *ngFor="let childItem of itemlist.childItems; let i=index">
+                                        <td>{{childItem.ItemId }}</td>
+                                        <td>{{childItem.LabelCode }}</td>
+                                      </tr>
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </td>
+                            </tr>
+                          </ng-container>
+                        </tbody>
+
+                        <tbody *ngIf="casesubdetaildata.length==0">
+                          <tr>
+                            <td colspan="6">
+                              <p class="data-not-found"><b>No Record Found</b> </p>
+                            </td>
+                          </tr>
+                        </tbody>
+
+                      </table>
+                      <p> <strong> OT Comment :</strong> {{item.otComment}}</p>
+                      <p *ngIf="item.cart_Status>2"> <strong>CSSD Comment :</strong> {{item.cssdComment}}</p>
+                    </div>
+                  </td>
+                </tr>
+
+              </ng-container>
+            </tbody>
+            <tbody *ngIf="caselistdata.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5"
+          [page]="pageNo" [perPage]="pageLimit" [count]="totalItems"></app-pagination>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="DeleteConfirmation">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Confirmation</h3>
+      </div>
+      <div class="modal-body">
+        <P>Are you sure to delete request (<strong>{{caseid}}</strong>) </P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="Delete(caseid)">Yes</button>
+          <button class="page_btn" type="button" data-dismiss="modal">No</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

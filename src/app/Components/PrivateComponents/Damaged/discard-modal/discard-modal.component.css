@@ -1,0 +1,7 @@
+.mandatory{
+    color: red;
+    font-size: 20px;
+}
+.module_form_label{
+    display: flex;
+}

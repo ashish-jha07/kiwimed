@@ -1,0 +1,16 @@
+<section id="tabs" class="project-tab" style="margin-top:-25px;">
+    <div class="row">
+      <div class="col-md-12">
+        <nav>
+          <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+            <a class="nav-item nav-link" data-toggle="tab" (click)="activeMenu=1" [ngClass]="activeMenu==1?'active':''" [routerLink]="['/private/control-packing/recall-lot/bi-recalls']" role="tab" aria-controls="nav-home" aria-selected="true">BI Trigger Recall</a>
+            <a class="nav-item nav-link" data-toggle="tab" (click)="activeMenu=2" [ngClass]="activeMenu==2?'active':''" [routerLink]="['/private/control-packing/recall-lot/trigger-recall/1']" role="tab" aria-controls="nav-profile" aria-selected="false">Manually Trigger Recall</a>
+            <a class="nav-item nav-link" data-toggle="tab" (click)="activeMenu=3" [ngClass]="activeMenu==3?'active':''" [routerLink]="['/private/control-packing/recall-lot/recall-report']" role="tab" aria-controls="nav-contact" aria-selected="false">Recall Reports</a>
+          </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+          <router-outlet #o="outlet"></router-outlet>
+        </div>
+      </div>
+    </div>
+</section>

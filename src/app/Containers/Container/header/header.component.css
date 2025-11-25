@@ -1,0 +1,30 @@
+.dropdown-toggle::after {
+  display: none;
+}
+
+.ddlmenu a {
+  color: black;
+}
+
+.notificationlist {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.title {
+  font-size: 13px !important;
+}
+
+
+.dropdown-item {
+  white-space: unset;
+}
+
+.w-400
+{
+  min-width:400px;
+}
+.notfound {
+  position: absolute;
+  top: 42px;
+}

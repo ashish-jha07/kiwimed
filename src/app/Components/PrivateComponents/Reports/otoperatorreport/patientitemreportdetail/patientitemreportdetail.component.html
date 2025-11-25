@@ -1,0 +1,107 @@
+<div class="con_box con_border mb-0">
+  <h3>Patient Association Item Detail</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in p-0">
+      <div class="damaged_search" align="right">
+        <form *ngIf="GetitemDetaillist!=null && GetitemDetail.length>0" class="search-form-details">
+          <div class="row">
+            <div class="col-md-3">
+              <label>Machine Barcode :</label>
+              <span>{{GetitemDetaillist.machineBarcode}}</span>
+            </div>
+            <div class="col-md-3">
+              <label>Machine Name :</label>
+              <span>{{GetitemDetaillist.machineName}}</span>
+            </div>
+            <div class="col-md-3">
+              <label>Operator Name :</label>
+              <span>{{GetitemDetaillist.operatorName}}</span>
+            </div>
+            <div class="col-md-3">
+              <label>Patient MRNNo :</label>
+              <span>{{GetitemDetaillist.patientMRNNo }}</span>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              <label>OT Operator :</label>
+              <span>{{GetitemDetaillist.otOperator }}</span>
+            </div>
+            <div class="col-md-3">
+              <label>Association Id: </label>
+              <span>{{GetitemDetaillist.associationId }}</span>
+            </div>
+            <div class="col-md-6">
+              <label>Association On: </label>
+              <span>{{GetitemDetaillist.associationOn | date: homeService.SystemDateFormats.longDateFormatClient}}</span>
+            </div>
+          </div>
+        </form>
+        <div class="row">
+          <div class="col-md-12 text-right">
+            <button class="page_btn" (click)="Back()" title="Back"><i class="fa fa-arrow-left"></i></button>
+            <app-file-export [pdfUrl]="pdfUrl" filename="PatientItemReportReport" [url]="downloadUrl"></app-file-export>
+          </div>
+        </div>
+      </div>
+      <div class="table-responsive fixed-table">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="center">
+                S.No.
+              </td>
+              <td>
+                Item Barcode
+              </td>
+              <td>
+                Item Name
+              </td>
+              <td>
+                Association On
+              </td>
+              <!-- <td>
+                Label Code
+              </td> -->
+              <td>
+                Quantity
+              </td>
+              <!-- <td>
+                OT Operator
+              </td>
+
+              <td>
+                Type Name
+              </td> -->
+            </tr>
+          </thead>
+          <tbody *ngIf="GetitemDetail.length>0">
+            <tr *ngFor="let patientitem of GetitemDetail let i=index">
+              <ng-container>
+                <td style="text-align: center">{{i+1}}</td>
+                <td>{{patientitem.itemBarCode }}</td>
+                <!-- <td *ngIf="patientitem.itemType==1"><a style="cursor:pointer" (click)="patientitemsetdetail(patientitem.itemBarCode,patientitem.associationId)"dd-MMM-yyyy>{{patientitem.itemBarCode }}</a></td> -->
+                <td>{{patientitem.itemName}}</td>
+                <td>{{patientitem.associationOn | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+
+                <!-- <td><a style="cursor:pointer" (click)="GoToSteriliazationProcess(patientitem.sterilizationCode)">{{patientitem.labelCode}}</a></td> -->
+                <td>{{patientitem.quantity }}</td>
+                <!-- <td>{{patientitem.otOperator }}</td>
+                <td>{{patientitem.typeName }}</td> -->
+              </ng-container>
+            </tr>
+          </tbody>
+          <tbody *ngIf="GetitemDetail.length==0">
+            <tr>
+              <td colspan="5">
+                <p class="data-not-found"><b>No Record Found</b> </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

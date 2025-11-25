@@ -1,0 +1,130 @@
+.select-wrap {
+  padding: 0 0 10px 0;
+  font-family: Roboto;
+  padding: 1em;
+}
+
+.select-wrap select {
+  height: 28px;
+  width: 100%;
+  border-width: 0 0 2px 0;
+  background: transparent;
+}
+
+.select-wrap select:focus {
+  border-bottom-style: solid;
+  border-color: #ff4081;
+}
+
+.select-wrap select,
+.select-wrap select option {
+  outline: none;
+  font-size: 14px;
+  padding: .2em;
+  height: 30px;
+}
+
+@media (min-width: 480px) and (max-width:639px) {
+  .select-wrap {
+    width: 40%
+  }
+}
+
+@media (min-width:640px) {
+  .select-wrap {
+    width: 25%
+  }
+}
+
+.barcode_box>img {
+  width: 290px !important;
+  height: 50px !important;
+}
+
+.locheader {
+  text-align: left;
+}
+
+.locheadertab {
+  text-align: center;
+}
+
+.barcode_box {
+  width: 43% !important;
+}
+
+
+
+
+thead {
+  background: #4b5061;
+  font-size: 13px;
+  color: #fff;
+}
+
+.table td,
+.table th {
+  border: 1px solid #dedede;
+  padding: .75rem;
+  vertical-align: middle;
+  /* text-align: left; */
+}
+
+app-barcode.app-barcode {
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep .app-barcode .barcode_box {
+  width: 100% !important;
+  max-width: 280px;
+  margin-right: 8px;
+}
+
+::ng-deep app-barcode .barcode_box {
+  width: 100% !important;
+  max-width: 280px;
+}
+
+.roomStorageContainer {
+  display: flex;
+  /* gap: 30px; */
+  flex-wrap: wrap;
+}
+
+.roomStorageContainer div p:first-child {
+  margin: 0;
+  line-height: 18px;
+  font-size: 14px;
+}
+
+.borderlocation {
+  border-top: 1px solid #ddd;
+  padding-top: 1.5rem;
+  margin-top: 0.5rem;
+  /* border-radius: 5px; */
+}
+
+.roomStorageContainer div p.roomClass {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.locinnerdiv {
+  width: 50%;
+  padding-right: 10px;
+}
+
+.locinnerdiv:last-child {
+  padding-left: 10px;
+  padding-right: 0;
+}
+
+.locinnerparagraph {
+  font-size: 13px;
+}
+
+.locinnerlabel {
+  font-weight: bold !important;
+  margin-right: 3px;
+}

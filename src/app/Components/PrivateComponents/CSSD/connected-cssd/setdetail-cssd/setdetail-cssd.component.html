@@ -1,0 +1,60 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <h4 class="modal-title">Set Detail</h4>
+  </div>
+  <div class="con_box">
+    <div class="sterilization_box">
+      <div class="sterilization_box_in">
+        <div class="row">
+          <div class="col-md-7" *ngIf="setitemlist!=null && setitemlist!=''">
+            <div class="sterilization_col"><label>Set ID</label></div>
+            <div class="sterilization_col"><span>{{setitemlist.barCode}}</span></div>
+            <div class="sterilization_col"><label>Name</label></div>
+            <div class="sterilization_col"><span>{{setitemlist.name}}</span></div>
+            <div class="sterilization_col"><label>Specification</label></div>
+            <div class="sterilization_col"><span>{{setitemlist.specification}}</span></div>
+            <div class="sterilization_col"><label>No. of Instruments</label></div>
+            <div class="sterilization_col"><span>{{setitemlist.noOfInstruments}}</span></div>
+          </div>
+          <div class="col-md-5 right_view_image"><img [src]="imgUrl" alt="" /></div>
+        </div>
+
+        <div class="login_detail">
+          <div class="row">
+            <div class="col-md-12 operator_form">
+              <h3>List of Instruments</h3>
+            </div>
+          </div>
+          <div class="table-responsive fixed-table">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td align="left" width="190px">Instrument ID</td>
+                  <td width="160px">Name</td>
+                  <td width="160px">Quantity</td>
+                  <td width="160px">Category</td>
+                  <!--<td width="143px">Remove</td>-->
+
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let set of setitemlistlist">
+                  <td width="190px">{{set.barCode}}</td>
+                  <td width="160px">{{set.name}}</td>
+                  <td width="160px">{{set.quantity}}</td>
+                  <td width="160px">{{set.category}}</td>
+                  <!--<td width="137px"> </td>-->
+                </tr>
+
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

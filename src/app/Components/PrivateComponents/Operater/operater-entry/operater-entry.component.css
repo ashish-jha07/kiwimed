@@ -1,0 +1,50 @@
+.checkbox_field input[type=checkbox]:not(old), .form_field input[type=radio ]:not(old) {
+    width: 2em;
+    margin: 0;
+    padding: 0;
+    font-size: 1em;
+    opacity: 1;
+    height: 3em;
+    background: #666666;
+}
+
+input[type='date'],input[type='time']{
+    width: 100%;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    color: #8d9a9f;
+    padding: 6px 15px;
+    height: 42px;
+    border-radius: 5px;
+}
+.mandatory{
+    color: red;
+    font-size: 20px;
+    position: absolute;
+}
+.invalidtime{
+    text-align: left !important;
+}
+.disabledlink {
+   
+    /* background-color: #eceeef; */
+    cursor: not-allowed;
+    text-decoration: none;
+    pointer-events: none;
+  }
+  .disabledlink a {
+   
+    /* background-color: #eceeef; */
+    cursor: not-allowed;
+    text-decoration: none;
+    pointer-events: none;
+  }
+.page_btn  { margin-left: 10px; }
+
+
+.timepickerdiv{
+    width: auto !important
+}
+.bs-chevron-down,.bs-chevron-up{
+    padding: 0;
+}

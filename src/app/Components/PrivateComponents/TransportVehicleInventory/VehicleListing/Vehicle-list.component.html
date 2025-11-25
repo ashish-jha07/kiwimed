@@ -1,0 +1,103 @@
+<div class="con_box con_border mb-0">
+  <h3>Transport Vehicle Inventory</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box">
+
+    <form [formGroup]="setListForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+				<input type="text" placeholder="Vehicle ID" formControlName="search" maxlength="30" class="form-control" />
+            </div>
+			 <div class="col-md-2">
+                <input type="text" placeholder="Vehicle Type" formControlName="cartType" class="form-control" />
+              </div>             
+              <div class="col-md-2">
+                <input type="text" placeholder="Vehicle Model" formControlName="Modal" class="form-control" />
+              </div>
+			  
+            <div class="col-md-6">
+			    <button href="#" class="page_btn" type="submit" (click)="Search()">Search</button>
+				<button type="button" (click)="Reset()" class="page_btn">Reset</button>
+                <a routerLink="/private/AddVehicle" class="page_btn">Create new</a>
+              
+            </div>
+          </div>
+        </div>
+		
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="left">Vehicle Id</td>
+                <td>Vehicle  Type</td>
+                <td> Vehicle Model</td>
+                <td>Vehicle Serial No</td>
+                <td>Vehicle Reg No</td>
+                <td>Vehicle Capacity</td>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="setlist.length>0">
+                <tr *ngFor="let set of setlist">
+                  <td><a (click)="UpdateSet(set.id)">{{set.barCode}}</a></td>
+                  <td>{{set.vehicleType}}</td>
+                  <td>{{set.vehicleModel}}</td>
+                  <td>{{set.serialNo}}</td>
+                  <td>{{set.truckNumber}}</td>
+                  <td>{{set.weightAllowed}}</td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="setlist.length==0">
+                <tr>
+                  <td colspan="6" class="text-center"><strong>Data Not Found.</strong></td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- <nav aria-label="Page navigation example">
+          <ul class="pagination">
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+                <span class="sr-only">Previous</span>
+              </a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">4</a></li>
+            <li class="page-item"><a class="page-link" href="#">5</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+                <span class="sr-only">Next</span>
+              </a>
+            </li>
+          </ul>
+        </nav> -->
+        <app-pagination (goPage)="goToPage($event)"
+                        (goNext)="onNext()"
+                        (goPrev)="onPrev()"
+                        [pagesToShow]="5"
+                        [page]="pageno"
+                        [perPage]="limit"
+                        [count]="total"></app-pagination>
+
+      </div>
+    </form>
+
+
+
+  </div>
+</div>
+
+
+
+
+

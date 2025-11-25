@@ -1,0 +1,84 @@
+<div class="">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <div class="">
+          <div class="row">
+            <div class="col-md-3">
+              <input type="text" placeholder="{{listType!=2?'Item Id':'Equipment Id'}}" [(ngModel)]="itemId" (ngModelChange)="OnSearch()" maxlength="50" class="form-control" />
+              <!--<button type="submit"><i class="fa fa-search"></i></button>-->
+            </div>
+            <div class="col-md-3">
+              <select [(ngModel)]="incidentType" class="form-control">
+                <option value="0">Incident Type</option>
+                <option value="1">All</option>
+                <option *ngFor="let type of incidentTypesList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select [(ngModel)]="reportedBy" class="form-control">
+                <option value="0">Reported By</option>
+                <option value="1">All</option>
+                <option *ngFor="let type of userList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+            </div>
+
+            <div class="col-md-3">
+              <div class="pull-right" style="margin-bottom:10px;">
+                <a class="page_btn pull-left" (click)="OnSearch()"><i class="fa fa-search"></i></a>
+                <!--<div *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" class="pull-right">-->
+                <div class="pull-right">
+                  <!--<a class="page_btn" (click)="CreateNew()">Report Incident</a>-->
+                  <button *ngIf="UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate" routerLink="/private/create-incident/{{listType}}" type="button" class="page_btn">Report Incident</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Incident Id</td>
+                <td>{{listType!=2?'Item Id':'Equipment Id'}}</td>
+                <td>{{listType!=2?'Item Name':'Equipment Name'}}</td>
+                <td>Incident Type</td>
+                <td style="width:100px;">Incident Description</td>
+                <td>Reported By</td>
+                <td>Reported On</td>
+                <td>Reported At</td>
+                <!--<td>Action</td>-->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let incident of incidentsList; let i=index" [ngStyle]="{'backgroundColor': incident.incidentColor }">
+                <td>{{incident.incidentId}}</td>
+                <!--<td>
+                  <a (click)="UpdateLocation(locations.id)">{{locations.barCode}}</a>
+                </td>-->
+                <td>{{incident.barCode}}</td>
+                <td>{{incident.itemName}}</td>
+                <td>{{incident.incidentType}}</td>
+                <td>{{incident.description}}</td>
+                <td>{{incident.reportedBy}}</td>
+                <td>{{incident.reportedOn | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{incident.reportedAt}}</td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+
+
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+
+
+      </div>
+    </div>
+  </div>
+</div>

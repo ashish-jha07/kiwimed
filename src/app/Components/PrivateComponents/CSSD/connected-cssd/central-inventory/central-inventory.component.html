@@ -1,0 +1,118 @@
+<div class="con_box con_border mb-0">
+  <h3>Central Inventory</h3>
+</div>
+<div class="">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="">
+        <form [formGroup]="filterForm" focusOnFirstInvalidControl>
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" placeholder="Search" class="form-control" formControlName="ItemId" maxlength="50" />
+              <!--<button type="submit"><i class="fa fa-search"></i></button>-->
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" formControlName="InventoryType">
+                <option value="0">Inventory Type (All)</option>
+                <option *ngFor="let type of inventoryTypeList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" formControlName="DepartmentId">
+                <option value="0">Department (All)</option>
+                <option *ngFor="let department of departmentsList" value="{{department.id}}">{{department.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" formControlName="CurrentStatus">
+                <option value="0">Current Status (All)</option>
+                <option *ngFor="let status of statusList" value="{{status.id}}">{{status.status}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" formControlName="HospitalCode">
+                <option value="0">Hospital (All)</option>
+                <option *ngFor="let hospital of hospitalsList" value="{{hospital.hospitalCode}}">{{hospital.name}}</option>
+              </select>
+            </div>
+
+            <div class="col-md-2 ">
+              <!--<a class="page_btn pull-left" (click)="OnSearch()" title="Search"><i class="fa fa-search"></i></a>
+              <a class="page_btn pull-left" (click)="OnReset()" title="Reset"><i class="fa fa-recycle"></i></a>-->
+            </div>
+
+          </div>
+          <div class="row mt-3">
+            <div class="col-md-12 text-right">
+              <a class="page_btn" (click)="OnSearch()" title="Search"><i class="fa fa-search"></i></a>
+              <a class="page_btn" (click)="OnReset()" title="Reset"><i class="fa fa-recycle"></i></a>
+              <a class="page_btn" (click)="OnRequestItems()" title="Request Items">Request Items<!--<i class="fa fa-recycle"></i>--></a>
+            </div>
+          </div>
+
+        </form>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Item Name</td>
+                <td>Item Picture</td>
+                <td>Inventory Type</td>
+                <td>Item Specification</td>
+                <td>Department</td>
+                <td>Current Status</td>
+                <td>Hospital</td>
+                <td>Quantity</td>
+                <td title="Select Item">#</td>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngIf="itemsList.length>0">
+                <tr *ngFor="let item of itemsList; let i=index">
+                  <td>{{item.itemName}}</td>
+                  <td> <img *ngIf="item.itemImageURL" [src]="item.itemImageURL" alt="" class="img-responsive item-picture-width-100" /> </td>
+                  <td>{{item.inventoryType}}</td>
+                  <td>{{item.specification}}</td>
+                  <td>{{item.department}}</td>
+                  <td>{{item.itemStatus}}</td>
+                  <td>{{item.hospitalName}}</td>
+                  <td><input type="text" class="form-control width-60" [(ngModel)]="item.quantity" [disabled]="item.inventoryType=='Hospital Set'?true:false" placeholder="Quantity" [numbersOnly]="99999" maxlength="3" /></td>
+                  <td><input type="checkbox" [(ngModel)]="item.selected" /> </td>
+                </tr>
+              </ng-container>
+              <ng-container *ngIf="itemsList.length==0">
+                <tr>
+                  <td colspan="9" class="text-center"><strong>Data Not Found.</strong></td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5" [page]="pageNo" [perPage]="pageLimit"
+                        [count]="totalItems"></app-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="RequestItemsNotesPopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Request Items</h3>
+      </div>
+      <div class="modal-body">
+        <label>Comment</label>
+        <textarea class="form-control" placeholder="Comment" [(ngModel)]="RequestItemsNotes"></textarea>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="OnRequestItemsMain()">Request Items</button>
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

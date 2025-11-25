@@ -1,0 +1,48 @@
+<form [formGroup]="incidentTypeForm">
+
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h4 class="modal-title">{{header}}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-12 operator_form">
+          <div class="sterilization_col col_full">
+            <div class="module_form_label">
+              <label>Incident Type</label>
+            </div>
+            <div class="module_form_feild">
+              <input type="text" formControlName="Name" />
+              <div class="text-danger" *ngIf="incidentTypeForm.get('Name').hasError('required') && incidentTypeForm.controls.Name.touched">
+                *Incident Type Is Required
+              </div>
+            </div>
+          </div>
+          <div class="clearfix"></div>
+          <div class="sterilization_col col_full">
+            <div class="module_form_label"><label>Should item be allowed for further processing?</label></div>
+            <div class="module_form_feild">
+              <label>
+                <input type="radio" value="true" formControlName="ItemCanUseFurther" />
+                Yes
+              </label>
+              <label><input type="radio" value="false" formControlName="ItemCanUseFurther" /> No</label>
+              <label class="text-danger"
+                     *ngIf="incidentTypeForm.get('ItemCanUseFurther').touched &&  incidentTypeForm.get('ItemCanUseFurther').value==null">
+                * Required
+              </label>
+
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+        <div class="modal-footer">
+          <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button>
+          <button class="btn modal_btn" (click)="save()">Save</button>
+        </div>
+      </div>
+</form>

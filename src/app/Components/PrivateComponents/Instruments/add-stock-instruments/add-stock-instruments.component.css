@@ -1,0 +1,37 @@
+.login_detail td {
+  font-size: 15px;
+  font-weight: 400;
+  display: block;
+  margin: 0;
+  padding: 11px 8px;
+}
+
+
+.module_form_feild {
+  margin-bottom: 0px !important;
+}
+
+
+.mandatory{
+  color: red;
+  font-size: 20px;
+}
+
+.disabledlink {
+   
+  background-color: #eceeef;
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+.disabledlink a {
+ 
+  background-color: #eceeef;
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+.uploadfiles {
+  width: 200px;
+      overflow-wrap: break-word !important;
+  }

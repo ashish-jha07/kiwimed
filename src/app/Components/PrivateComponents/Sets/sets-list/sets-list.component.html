@@ -1,0 +1,127 @@
+<div class="con_box con_border">
+            	<h3>Set Item Inventory Module</h3>
+            </div>
+            
+            <div class="com_box">
+                <div class="sterilization_box">
+                	
+                  <form [formGroup]="setListForm"> 
+                    <div class="sterilization_box_in p-0">
+                    	<div class="damaged_search">
+                            <div class="row">
+							<div class="col-sm-6 col-md-3">                               
+                <div class="page_form pb-0" >
+                 
+                  
+                    <input class="form-control" [(ngModel)]="SearchString" (keydown.enter)="Search()" (focusout)="Search()" type="text" maxlength="50" placeholder="Type name or scan barcode" formControlName="search"  contextId="R"/>
+                    <button type="submit" (click)="Search()"><i class="fa fa-search"></i></button>
+                </div>
+                                 
+                 </div>
+                 <div class="col-sm-6 col-md-9 text-right">
+							
+                  <button *ngIf=" UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport" (click)="ExportASXL()" class="page_btn">Export as CSV</button>
+                 
+                  <a *ngIf="UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate" routerLink="/private/setadd" class="page_btn" >Create New</a>
+  </div>        
+
+
+                                
+                            </div>
+						
+                        </div>
+                       
+                        <div class="table-responsive">
+                        	<table class="table">
+                            	<thead>
+                                	<tr>
+                                    	<td align="left">Set ID</td>
+                                        <!-- <td>Type</td> -->
+                                        <td>Department</td>
+                                        <td>Name</td>
+                                        <td>Sterilization Mode</td>
+                                        <td>Total number of Instruments</td>
+                                        <td>Weight</td>
+                                        <!-- <td>Cost</td>
+                                        <td>Indicator</td>
+                                        <td>Expiry</td>
+                                        <td>Status</td> -->
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                  <ng-container *ngIf="setlist.length>0">
+                                	<tr *ngFor="let set of setlist">
+                                    	<td><a  (click)="UpdateSet(set.id)">{{set.barCode}}</a></td>
+                                        <!-- <td>{{set.setTypeName}}</td> -->
+                                        <td>{{set.department}}</td>
+                                        <td>{{set.name}}</td>
+                                        <td>{{set.specification}}</td>
+                                        <!-- <td>{{set.cost}}</td>
+                                        <td>{{set.indicator}}</td>
+                                        <td>{{set.expiryName}}</td>
+                                        <td>{{set.status}}</td> -->
+                                        <td>{{set.totalInstrument}}</td>
+                                      <td *ngIf="set.weight>1">{{set.weight}} Kgs</td>
+                                      <td *ngIf="set.weight<=1">{{set.weight}} Kg</td>
+                                    </tr>
+                                    </ng-container>
+                                  <ng-container *ngIf="setlist.length==0">
+                                    <tr>
+                                      <td colspan="9">
+                                        <p class="text-center">No records found matching your search criteria.</p>
+                                      </td>
+                                    </tr>
+                                  </ng-container>
+                                   
+                                </tbody>
+                            </table>
+                        </div>
+						
+                        <!-- <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <li class="page-item">
+                              <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                                <span class="sr-only">Previous</span>
+                              </a>
+                            </li>
+                            <li class="page-item"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">3</a></li>
+                            <li class="page-item"><a class="page-link" href="#">4</a></li>
+                            <li class="page-item"><a class="page-link" href="#">5</a></li>
+                            <li class="page-item">
+                              <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                                <span class="sr-only">Next</span>
+                              </a>
+                            </li>
+                          </ul>
+                        </nav> -->
+                        <div class="row">
+                          <div class="col-md-6">
+                            <app-pagination (goPage)="goToPage($event)"
+                            (goNext)="onNext()"
+                            (goPrev)="onPrev()"
+                            [pagesToShow]="5"
+                            [page]="pageno"
+                            [perPage]="limit"
+                            [count]="total"></app-pagination>
+                          </div>
+                <div class="col-md-6">
+                  <span style="width: 50%;float: right;">Total Number of Set Items : {{total}}</span>
+                </div>
+                        </div>
+                        
+                    </div>
+                    </form>
+                    
+                    
+                    
+                </div>
+            </div>
+            
+
+
+
+

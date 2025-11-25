@@ -1,0 +1,189 @@
+<div class="con_box con_border">
+  <h3>Missing Item</h3>
+</div>
+<form [formGroup]="missingForm">
+  <div class="con_box">
+    <div class="sterilization_box box_mid">
+
+
+      <div class="sterilization_box_in" *ngIf="editData">
+        <div class="row">
+          <div class="col-md-12">
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Missing ID</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.missingCode}}</span>
+              </div>
+              <div class="col-md-3 text-right">
+                <label>Item ID</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.itemBarCode}}</span>
+              </div>
+            </div>
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Item Name</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.itemName ? editData.itemName : 'N/A '}}</span>
+              </div>
+              <div class="col-md-3 text-right">
+                <label>Status</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.statusName}}</span>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Missing From</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.missingLocationName}}</span>
+              </div>
+              <div class="col-md-3 text-right">
+                <label>Missing Since</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.missingSince | date:
+                  homeService.SystemDateFormats.longDateFormatClient}}</span>
+              </div>
+            </div>
+
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Reported By</label>
+              </div>
+              <div class="col-md-3">
+                <span class="filled_label">{{editData.missingReportedByName}}</span>
+              </div>
+            </div>
+
+            <ng-container *ngIf="editData.canEdit; else elseTemplate">
+              <div class="row mb-4">
+                <div class="col-md-3 text-right">
+                  <label>Found</label><label class="mandatory">* </label>
+                </div>
+                <div class="col-md-3 add_disposable_check">
+
+                  <input formControlName="found" id="checkbox4" name="checkbox" value="4" type="checkbox">
+                  <label for="checkbox4">
+                    <span></span>
+                  </label>
+                  <div class="text-danger" *ngIf="missingForm.get('found').hasError('foundRequired') ">
+                    *Found Is Required
+                  </div>
+
+                </div>
+                <div class="col-md-3 text-right">
+                  <label>Found On </label><label class="mandatory">* </label>
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control" formControlName="foundOn" type="text" id="date"
+                    [bsConfig]="bsdatepickerConfig" placeholder="" #dp="bsDatepicker" [maxDate]="maximumDate"
+                    [minDate]="foundMinDate" autocomplete="off" bsDatepicker #datePicker (onHidden)="onValueChange()" />
+                  <span class="calendar_icon">
+                    <i class="fa fa-calendar"></i>
+                  </span>
+                  <div class="text-danger"
+                    *ngIf="missingForm.get('foundOn').hasError('required') && missingForm.get('found').touched">
+                    *Found On Is Required
+                  </div>
+                </div>
+              </div>
+
+
+
+              <div class="row mb-4 ">
+                <div class="col-md-3 text-right">
+                  <label>Found By </label><label class="mandatory">* </label>
+                </div>
+                <div class="col-md-3">
+                  <input class="form-control" formControlName="foundBy" readonly />
+                  <div class="text-danger"
+                    *ngIf="missingForm.get('foundBy').hasError('required') && missingForm.controls.foundBy.touched">
+                    *Found By Is Required
+                  </div>
+                </div>
+                <div class="col-md-3 text-right">
+                  <label>Found Location </label><label class="mandatory">* </label>
+                </div>
+                <div class="col-md-3">
+                  <select class="form-control" formControlName="foundLocationName">
+                    <option value=null>Select </option>
+                    <option *ngFor="let missing of missingLocation" value="{{missing.id}}">{{missing.name}}</option>
+                  </select>
+                  <div class="text-danger r"
+                    *ngIf="missingForm.get('foundLocationName').value==null && missingForm.controls.foundLocationName.touched">
+                    *Missing From Is Required
+                  </div>
+                </div>
+              </div>
+
+
+            </ng-container>
+            <ng-template #elseTemplate>
+              <div class="row mb-4">
+                <div class="col-md-3 text-right">
+                  <label>Found On</label>
+                </div>
+                <div class="col-md-3">
+                  <span class="filled_label">{{editData.foundOn |
+                    date:homeService.SystemDateFormats.longDateFormatClient}}</span>
+                </div>
+                <div class="col-md-3 text-right">
+                  <label>Found By</label>
+                </div>
+                <div class="col-md-3">
+                  <span class="filled_label">{{editData.foundReportedByName}}</span>
+                </div>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right">
+                  <label>Found Location</label>
+                </div>
+                <div class="col-md-3">
+                  <span class="filled_label">{{editData.foundLocationName}}</span>
+                </div>
+              </div>
+            </ng-template>
+
+            <div class="row mb-4">
+              <div class="col-md-3 text-right">
+                <label>Description </label>
+              </div>
+              <div class="col-md-3">
+                <textarea class="form-control" [readonly]="!editData.canEdit" maxlength="4000"
+                  formControlName="description"></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="row">
+          <div class="col-md-12 text-right">
+            <div class="" style="display:inline-block;">
+              <button class="page_btn" type="button" routerLink="/private/missingList"><i class="fa fa-times"></i>
+                Cancel</button>
+            </div>
+            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+            <div class="" style="display:inline-block;"
+              *ngIf="UserPermisionButton?.isEdit !=null && UserPermisionButton?.isEdit">
+              <button class="page_btn" type="submit" (click)="editMissing()" *ngIf="editData.canEdit"><i
+                  class="fa fa-save"></i> Save</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</form>

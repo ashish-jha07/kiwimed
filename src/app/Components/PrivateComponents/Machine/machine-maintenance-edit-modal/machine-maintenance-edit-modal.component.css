@@ -1,0 +1,10 @@
+.mandatory{
+    color: red;
+    font-size: 20px;
+}
+.maintaincelink{
+    font-size: 13px !important;
+    color: #428bca !important;
+    padding-top: 22px !important;
+    text-decoration: underline !important;
+}

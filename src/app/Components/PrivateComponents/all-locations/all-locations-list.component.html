@@ -1,0 +1,81 @@
+<div class="con_box con_border">
+  <h3>Location Configuration</h3>
+</div>
+
+<div class="con_box p-0">
+  <div class="sterilization_box">
+
+
+    <div class="sterilization_box_in p-0">
+      <div class="">
+        <div class="damaged_search">
+          <div class="row">
+
+            <div class="col-md-2">
+              <div class="page_form pb-0">
+                <input type="text" class="form-control" placeholder="Type name or scan barcode"
+                  [(ngModel)]="searchString" (ngModelChange)="OnSearch()" maxlength="50" />
+
+              </div>
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" [(ngModel)]="locationType" class="form-control">
+                <option value="0">All</option>
+                <option *ngFor="let type of locationTypesList" value="{{type.id}}">{{type.name}}</option>
+              </select>
+
+            </div>
+            <div class="col-md-2">
+              <select class="form-control" [(ngModel)]="status">
+                <option value="-1">All</option>
+                <option value="1">Active</option>
+                <option value="0">Inactive</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <a class="page_btn" (click)="OnSearch()">Search</a>
+              <button type="button" (click)="Reset()" class="page_btn">Reset</button>
+              <a class="page_btn" (click)="CreateNew()"
+                >Create new</a>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="left">Sr No</td>
+                <td>Location Id</td>
+                <td>Location</td>
+                <td>Location Type</td>
+                <td>Description</td>
+                <td>Status</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let locations of locationList; let i=index">
+                <td>{{i+1}}</td>
+                <td>
+                  <a (click)="UpdateLocation(locations.id)">{{locations.barCode}}</a>
+                </td>
+                <td>{{locations.name}}</td>
+                <td>{{locations.locationType}}</td>
+                <td>{{locations.description}}</td>
+                <td>{{locations.isActive==true?'Active':'Inactive'}}</td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5"
+          [page]="pageNo" [perPage]="limit" [count]="total"></app-pagination> -->
+
+
+      </div>
+    </div>
+  </div>
+</div>

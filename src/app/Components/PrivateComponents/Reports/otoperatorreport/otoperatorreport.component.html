@@ -1,0 +1,78 @@
+<div class="con_box con_border mb-0 ">
+  <h3>OT Patient Association Reports</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <form [formGroup]="SearchformGroup">
+      <div class="sterilization_box_in">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-4 sterilization_col">
+              <div>
+                <input type="text" placeholder="From Date" class="form-control" [bsConfig]="bsdatepickerConfig"
+                  formControlName="from" (bsValueChange)="OnFromDateChange($event)" [maxDate]="maxassociationdate"
+                  #dp="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i
+                    class="fa fa-calendar"></i></span>
+              </div>
+            </div>
+            <div class="col-md-4 sterilization_col">
+              <div>
+                <input type="text" placeholder="To Date" class="form-control" [bsConfig]="bsdatepickerConfig"
+                  (focus)="errormsg=null" formControlName="to" [minDate]="MinToDate" [maxDate]="maxassociationdate"
+                  #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i
+                    class="fa fa-calendar"></i></span>
+                <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span>
+              </div>
+            </div>
+            <div class="col-md-4 sterilization_col">
+              <button class="page_btn" type="submit" (click)="Search()">Search</button>
+              <button class="page_btn" (click)="Back()">Back</button>
+              <app-file-export *ngIf="associationDetails.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="OtOperatorReportReport"
+                [url]="downloadUrl"></app-file-export>
+
+            </div>
+          </div>
+
+          <div class="col-md-6" *ngIf="machineoperatorHeadlist!=null && associationDetails.length>0">
+            <div class="sterilization_col"><label>Operator Name :</label></div>
+            <div class="sterilization_col"><span>{{machineoperatorHeadlist.operatorName}}</span></div>
+            <div class="sterilization_col"><label>Operator Barcode :</label></div>
+            <div class="sterilization_col"><span>{{machineoperatorHeadlist.operatorBarcode}}</span></div>
+            <div class="sterilization_col"><label>Designation :</label></div>
+            <div class="sterilization_col"><span>{{machineoperatorHeadlist.designation}}</span></div>
+            <div class="sterilization_col"><label>Operator Role:</label></div>
+            <div class="sterilization_col"><span>{{machineoperatorHeadlist.operatorRole}}</span></div>
+          </div>
+        </div>
+        <div class="table-responsive fixed-table" *ngIf="associationDetails.length>0">
+          <table class="table" *ngIf="associationDetails.length>0">
+            <thead>
+              <tr>
+                <td class="bar-col-5">Sr No</td>
+                <td>MRN No</td>
+                <td>Association Id</td>
+                <td>Association Date</td>
+                <td>Operator Name</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let detail of associationDetails; let i=index">
+                <td class="bar-col-5">{{i+1}}</td>
+                <td>{{detail.patientMRNNo }}</td>
+                <td><a style="cursor:pointer"
+                    (click)="GoToAssociationId(detail.associationId,detail.patientMRNNo)">{{detail.associationId}}</a>
+                </td>
+                <td>{{detail.associationDate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{detail.operatorName}}</td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="associationDetails.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

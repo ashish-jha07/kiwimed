@@ -1,0 +1,102 @@
+/* .userRoleContainer>h3 {
+    margin-top: -20px;
+    background-color: white;
+    width: 30%;
+    text-align: center;
+} */
+/* @media (min-width: 768px)
+col-md-2 {
+    flex: 0 0 11.666667%;
+    max-width: 17.666667%;
+} */
+.sterilization_box_in .table-responsive {
+  margin: 0px 0 -5px !important;
+}
+.table th{
+text-align: center;
+}
+td 
+{
+    text-align: center; 
+    vertical-align: middle;
+}
+thead {
+  background: #4b5061;
+  font-size: 13px;
+  color: #fff;
+}
+.table td,  .table th {
+  border: 1px solid #dedede;
+  padding: 7px 10px;
+  vertical-align: middle;
+  /* text-align: left; */
+}
+.formInputs {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+.userrole{
+  /* margin-left: 40px; */
+}
+.nameRole,
+.descr,
+.checkbox {
+  margin: 10px;
+}
+
+.descr>input {
+  margin-left: 5px
+}
+
+.checkbox>label {
+  margin-right: 18px;
+}
+
+table {
+  width: 80%;
+}
+
+/* tr:nth-child(even) {
+    background-color: #D6EEEE;
+} */
+
+.assignPermissiontable {
+  display: flex;
+  flex-direction: row;
+  margin-top: 15px;
+  /* margin-left: 10px; */
+}
+
+#formButtons {
+  width: 100%;
+  text-align: right;
+}
+
+#formButtons button {
+  padding: 10px;
+  margin: 10px;
+  width: 80px;
+}
+
+#formButtons button[type='submit'] {
+  margin-right: 89px;
+}
+
+.tableInventoryNames {
+  border: none;
+  outline: none;
+}
+
+.viewmode {
+  display: none !important;
+}
+
+.viewmodeON {
+  text-align: right;
+}
+
+.viewmodeON button {
+  padding: 10px;
+  margin-right: 7%;
+}

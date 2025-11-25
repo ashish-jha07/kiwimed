@@ -1,0 +1,134 @@
+
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <h3 class="col-md-7">Instrument Inventory</h3>
+    <div class="col-md-5 text-right">
+      <b>  {{locationName}}</b>
+    </div>
+  </div>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box">
+
+    <form [formGroup]="instrumentListForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+
+            <div class="col-sm-6 col-md-3 ">
+              <div class="page_form pb-0" >
+                 
+                    <input class="form-control" type="text" maxlength="30" placeholder="Type name or scan barcode" [(ngModel)]="SearchString"  (keydown.enter)="OnSearch()" (focusout)="OnSearch()" contextId="R" formControlName="search"/>
+                    <button (click)="OnSearch()" type="submit"><i class="fa fa-search"></i></button>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-9 text-right">
+              <!-- <button type="button" (click)="Search()" class="page_btn">Search</button>
+              <button type="button" (click)="Reset()" class="page_btn">Reset</button> -->
+              <button *ngIf="UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport" (click)="ExportASXL()" class="page_btn">Export as CSV</button> 
+              <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+              <a *ngIf="UserPermisionButton.isCreate !=null && UserPermisionButton.isCreate" routerLink="/private/instrumentadd" class="page_btn" >Create New</a>
+              <!-- <a routerLink="/private/import-instruments" class="page_btn" *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]">Import From Excel</a> -->
+
+            </div>
+
+          </div>
+          <!-- <div class="row">
+            <div class="col-md-6"></div>
+           
+          </div> -->
+        </div>
+
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="left">Instrument ID</td>
+                <!-- <td>Instrument Type</td> -->
+                <td>Category</td>
+                <td>Sub-Category</td>
+                <td>Name</td>
+                <td>Sterilization Mode</td> 
+                <td>Quantity</td>
+               
+
+                <!-- <td>Expiry</td> -->
+                <!-- <td>Status</td> -->
+              </tr>
+            </thead>
+            <tbody *ngIf="instrumentlist.length>0">
+              <tr *ngFor="let instrument of instrumentlist">
+                <td><a (click)="UpdateInstrument(instrument.instrumentid)">{{instrument.barcode}}</a></td>
+                <!-- <td>{{instrument.instrumentType}}</td> -->
+                <td>{{instrument.categoryName}}</td>
+                <td>{{instrument.subcategory}}</td>
+                <td>{{instrument.name}}</td>
+                <td>{{instrument.specification}}</td>
+                <td>{{instrument.quantity}}</td>
+
+                <!-- <td>20/Jan/2019</td> -->
+                <!-- <td>Available</td> -->
+              </tr>
+
+            </tbody>
+            <tbody *ngIf="instrumentlist.length==0">
+              <tr>
+                <td colspan="6">
+                  <p class="data-not-found"><b>No records found matching your search criteria.</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- <nav aria-label="Page navigation example">
+          <ul class="pagination">
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Previous">
+                <span aria-hidden="true">&laquo;</span>
+                <span class="sr-only">Previous</span>
+              </a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">4</a></li>
+            <li class="page-item"><a class="page-link" href="#">5</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#" aria-label="Next">
+                <span aria-hidden="true">&raquo;</span>
+                <span class="sr-only">Next</span>
+              </a>
+            </li>
+          </ul>
+        </nav> -->
+
+        <div class="row">
+          <div class="col-md-6">
+            <app-pagination (goPage)="goToPage($event)"
+            (goNext)="onNext()"
+            (goPrev)="onPrev()"
+            [pagesToShow]="5"
+            [page]="pageno"
+            [perPage]="limit"
+            [count]="total"></app-pagination>
+          </div>
+<div class="col-md-6">
+  <span style="width: 50%;float: right;">Total Number of Instruments : {{totalqty}}</span>
+</div>
+        </div>
+
+
+       
+      </div>
+    
+    </form>
+
+
+  </div>
+</div>
+
+
+
+

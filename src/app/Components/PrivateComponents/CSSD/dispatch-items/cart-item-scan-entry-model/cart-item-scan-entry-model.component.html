@@ -1,0 +1,28 @@
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h4 class="modal-title">{{header}}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-md-12 operator_form">
+          <div class="sterilization_col col_full">
+            <div class="module_form_label">
+              <label>Scan Item Id</label>
+            </div>
+            <div class="module_form_feild">
+              <!--<input type="text" #barcodeInput (input)="OnBarCodeScan()" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />-->
+              <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+              <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button>
+      <button class="btn modal_btn" (click)="OnBarCodeScan()">{{actionButtonText}}</button>
+    </div>
+  </div>

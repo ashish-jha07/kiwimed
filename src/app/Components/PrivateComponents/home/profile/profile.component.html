@@ -1,0 +1,183 @@
+<div class="con_box">
+
+  <div class="con_box_scan">
+    <form [formGroup]="profileForm">
+      <div class="row mb-4">
+        <div class="col-md-3">
+          <div class="card">
+            <div class="card-header">
+              Picture
+            </div>
+            <div class="card-body">
+              <div class="user_image"><a><img class="img-responsive" [src]="imgUrl" alt="" /></a></div>
+              <p class="user_name">{{name}}</p>
+              <p class="user_icon_change">
+                <!--<input type="file" #file (change)="TakePicture()"
+            accept="image/png,image/x-png,image/gif,image/jpeg" /><a>Select Picture</a>-->
+                <a (click)="TakePicture()">Select Picture</a>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-9">
+
+          <div class="card">
+            <div class="card-header">
+              Personal Details
+            </div>
+            <div class="card-body">
+              <div class="row">
+                <div class="col-sm-12">
+                  <div class="page_form_btn">
+                    <app-barcode *ngIf="barCode!=null && barCode!=''" [barcode]="barCode"></app-barcode>
+                  </div>
+                </div>
+              </div>
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>First Name</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" placeholder="" formControlName="FirstName"
+                    pattern="^[^-\s][a-zA-Z0-9_\s-]+$" maxlength="30" />
+                  <span class="text-danger"
+                    *ngIf="profileForm.get('FirstName').touched &&  (profileForm.get('FirstName').value==null || profileForm.get('FirstName').value.trim()=='')">
+                    *
+                    Please Enter First Name
+                  </span>
+                  <span class="text-danger"
+                    *ngIf="profileForm.get('FirstName').touched &&  profileForm.get('FirstName').hasError('pattern') ">
+                    *
+                    Invalid Name
+                  </span>
+
+                </div>
+                <div class="col-md-3 text-right"><label>Last Name</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" placeholder="" formControlName="LastName"
+                    pattern="^[a-zA-Z0-9]*$" maxlength="30" />
+                  <label class="text-danger"
+                    *ngIf="profileForm.get('LastName').touched &&  (profileForm.get('LastName').value==null || profileForm.get('LastName').value.trim()=='')">
+                    *
+                    Please Enter Last Name
+                  </label>
+
+                </div>
+              </div>
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Email ID</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text"
+                    pattern="^([A-Za-z0-9_\-\.])+\@([A-Za-z0-9_\-\.])+\.([A-Za-z]{2,4})$" placeholder=""
+                    formControlName="Email" />
+                  <label class="text-danger"
+                    *ngIf="profileForm.get('Email').touched &&  (profileForm.get('Email').value==null || profileForm.get('Email').value.trim()=='')">
+                    *
+                    Please Enter Email
+                  </label>
+                  <label class="text-danger"
+                    *ngIf="profileForm.get('Email').touched && profileForm.get('Email').hasError('pattern') ">
+                    *Invalid
+                    Email
+                  </label>
+                  <!-- <label class="text-danger"
+                         *ngIf="emailerrormessage!=null && emailerrormessage!=''">{{emailerrormessage}}</label> -->
+
+                </div>
+                <div class="col-md-3 text-right"><label>Gender</label></div>
+                <div class="col-md-3">
+                  <label>
+                    <input type="radio" value="M" formControlName="Gender" />
+                    Male
+                  </label>
+                  <label class="ml-3"><input type="radio" value="F" formControlName="Gender" /> Female</label>
+                  <label class="text-danger"
+                    *ngIf="profileForm.get('Gender').touched &&  profileForm.get('Gender').value==null">
+                    * Please select
+                    Gender
+                  </label>
+
+                </div>
+              </div>
+
+              <div class="row mb-4">
+                <div class="col-md-3 text-right"><label>Date of Birth</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" id="date" placeholder="" formControlName="DateofBirth"
+                    #dp="bsDatepicker" autocomplete="off" bsDatepicker />
+                  <span class="calendar_icon" (click)="dp.toggle()"><i class="fa fa-calendar"></i></span>
+
+
+                </div>
+                <div class="col-md-3 text-right"><label>Contact Number</label></div>
+                <div class="col-md-3">
+                  <input class="form-control" type="text" placeholder="" pattern="^[0-9]*$" maxlength="10"
+                    formControlName="ContactNumber" />
+                  <label class="text-danger"
+                    *ngIf="profileForm.get('ContactNumber').touched  && profileForm.get('ContactNumber').hasError('pattern') ">
+                    *
+                    Invalid Phone Number
+                  </label>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3 text-right"><label>Address</label></div>
+                <div class="col-md-9">
+                  <textarea class="form-control" formControlName="Address" maxlength="4000"></textarea>
+
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="card">
+            <div class="card-header">
+              Official Details
+            </div>
+            <div class="card-body">
+              <div class="row mb-3">
+                <div class="col-md-3 text-right"><label>Operator ID</label></div>
+                <div class="col-md-3"><span>{{barCode}}</span></div>
+
+
+                <div class="col-md-3 text-right"><label>Username</label></div>
+
+                <div class="col-md-3">
+                  <span>{{Username}}</span>
+                </div>
+
+              </div>
+              <div class="row">
+                <div class="col-md-3 text-right"><label>RFID Card No</label></div>
+                <div class="col-md-3"><span>{{Rfid}}</span></div>
+
+
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row mt-3">
+        <div class="col-md-12 text-right">
+          <button routerLink="/private/operaters" type="button" (click)="Cancel()" class="page_btn"><i
+              class="fa fa-times"></i> Cancel</button>
+          <button class="page_btn" type="button" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+          <!-- <button class="page_btn" type="button" *ngIf="operatorId !='' && operatorId!=null"
+      (click)="DeleteConfirm()">Delete</button> -->
+        </div>
+      </div>
+
+    </form>
+
+
+
+  </div>
+</div>

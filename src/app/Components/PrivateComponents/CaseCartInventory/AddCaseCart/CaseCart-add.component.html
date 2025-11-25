@@ -1,0 +1,333 @@
+<div class="con_box con_border">
+  <h3>Case Cart Inventory</h3>
+</div>
+
+<div class="">
+  <div class="sterilization_box">
+
+    <form [formGroup]="setaddForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+        <div class="row mb-4">
+          <input type="hidden" formControlName="id" />
+          <div class="col-md-12 ">
+            <div class="card">
+              <div class="card-header">Cart Details</div>
+              <div class="card-body">
+                <div *ngIf="SetId>0">
+                  <div class="row mb-4">
+                    <div class="col-md-3 text-right"><label>Case Cart Id </label></div>
+                    <div class="col-md-3">
+                      <span>{{SetBarCode}}</span>
+                    </div>
+                    <div class="col-md-6">
+                      <!-- <div class="barcode_box"><img src="assets/images/bar-code_image.png" alt="" /></div>
+      <a href="#" class="btn_light">Print Barcode</a> -->
+                      <app-barcode *ngIf="SetBarCode!=null && SetBarCode!=''" [barcode]="SetBarCode"
+                        [specification]="temperature" [printername]="printername"></app-barcode>
+                    </div>
+                  </div>
+
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Case Cart Type</label></div>
+                  <div class="col-md-3">
+                    <select formControlName="SetType" class="form-control">
+                      <option value=null>Select Type</option>
+                      <option *ngFor="let set of CartTypeList" value="{{set.id}}">{{set.cartName}}</option>
+                    </select>
+
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('SetType').touched &&  setaddForm.get('SetType').value=='null'">
+                      *Please select Case Cart Type
+                    </label>
+
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Serial Number</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="SerialNo" maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+                  </div>
+                </div>
+
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Association ID</label></div>
+                  <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="" formControlName="AssociationId"
+                      (focus)="AssociationError=null" (focusout)="OnAssociationChange()" maxlength="30" />
+                    <label for="" *ngIf="AssociationError" class="text-danger">{{AssociationError}}</label>
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('AssociationId').touched &&  instrumentForm.get('AssociationId').value==null">* Association id is Required</label> -->
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Model</label></div>
+                  <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="" formControlName="Modal" maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+                  </div>
+
+                </div>
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Name</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Name" maxlength="100" />
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('Name').touched &&  setaddForm.get('Name').value==null">
+                      * Name
+                      is Required
+                    </label>
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Is Storage Trolley</label></div>
+                  <div class="col-md-3">
+                    <input id="checkbox1" type="checkbox" formControlName="IsStorageTrolley">
+                  </div>
+
+                </div>
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Description </label></div>
+                  <div class="col-md-9">
+                    <textarea class="form-control" formControlName="Description" maxlength="4000"></textarea>
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('Description').touched &&  instrumentForm.get('Description').value==null">* Description is Required</label> -->
+                  </div>
+
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mb-4">
+          <div class="col-md-8 ">
+            <div class="card">
+              <div class="card-header">Dimension Details</div>
+              <div class="card-body">
+
+                <div class="row mb-4">
+                  <div class="col-md-5 text-right"><label>Case Dimensions</label></div>
+                  <div class="col-md-7">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <input class="form-control " type="text" placeholder="Depth" formControlName="LDimension"
+                          maxlength="30" />
+                      </div>
+                      <!-- <label class="text-danger" *ngIf="instrumentForm.get('Dimension').touched &&  instrumentForm.get('Dimension').value==null">* Dimension is Required</label> -->
+                      <div class="col-md-4">
+                        <input class="form-control" type="text" placeholder="Width" formControlName="BDimension"
+                          maxlength="30" />
+                      </div>
+                      <div class="col-md-4">
+                        <input class="form-control" type="text" placeholder="Height" formControlName="HDimension"
+                          maxlength="30" />
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+
+                <div class="row mb-4">
+                  <div class="col-md-5 text-right"><label>Overall Dimensions</label></div>
+                  <div class="col-md-7">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Depth" formControlName="LOverallDimension"
+                          maxlength="30" />
+                      </div>
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Width" formControlName="BOverallDimension"
+                          maxlength="30" />
+                      </div>
+                      <div class="col-md-4">
+                        <input type="text" class="form-control" placeholder="Height" formControlName="HOverallDimension"
+                          maxlength="30" />
+                      </div>
+                      <!-- <label class="text-danger" *ngIf="instrumentForm.get('Dimension').touched &&  instrumentForm.get('Dimension').value==null">* Dimension is Required</label> -->
+
+                    </div>
+                  </div>
+
+                </div>
+
+                <div class="row">
+                  <div class="col-md-5 text-right"><label> No. Of Shelves</label></div>
+                  <div class="col-md-7">
+                    <input type="text" class="form-control" placeholder="" formControlName="ShelfNo"
+                      [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('ShelfNo').touched && setaddForm.get('ShelfNo').hasError('pattern')">
+                      *
+                      Please Enter No. Of Shelves
+                    </label>
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('ShelfNo').touched &&  setaddForm.get('ShelfNo').value==null">
+                      * No. Of Shelves are Required
+                    </label>
+
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+
+
+          <div class="col-md-4 ">
+            <div class="card">
+              <div class="card-header">Image Details</div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-sm-12">
+                    <div class="user_image">
+                      <img [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)" alt="" class="img-responsive" />
+                      <p class="user_icon_change">
+                        <app-take-picture-button></app-take-picture-button>
+                      </p>
+                      <!-- <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span> -->
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+        <div *ngIf="SetId>0">
+          <app-inventory-file-uploader [typeid]="8" [entityid]="SetId"></app-inventory-file-uploader>
+        </div>
+
+
+
+
+
+
+        <div class="row">
+          <div class="col-md-12">
+            <div class="card">
+              <div class="card-header">Purchase Details</div>
+              <div class="card-body">
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Vendor Name</label></div>
+                  <div class="col-md-3">
+                    <input type="text" class="form-control" placeholder="" formControlName="Vendor" maxlength="30"
+                      [typeahead]="vandorList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" placeholder="" />
+
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Vendor Catalog No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Vendorcatlogno"
+                      maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('Vendorcatlogno').touched &&  instrumentForm.get('Vendorcatlogno').value==null">*Vendor Catalog No. is Required</label>-->
+                  </div>
+                </div>
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Purchased By</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" maxlength="30" formControlName="Purchasedby"
+                      (change)="OnPurchasedByChange($event.target.value)" [(ngModel)]="purchaesdByUser"
+                      [typeahead]="UserList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" (typeaheadOnSelect)="onSelect($event)" placeholder="" />
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Purchased On</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Purchasedon" bsDatepicker
+                      #datePicker (onHidden)="onValueChange()" [bsConfig]="bsdatepickerConfig"
+                      [maxDate]="madPurchaseDate" #dp="bsDatepicker" autocomplete="off" bsDatepicker /><span
+                      class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                    <!-- <label class="text-danger" *ngIf="setaddForm.get('Purchasedon').touched &&  setaddForm.get('Purchasedon').value==null">*Purchasedon is Required</label>  -->
+                  </div>
+                </div>
+
+
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Cost</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-2 mr-sm-2">
+                      <div class="input-group">
+                        <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+                        <input class="form-control" type="text" placeholder="" [numbersOnly]="99999999.99"
+                          formControlName="Cost" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                      </div>
+                    </div>
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('Cost').touched && setaddForm.get('Cost').hasError('pattern') && setaddForm.get('Cost').value!=null ||setaddForm.get('Cost').value==0 || setaddForm.get('Cost').value==0.00">
+                      *Please
+                      Enter Valid Cost
+                    </label>
+                    <label class="text-danger" *ngIf="setaddForm.get('Cost').hasError('maxLength')">
+                      *Maximum
+                      value of cost is 99999999.99
+                    </label>
+
+
+                  </div>
+
+                  <div class="col-md-3 text-right"><label>Warranty</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-2 mr-sm-2">
+                      <div class="input-group">
+                        <span class="input-group-addon">Month</span>
+                        <input class="form-control" type="text" placeholder="" formControlName="Warranty"
+                          maxlength="30" />
+                      </div>
+                    </div>
+
+
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+                  </div>
+                </div>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row mt-3">
+          <div class="col-md-12 text-right">
+            <button routerLink="/private/CaseCartList" type="button" class="page_btn"><i class="fa fa-times"></i> Cancel
+            </button>
+            <button class="page_btn" type="submit" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+          </div>
+        </div>
+
+
+
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

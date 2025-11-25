@@ -1,0 +1,115 @@
+<div class="con_box con_border mb-0">
+  <h3>Machine Reports</h3>
+</div>
+<form [formGroup]="machineForm">
+  <div class="con_box">
+    <div class="sterilization_box box_lg">
+     
+
+      <div class="sterilization_box_in pt-0">
+        <div class="damaged_search">
+          
+          <div class="row">
+
+            <div class="col-md-3">
+              <div class="page_form pb-0">
+
+                <input class="form-control" type="text" placeholder="Type name or scan barcode " maxlength="30" formControlName="search" />
+                <button type="submit">
+                  <i class="fa fa-search"></i>
+                </button>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <select class="form-control" formControlName="spec">
+                <option value=''>Select Specifications</option>
+                <option *ngFor="let spec of specificationList" value="{{spec.id}}">{{spec.name}}</option>
+
+              </select>
+             
+            </div>
+            <div class="col-md-3">
+              <select class="form-control" formControlName="status">
+                <option value=''>Select Status</option>
+                <option *ngFor="let category of statusList" value="{{category.id}}">{{category.name }}</option>
+              </select>
+             
+            </div>
+            <div class="col-md-3">
+              <button type="button" (click)="Search()" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="machineList.length>0 && UserPermisionButton?.isExport" filename="MachineReport" [pdfUrl]="pdfUrl" [url]="downloadUrl"></app-file-export>
+              
+            </div>
+          </div>
+        </div>
+        
+        <div class="table-responsive fixed-table">
+          <table class="table"  *ngIf="machineList.length>0" >
+            <thead>
+              <tr>
+                  <td  align="center">
+                      S.No.
+                    </td>
+                <td class="bar-col-1">
+                  Machine ID
+                </td>
+                <!-- <td>
+                  Machine Image
+                </td> -->
+                <td >
+                  Serial No.
+                </td>
+                <td>
+                  Machine Name
+                </td>
+                <td >
+                  Specification
+                </td>
+                <td >
+                  Last PPM
+                </td> 
+                <td >
+                  Next PPM
+                </td>
+                <td >
+                  Last Sterilization Cycle
+                </td>
+                <td >
+                  Status
+                </td>
+              </tr>
+
+            </thead>
+            
+                    <tbody>
+                      <tr *ngFor="let machine of machineList let i=index">
+                        <ng-container>
+                            <!-- *ngIf="machine.id !== 13" -->
+                            <td  style="text-align: center" >{{i+1}}</td>
+                            <td class="bar-col-1"><a style="cursor:pointer" (click)="GoToMachineReport(machine.id)">{{machine.barCode}}</a></td>
+                          <!-- <td ><img width="100%" [src]="machine.barCodeUrl" alt=""></td> -->
+                            <td >{{machine.serialNo}}</td>
+                            <td >{{machine.machineName}}</td>
+                            <td >{{machine.specification}}</td>
+                            <td ><a style="cursor:pointer" (click)="GoToPPMReport(machine.id)">{{machine.lastPPM | date: homeService.SystemDateFormats.longDateFormatClient}}</a></td>
+                            <td >{{machine.nextPPM | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                            <td >{{machine.lastActive | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                            <td ><a style="cursor:pointer" (click)="GoTomachinestatus(machine.id)">{{machine.status}}</a></td>
+                        </ng-container>
+                        
+                        </tr>
+                      
+                    </tbody>
+
+          </table>
+          <span  colspan="12"  *ngIf="machineList.length==0" class="text-danger text-center" >
+              <b>No Record Found</b>
+            </span>
+        </div>
+      
+      </div>
+
+    </div>
+  </div>
+</form>

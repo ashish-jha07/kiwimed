@@ -1,0 +1,68 @@
+
+
+<app-cssdheader></app-cssdheader>
+            <div class="con_box">
+            	
+                <div class="con_box_scan">
+                    <app-userprofile></app-userprofile>
+                    <div class="sterilization_box_in">
+                        <div class="scan_box">
+                            <h4>Scan Machine ID</h4>
+                          <div class="module_form_feild"><input #barCodeInput (input)="Onbarcodescan()" (focus)="barcodeErrorMsg=null" type="text" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+                                <label class="text-danger" *ngIf="barcodeErrorMsg!=null && barcodeErrorMsg!=''">{{barcodeErrorMsg}}</label>
+                          </div>
+                            
+                            <!-- <div class="ppm_date" *ngIf="machinedata!=null && machinedata!=undefiend">
+                                <div class="ppm_date_col">
+                                    <div class="ppm_date_col_in">
+                                        <span>Last PPM Date</span>
+                                    </div>
+                                    <div class="ppm_date_col_in">
+
+                                        <span *ngIf="machinedata.isFirstSchedule==false">{{machinedata.lastPPMDate | date: homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                                        <span *ngIf="machinedata.isFirstSchedule==true">First Maintenance Schedule</span>
+
+
+                                    </div>
+                                </div>
+                                <div class="ppm_date_col">
+                                    <div class="ppm_date_col_in">
+                                        <span>Next PPM Date</span>
+                                    </div>
+                                    <div class="ppm_date_col_in">
+                                        <span>{{machinedata.nextPPMDate | date :homeService.SystemDateFormats.clientShortDateFormat}}</span>
+                                    </div>
+                                </div>
+                                <div class="ppm_date_col">
+                                    <div class="ppm_date_col_in">
+                                        <span>Upload Test Result </span>
+                                    </div>
+                                    <div class="ppm_date_col_in">
+                                        <div class="ppm_upload">
+                                            <input type="file" #file (change)="onFileChange($event)"/>
+                                            <a href="#">upload File</a>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="ppm_date_col">
+                                    <div class="ppm_date_col_in">
+                                        <span>{{filename}}</span>
+                                    </div>
+                                   
+                                </div>
+                            </div> -->
+                            
+                            <div class="scan_box_btn">
+                                <a (click)="Back()">Back</a>
+                                <a  (click)="onTextChanged()" *ngIf="Step2==false">Next</a>
+                                <!-- <a (click)="Next()" *ngIf="ShowFinalLoad == false && Step2 ==true">Next</a>                              
+                                <a (click)="FinalSave()" *ngIf="ShowFinalLoad==true && Step2==true">Finish Load</a> -->
+                                <a (click)="Cancel()">CANCEL</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+      
+

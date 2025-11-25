@@ -1,0 +1,71 @@
+<div class="con_box con_border mb-0">
+  <h3>Instrument Category</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box">
+
+
+    <div class="sterilization_box_in p-0">
+      <div class="row">
+        <div class="col-sm-6 col-md-3">
+          <div class="page_form pb-0">
+            <input class="form-control" type="text" maxlength="30" placeholder="Type name" [(ngModel)]="search"
+              (keydown.enter)="onTextChanged()" (focusout)="onTextChanged()" />
+            <button (click)="onTextChanged()" type="button"><i class="fa fa-search"></i></button>
+            <!-- <app-file-export filename="MachineReport" [pdfUrl]="pdfUrl" [url]="downloadUrl"></app-file-export> -->
+          </div>
+        </div>
+        <div class="col-sm-6 col-md-9">
+
+          <div class="page_form_btn pb-0 pt-0">
+            <button *ngIf="UserPermisionButton?.isExport !=null && UserPermisionButton?.isExport" (click)="ExportASXL()"
+              class="page_btn">Export as CSV</button>
+            <a *ngIf="UserPermisionButton?.isCreate !=null && UserPermisionButton?.isCreate"
+              routerLink="/private/categoryentry" class="page_btn">Create New</a>
+          </div>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr class="trbody">
+              <td class="tdbody cat-sorting" (click)="SortData('category')">Category Name <span><i
+                    class="fa fa-fw fa-sort{{(sortColumn =='category') ? '-'+sortOrder : ''}}"></i></span></td>
+              <td class="tdbody cat-sorting" (click)="SortData('subcategory')">Sub-Category Name <span><i
+                    class="fa fa-fw fa-sort{{(sortColumn =='subcategory') ? '-'+sortOrder : ''}}"></i></span></td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let category of categorylist">
+              <td><a align="center" (click)="UpdateCategory(category.categoryId)">{{category.categoryname}}</a></td>
+              <td class="tdbody">{{category.subCategoryname}}</td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="categorylist.length==0">
+            <tr>
+              <td colspan="6">
+                <p class="data-not-found"><b>No records found matching your search criteria.</b> </p>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+
+      <div class="row">
+        <div class="col-md-6">
+          <app-pagination (goPage)="goToPage($event)" (goNext)="onNext()" (goPrev)="onPrev()" [pagesToShow]="5"
+            [page]="pageno" [perPage]="limit" [count]="total"></app-pagination>
+        </div>
+        <div class="col-md-6">
+          <span style="width: 50%;float: right;">Total Number of Category Items : {{total}}</span>
+        </div>
+      </div>
+    </div>
+
+
+
+  </div>
+</div>

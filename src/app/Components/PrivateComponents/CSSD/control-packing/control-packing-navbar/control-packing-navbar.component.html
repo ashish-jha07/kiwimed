@@ -1,0 +1,20 @@
+<div class="con_box con_border">
+  <div class="row">
+    <!--<div class="col-sm-3"><a routerLink="/private/cssd-dashboard" class="back-to-main">Back to Main Menus</a> </div>-->
+    <!--<h3 class="col-sm-6">Control And Packing Area</h3>-->
+    <div class="col-sm-6 main-heading"><h3 [innerHTML]="pageTitle"></h3></div>
+    <div class="col-sm-6">
+      <a class="back-to-main text-right" (click)="changeLocation()"> <i class="fa fa-map-marker"></i> {{Location}}</a>
+    </div>
+  </div>
+</div>
+
+
+
+<!--<div class="con_box cssd-menus" style="padding:5px;border: 1px solid #aaa;">
+  <ul class="page_nav">
+    <li *ngFor="let item of menuNavBarList" routerLinkActive="activeLink"><a routerLink="{{item.routerLink}}">{{item.name}}</a></li>
+  </ul>
+</div>-->
+
+<router-outlet #o="outlet"></router-outlet>

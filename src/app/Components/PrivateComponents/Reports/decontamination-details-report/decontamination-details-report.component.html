@@ -1,0 +1,148 @@
+<div class="con_box con_border mb-0">
+  <h3>Decontamination Details Report</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="filterForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+              <input type="text" class="form-control" placeholder="Search" maxlength="30" formControlName="search" />
+            </div>
+
+            <div class="col-md-2">
+              <input type="text" placeholder="From" [bsConfig]="bsdatepickerConfig" formControlName="fromDate" class="form-control"
+                      #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+
+            <div class="col-md-2">
+              <input type="text" placeholder="To" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="toDate" class="form-control"
+                     #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!='' ">{{errormsg}}</span>
+            </div>
+
+            <div class="col-md-2">
+              <select formControlName="department" class="form-control">
+                <option value="0">Department</option>
+                <option *ngFor="let department of DepartmentList" value="{{department.id}}">
+                  {{department.name}}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-2">
+              <select formControlName="itemCleanedBy" class="form-control">
+                <option value="0">Item Cleaned By</option>
+                <option *ngFor="let operator of UserList" value="{{operator.id}}">
+                  {{operator.name}}
+                </option>
+              </select>
+            </div>
+
+            <div class="col-md-2  mt-0 pl-0 pr-0">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="dataList.length>0 && UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="TimeAnalysisReport" [url]="downloadUrl"></app-file-export>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="dataList.length>0">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Department</td>
+                <td>Item Cleaned By</td>
+                <td>Ultrasonic Machine</td>
+                <td>Washer Disinfector / High Level Disinfection</td>
+                <td>Total Decon Time</td>
+                <td>View Result/Details</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of dataList let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td>
+
+                  <!--<a style="cursor:pointer" [routerLink]="['/private/singleinstrumentreport']" [queryParams]="{itembarcode: purchase.barCode}">{{item.ItemId}}</a>-->
+                  {{item.itemId}}
+                </td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.department}}</td>
+                <td>{{item.itemCleanedBy}}</td>
+                <td>{{item.ultrasonicMachine}}</td>
+                <td>{{item.washerDisinfector}}</td>
+                <td>{{item.totalDeconTime}}</td>
+                <td>
+                  <a *ngIf="item.disinfectorType=='W'" title="Click to view result" (click)="downloadResultPicture(item.resultImage)">View Result</a>
+                  <a *ngIf="item.disinfectorType=='H'" title="Click to view Details" (click)="viewHLDDetails(item)">View Details</a>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="dataList.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="HLDDetailsPopUp">
+  <div class="modal-dialog" role="document" style="min-width:700px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>HLD Details</h3>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-3">
+            Solution Name :
+          </div>
+          <div class="col-sm-3">
+            <strong>{{selectedItem.solutionName}}</strong>
+          </div>
+          <div class="col-sm-3">
+            Date Of Use:
+          </div>
+          <div class="col-sm-3">
+            <strong>{{selectedItem.dateOfUse| date:homeService.SystemDateFormats.clientShortDateFormat}}</strong>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-sm-3">
+            Expiration Date :
+          </div>
+          <div class="col-sm-3">
+            <strong>{{selectedItem.expirationDate| date:homeService.SystemDateFormats.clientShortDateFormat}}</strong>
+          </div>
+          <div class="col-sm-3">
+            Preparation Date :
+          </div>
+          <div class="col-sm-3">
+            <strong>{{selectedItem.preparationDate| date:homeService.SystemDateFormats.clientShortDateFormat}}</strong>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

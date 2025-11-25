@@ -1,0 +1,89 @@
+<form [formGroup]="damagedInstrumentForm"  focusOnFirstInvalidControl>
+
+    <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="cancel()">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <h4 class="modal-title">Send To Repair Damaged Item</h4>
+        </div>
+        <div class="modal-body">
+
+            <div class="sterilization_col col_full">
+
+
+            </div>
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Sent By </label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" formControlName="sentBy" readonly />
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('sentBy').hasError('required') && damagedInstrumentForm.controls.sentBy.touched">
+                        *Sent By Is Required
+                    </div>
+                </div>
+            </div>
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Vendor Name</label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" placeholder="" [typeahead]="vendorsList"  [typeaheadOptionsLimit]="5"
+                        [typeaheadMinLength]="0" typeaheadOptionField="name" formControlName="vendorName" maxlength="30" />
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('vendorName').hasError('required') && damagedInstrumentForm.controls.vendorName.touched">
+                        *Vendor Name Is Required
+                    </div>
+                </div>
+            </div>
+            <div class="clear-div"></div>
+
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Sent On </label><span class="mandatory">*</span>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" id="date" [bsConfig]="bsdatepickerConfig" placeholder="" formControlName="sentOn" #dp="bsDatepicker" [minDate]="sentOnMinDate"  [maxDate]="maximumDate"
+                        autocomplete="off" bsDatepicker #datePicker (onHidden)="onValueChange()"/>
+                    <span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                    </span>
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('sentOn').hasError('required') && damagedInstrumentForm.controls.sentOn.touched">
+                        *Sent On Is Required
+                    </div>
+                </div>
+            </div>
+            <div class="sterilization_col">
+                <div class="module_form_label">
+                    <label>Expected Receive </label><label class="mandatory">*</label>
+                </div>
+                <div class="module_form_feild">
+                    <input type="text" id="date" [minDate]="damagedInstrumentForm.get('sentOn').value ? damagedInstrumentForm.get('sentOn').value : maximumDate "   [bsConfig]="bsdatepickerConfig2" placeholder="" formControlName="expectedReceive" #dp="bsDatepicker"
+                        autocomplete="off" bsDatepicker/>
+                    <span class="calendar_icon">
+                        <i class="fa fa-calendar"></i>
+                    </span>
+                    <div class="text-danger" *ngIf="damagedInstrumentForm.get('expectedReceive').hasError('required') && damagedInstrumentForm.controls.expectedReceive.touched">
+                        *Expected Receive Is Required
+                    </div>
+                </div>
+            </div>
+            <div class="clear-div"></div>
+
+            <div class="sterilization_col col_full">
+                <div class="module_form_label">
+                    <label>Comment</label>
+                </div>
+                <div class="module_form_feild">
+                    <textarea formControlName="comment" maxlength="4000"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button  class="btn modal_btn" data-dismiss="modal" type="button" (click)="cancel()">cancel</button>
+            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+            <button *ngIf="UserPermisionButton?.isEdit" class="btn modal_btn" type="submit" (click)="save()">Save</button>
+        </div>
+    </div>
+    <!-- /.modal-content -->
+</form>

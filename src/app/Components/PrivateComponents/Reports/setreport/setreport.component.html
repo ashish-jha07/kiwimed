@@ -1,0 +1,90 @@
+<div class="con_box con_border mb-0">
+  <h3>Serialized Set Information Report</h3>
+</div>
+
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="setReportForm">
+      <div class="sterilization_box_in p-0">
+        <div class="damaged_search">
+          <div class="row">
+            <div class="col-md-2">
+              <select formControlName="department" class="form-control">
+                <option value="0">Department</option>
+                <option *ngFor="let department of DepartmentList" value="{{department.id}}">
+                  {{department.name}}
+                </option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select formControlName="type" class="form-control">
+                <option value="0">Set Type</option>
+                <option *ngFor="let settype of settypelist" value="{{settype.id}}">{{settype.name}}</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <select formControlName="spec" class="form-control">
+                <option value="0">Specification</option>
+                <option *ngFor="let spec of specificationlistList" value="{{spec.id}}">{{spec.name}}</option>
+
+              </select>
+            </div>
+            <div class="col-md-2">
+              <input type="text" placeholder="Name/Barcode" formControlName="search" maxlength="30" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <button href="#" class="page_btn pt-2 pr-4 pb-2 pl-4 ml-0" type="submit" (click)="Search()"><i class="fa fa-search"></i></button>
+              <button class="page_btn pt-2 pr-4 pb-2 pl-4 ml-2" (click)="Back()"><i class="fa fa-arrow-left"></i></button>
+              <app-file-export *ngIf="UserPermisionButton?.isExport" [pdfUrl]="pdfUrl" filename="SetReport" [url]="downloadUrl"></app-file-export>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="table-responsive fixed-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="center">S.No</td>
+                <td align="left">Set Barcode</td>
+                <td>Type</td>
+                <td>Department</td>
+                <td>Name</td>
+                <td>Specification</td>
+                <td>Cost</td>
+                <td>Location</td>
+                <td>Weight</td>
+                <td>Status</td>
+              </tr>
+            </thead>
+            <tbody *ngIf="setnamelist.length>0">
+              <tr *ngFor="let set of setnamelist let i=index">
+                <td style="text-align: center">{{i+1}}</td>
+                <td><a (click)="Report_Detail(set.id)">{{set.barCode}}</a></td>
+                <td>{{set.type}}</td>
+                <td>{{set.department}}</td>
+                <td>{{set.name}}</td>
+                <td>{{set.specification}}</td>
+                <td>{{set.cost}}</td>
+                <td>{{set.location}}</td>
+                <td>{{set.weight}}</td>
+                <td>{{set.status}}</td>
+              </tr>
+            </tbody>
+            <tbody *ngIf="setnamelist.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

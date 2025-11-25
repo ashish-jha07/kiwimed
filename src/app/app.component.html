@@ -1,0 +1,79 @@
+<router-outlet></router-outlet>
+<div class="modal  success_modal" tabindex="-1" role="dialog" id="successmessage">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-body">
+        <div class="success_box">
+            <span class="success_icon"><i class="fa fa-check"></i></span>
+            <p id="successtext"></p>
+        </div>
+      </div>
+      <div class="modal-footer modelfooter">
+        <button class="modelfooterbutton alert-ok-button" (click)="onAlertOkClick()"  data-dismiss="modal" style="background:#00a651">OK</button>
+      </div>
+
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<div class="modal  success_modal" tabindex="-1" role="dialog" id="IncidentWarning">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+
+      <div class="modal-body">
+        <div class="success_box">
+          <span class="error_icon"><i class="fa fa-times"></i></span>
+          <p id="errortext1"></p>
+        </div>
+      </div>
+      <div class="modal-footer modelfooter">
+        <button class="modelfooterbutton alert-ok-button" (click)="onAlertOkClick()" data-dismiss="modal" style="background:#ff0000">OK</button>
+        <button class="modelfooterbutton col-10" routerLink="/private/ReportIncident" data-dismiss="modal" style="background:#ff0000"   >
+          Report Incident
+        </button>
+      </div>
+
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+<div class="modal  success_modal" tabindex="-1" role="dialog" id="errormessage">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-body">
+        <div class="success_box">
+            <span class="error_icon"><i class="fa fa-times"></i></span>
+            <p id="errortext"></p>
+        </div>
+      </div>
+      <div class="modal-footer modelfooter">
+        <button class="modelfooterbutton alert-ok-button" (click)="onAlertOkClick()"  data-dismiss="modal" style="background:#ff0000">OK</button>
+      </div>
+
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+<div class="modal  success_modal" tabindex="-1" role="dialog" id="warnmessage">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-body">
+        <div class="success_box">
+            <span class="warn_icon"><i class="fa fa-warning"></i></span>
+            <p id="warningtext"></p>
+        </div>
+      </div>
+      <div class="modal-footer modelfooter">
+        <button class="modelfooterbutton alert-ok-button" (click)="onAlertOkClick()" data-dismiss="modal" style="background:#f5ca43">OK</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<ngx-spinner
+bdColor = "rgba(64,164,204,0.8)"
+size = "large"
+color = ""
+type = "ball-spin-fade-rotating"
+></ngx-spinner>

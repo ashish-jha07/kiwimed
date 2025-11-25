@@ -1,0 +1,46 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+    <!-- <h4 class="modal-title">{{header}}</h4> -->
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-md-12 operator_form" *ngIf="CountSheetData.length>0">
+        <div class="sterilization_col">
+          <div>
+            <h2> {{LabelDetails.hospitalName}}</h2>
+          </div>
+          <!--<div><h3>  {{LabelDetails.countSheetBarcode}}</h3></div>-->
+          <div><h3> {{LabelDetails.setName}}</h3></div>
+          <div><h5> {{LabelDetails.setLocation}}</h5></div>
+          <div>
+            <h3>  {{LabelDetails.setDepartment}}</h3>
+          </div>
+        </div>
+        <div class="sterilization_col">
+          <div>
+            <img [src]="domSanitizer.bypassSecurityTrustUrl(barcodeimg)" alt="" style="width:250px;height:35px" /><br />
+            <small style="margin-left:60px">{{LabelDetails.countSheetBarcode}}</small>
+          </div>
+        </div>
+        <div class="sterilization_col col_full">
+          <p> Operator  : <strong>{{LabelDetails.operator}}</strong> </p>
+          <p>  Prod. Date:  <strong>{{LabelDetails.productionDate}}</strong> </p>
+          <p>Expiry Value  :  <strong> {{LabelDetails.expiryDate}}</strong> </p>
+        </div>
+        <div class="sterilization_col col_full page_form_btn">
+          <button class="page_btn" type="button" (click)="print()">
+            <i class="fa fa-print print"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <!--<div class="modal-footer">
+    <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button>
+    <button class="btn modal_btn" (click)="save()">Save</button>
+  </div>-->
+</div>

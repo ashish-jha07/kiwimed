@@ -1,0 +1,324 @@
+<form [formGroup]="AddStockForm" focusOnFirstInvalidControl>
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()"><span
+          aria-hidden="true">&times;</span></button>
+      <h4 *ngIf="id=='' || id==null" class="modal-title">Stock Instrument</h4>
+      <h4 *ngIf="id!='' && id!=null" class="modal-title">Purchase Details - Stock Instrument</h4>
+    </div>
+
+    <div class="modal-body">
+      <!-- <div class="row mb-3">
+            <div class="col-md-3 text-right"><label>Send By</label></div>
+            <div class="col-md-3">
+                <select>
+                    <option>Jiyana j</option>
+                    <option>Jiyana j</option>
+                </select>
+                <span class="select_icon"><i class="fa fa-angle-down"></i></span>
+            </div>
+        </div> -->
+
+      <div class="row mb-3" *ngIf="id!='' && id!=null">
+        <div class="col-md-3 text-right"><label>Purchased ID</label></div>
+        <div class="col-md-3"><span>{{purchaseid}}</span></div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Vendor Name</label> <label class="mandatory">*</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" placeholder="" [typeahead]="vendorsList" [typeaheadOptionsLimit]="5"
+            [typeaheadMinLength]="0" typeaheadOptionField="name" formControlName="Vendor" maxlength="50" />
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Vendor').touched &&  AddStockForm.get('Vendor').value==null">
+            * Vendor Name is
+            Required
+          </label>
+        </div>
+        <div class="col-md-3 text-right"><label>Vendor Catalog No.</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" placeholder="" formControlName="Vendorcatlogno" maxlength="30" />
+          <!-- <label class="text-danger"
+                 *ngIf="AddStockForm.get('Vendorcatlogno').touched &&  AddStockForm.get('Vendorcatlogno').value==null">
+            *Vendor
+            Catalog No. is Required
+          </label> -->
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Purchased By</label><label class="mandatory">*</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" (change)="OnPurchasedByChange($event.target.value)"
+            formControlName="Purchasedby" [(ngModel)]="purchaesdByUser" [typeahead]="UserList"
+            [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0" typeaheadOptionField="name"
+            (typeaheadOnSelect)="onSelect($event)" placeholder="" maxlength="50" />
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Purchasedby').touched &&  AddStockForm.get('Purchasedby').value==null">
+            *Purchased
+            by is Required
+          </label>
+        </div>
+        <div class="col-md-3 text-right"><label>Purchased On</label><label class="mandatory">*</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" placeholder="" formControlName="Purchasedon"
+            [bsConfig]="bsdatepickerConfig" [maxDate]="madPurchaseDate" bsDatepicker #datePicker
+            (onHidden)="onValueChange()" #dp="bsDatepicker" autocomplete="off" bsDatepicker /><span
+            class="calendar_icon"><i class="fa fa-calendar"></i></span>
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Purchasedon').touched &&  AddStockForm.get('Purchasedon').value==null">
+            *Purchased
+            on is Required
+          </label>
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Purchasedon').touched &&  AddStockForm.get('Purchasedon').invalid && AddStockForm.get('Purchasedon').value!=null">
+            *
+            Please Enter Valid Date
+          </label>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Cost</label></div>
+        <div class="col-md-3">
+          <div class="input-group mb-2 mr-sm-2">
+            <div class="input-group">
+              <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+              <input class="form-control" type="text" placeholder="" formControlName="Cost" [numbersOnly]
+                pattern="^(?:\d*\.\d{1,2}|\d+)$" maxlength="50" />
+              <!-- <input type="text" class="form-control" id="inputGroupSuccess1" aria-describedby="inputGroupSuccess1Status"> -->
+            </div>
+          </div>
+          <!-- <label class="text-danger"
+                 *ngIf="AddStockForm.get('Cost').touched && AddStockForm.get('Cost').hasError('pattern')&&  AddStockForm.get('Cost').value!=null ||AddStockForm.get('Cost').value==0 || AddStockForm.get('Cost').value==0.00">
+            *Please
+            Enter Valid Cost
+          </label> -->
+          <label *ngIf="AddStockForm.get('Cost').hasError('maxLength')" class="text-danger">* Maxmimum value of cost is
+            99999999.99</label>
+
+        </div>
+
+        <div class="col-md-3 text-right"><label>IFU</label></div>
+        <div class="col-md-3">
+          <label class="radio-inline">
+            <input (change)="changeIFU($event.target.value)" type="radio" id="urlval" value="1" name="IFUType"
+              formControlName="IFUType">URL
+          </label>
+          <label class="radio-inline">
+            <input (change)="changeIFU($event.target.value)" type="radio" id="fileval" value="2" name="IFUType"
+              formControlName="IFUType">File
+          </label>
+          <div *ngIf="AddStockForm.get('IFUType').value==1">
+            <input class="form-control" type="text" placeholder="" formControlName="IFUURLorDoc" maxlength="500" />
+            <a *ngIf="fileURLl" style="text-decoration:underline; cursor: pointer; word-break: break-all;"
+              (click)="downloadifuurl(fileURLl)">{{fileURLl}}</a>
+
+          </div>
+          <div *ngIf="AddStockForm.get('IFUType').value==2">
+            <input type="file" class="uploadfiles" (change)="upload($event)" id="instruifuaddstockfile"
+              #instruifuaddstockfile *ngIf="cansubmit==true">
+            <a *ngIf="(fileURL!=null)" style="text-decoration:underline; word-break: break-all;"
+              (click)="downloadFileDoc(fileURL)">{{ifuuFileName}}</a>
+            <!-- <a *ngIf="fileURL!=null" [class.disabledlink]="cansubmit==false" style="text-decoration:underline" href="{{fileURL}}" target="_blank">Download</a> -->
+          </div>
+
+          <div class="text-danger" *ngIf="fileErrorMessage">
+            <label>{{fileErrorMessage}}</label>
+          </div>
+        </div>
+
+
+        <!-- <div class="col-md-3 text-right"><label>Expiry</label></div> -->
+
+        <!-- <div class="col-md-3">
+          <label><input type="radio" value="1" (change)="unselected()" formControlName="Expiry" /> Days</label>
+          <label><input type="radio" value="2" formControlName="Expiry" (change)="selected()" /> Event Related</label>
+
+          <label class="text-danger"
+                 *ngIf="AddStockForm.get('Expiry').touched &&  AddStockForm.get('Expiry').value==null">
+            *Expiry is
+            Required
+          </label>
+        </div> -->
+      </div>
+      <!-- <div class="row mb-3" *ngIf="id =='' || id==null">
+    <div class="col-md-3 text-right"><label>Status</label></div>
+    <div class="col-md-3">
+      <select formControlName="Status">
+        <option value=null>Select status</option>
+        <option *ngFor="let status of statuslist" value="{{status.id}}">{{status.name}}</option>
+      </select>
+      <span class="select_icon"><i class="fa fa-angle-down"></i></span>
+      <label class="text-danger" *ngIf="AddStockForm.get('Status').touched &&  AddStockForm.get('Status').value==null">*select Status</label>
+    </div>
+
+  </div> -->
+
+      <div class="row mb-3">
+        <!-- <div class="col-md-3 text-right" *ngIf="eventid==2"><label>Enter expiry value</label></div>
+        <div class="col-md-3" *ngIf="eventid==2">
+          <input class="form-control" type="text" placeholder="" formControlName="Enterexpiryvalue"
+                 maxlength="100" />
+          <label class="text-danger"
+                 *ngIf="AddStockForm.get('Enterexpiryvalue').touched &&  (AddStockForm.get('Enterexpiryvalue').value==null || AddStockForm.get('Enterexpiryvalue').value=='') ">
+            *Enter
+            expiry value is Required
+          </label>
+        </div> -->
+
+        <!---2nd cond-------->
+
+        <!-- <div class="col-md-3 text-right" *ngIf="eventid==1"><label>Enter expiry value</label></div>
+        <div class="col-md-3" *ngIf="eventid==1">
+          <input class="form-control" type="text" placeholder="In Days" pattern="^[0-9]*$" [numbersOnly]="365" formControlName="Enterexpiryvalue"
+                 maxlength="100" />
+          <label class="text-danger"
+                 *ngIf="AddStockForm.get('Enterexpiryvalue').touched &&  (AddStockForm.get('Enterexpiryvalue').value==null || AddStockForm.get('Enterexpiryvalue').value=='')">
+            *Enter
+            expiry value is Required
+          </label>
+
+          <label class="text-danger"
+                 *ngIf="AddStockForm.get('Enterexpiryvalue').touched &&  AddStockForm.get('Enterexpiryvalue').hasError('pattern')">
+            *
+            Please Enter valid Days value
+          </label>
+          <label class="text-danger" *ngIf="AddStockForm.get('Enterexpiryvalue').touched && (AddStockForm.get('Enterexpiryvalue').value !=null && AddStockForm.get('Enterexpiryvalue').value !='' &&  AddStockForm.get('Enterexpiryvalue').value ==0)">
+            *
+            Days cannot be zero
+          </label>
+          <label class="text-danger" *ngIf=" (AddStockForm.get('Enterexpiryvalue').hasError('maxLength'))">
+            *
+            Maximum value of expiry days is 365 days
+          </label>
+        </div> -->
+
+        <!----Quantity------->
+        <div class="col-md-3 text-right" *ngIf="id=='' || id==null"><label>Quantity</label><label
+            class="mandatory">*</label></div>
+        <div class="col-md-3" *ngIf="id=='' || id==null">
+          <input class="form-control" type="text" placeholder="" pattern="^[0-9]*$" maxlength="50" [numbersOnly]
+            formControlName="Quantity" />
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Quantity').touched && AddStockForm.get('Quantity').value==null">
+            *Quantity is
+            Required
+          </label>
+          <label class="text-danger"
+            *ngIf="AddStockForm.get('Quantity').touched && AddStockForm.get('Quantity').hasError('pattern')">*Please
+            Enter valid quantity</label>
+        </div>
+
+      </div>
+
+
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Dimensions</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" placeholder="" formControlName="Dimensions" maxlength="50" />
+
+          <!-- <label class="text-danger" *ngIf="AddStockForm.get('Dimensions').touched &&   (AddStockForm.get('Dimensions').value=='' || AddStockForm.get('Dimensions').value==null)">
+              * Please Enter Dimensions
+            </label> -->
+        </div>
+        <!-- <div class="col-md-3 text-right"><label>Location</label></div>
+          <div class="col-md-3">
+            <select class="form-control" formControlName="Location">
+              <option value=null>Select Location</option>
+              <option *ngFor="let location of Locations" value="{{location.id}}">
+                {{location.name}}
+              </option>
+            </select>
+
+            <label class="text-danger" *ngIf="AddStockForm.get('Location').touched &&   (AddStockForm.get('Location').value=='' || AddStockForm.get('Location').value==null)">
+              * Select Location
+            </label>
+          </div> -->
+        <div class="col-md-3 text-right"><label>Weight in Grams</label></div>
+        <div class="col-md-3">
+          <div class="input-group mb-3">
+            <div class="input-group">
+              <input class="form-control" formControlName="Weight" aria-describedby="basic-addon2"
+                pattern="^(?:\d*\.\d{1,2}|\d+)$" type="text" placeholder="Weight in Gms" [numbersOnly]="99999999.99"
+                maxlength="50" />
+
+              <div class="input-group-append">
+                <span class="input-group-text" class="addon-suffix" id="basic-addon2">Gms</span>
+              </div>
+            </div>
+            <label class="text-danger" *ngIf="AddStockForm.get('Weight').hasError('maxLength')">
+              *
+              Maximum value of weight is 99999999.99
+            </label>
+
+          </div>
+          <!-- <input class="form-control" type="text" placeholder="" formControlName="RackNo" [numbersOnly]="99999" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+            <label class="text-danger"
+                   *ngIf="AddStockForm.get('RackNo').touched && AddStockForm.get('RackNo').hasError('pattern')">
+              *
+              Please Enter Rack No.
+            </label>
+            <label class="text-danger" *ngIf="AddStockForm.get('RackNo').touched &&  (AddStockForm.get('RackNo').value=='' || AddStockForm.get('RackNo').value==null)">
+              * Rack No. is Required
+            </label> -->
+
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3 text-right"><label>Department</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" maxlength="50" placeholder="" formControlName="Department" />
+          <!-- <label class="text-danger"
+                   *ngIf="AddStockForm.get('Department').touched && AddStockForm.get('Department').hasError('pattern')">
+              *
+              Please Enter Shelf No.
+            </label> -->
+          <!-- <label class="text-danger" *ngIf="AddStockForm.get('Department').touched &&  (AddStockForm.get('Department').value=='' || AddStockForm.get('Department').value==null)">
+              * Department name is required
+            </label> -->
+
+        </div>
+
+
+        <div class="col-md-3 text-right">
+          <label>Comment</label>
+        </div>
+        <div class="col-md-3"><textarea class="form-control" formControlName="Comment" maxlength="4000"></textarea>
+        </div>
+        <div class="col-md-3 text-right"><label>Customer</label></div>
+        <div class="col-md-3">
+          <input class="form-control" type="text" maxlength="50" placeholder="" formControlName="Customer" />
+          <!-- <label class="text-danger"
+            *ngIf="AddStockForm.get('Department').touched && AddStockForm.get('Department').hasError('pattern')">
+       *
+       Please Enter Shelf No.
+     </label> -->
+          <!-- <label class="text-danger" *ngIf="AddStockForm.get('Customer').touched &&  (AddStockForm.get('Customer').value=='' || AddStockForm.get('Customer').value==null)">
+       * Department name is required
+     </label> -->
+
+        </div>
+      </div>
+
+      <div class="row mb-3 ">
+
+      </div>
+
+
+
+    </div>
+    <div class="modal-footer">
+      <button routerLink="/private/instrumentedit" (click)="Cancel()" type="button" class="btn modal_btn"
+        data-dismiss="modal">cancel</button>
+      <button *ngIf="InventoryTypeId != '1' && !cansubmit  && UserPermisionButton?.isEdit" type="button"
+        class="btn modal_btn" (click)="EditMode()">Edit</button>
+
+      <div *ngIf="InventoryTypeId == 1 || cansubmit">
+        <button class="page_btn" type="submit" (click)="Save()">Save</button>
+      </div>
+    </div>
+  </div>
+</form><!-- /.modal-content -->

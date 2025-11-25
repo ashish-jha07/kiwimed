@@ -1,0 +1,232 @@
+<div class="con_box">
+  <div class="sterilization_box">
+
+    <form [formGroup]="setaddForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+        <div class="row mb-4">
+          <input type="hidden" formControlName="id" />
+          <div class="col-md-12">
+
+            <div class="card">
+              <div class="card-header"> Transport Vehicle Inventory</div>
+              <div class="card-body">
+
+
+                <div class="row mb-4" *ngIf="SetId>0">
+                  <div class="col-md-3 text-right"><label>Vehicle Id </label></div>
+                  <div class="col-md-3">
+                    <span>{{SetBarCode}}</span>
+                  </div>
+                  <div class="col-md-6">
+                    <!-- <div class="barcode_box"><img src="assets/images/bar-code_image.png" alt="" /></div>
+                <a href="#" class="btn_light">Print Barcode</a> -->
+                    <app-barcode *ngIf="SetBarCode!=null && SetBarCode!=''" [barcode]="SetBarCode"
+                      [specification]="temperature" [printername]="printername"></app-barcode>
+                  </div>
+                </div>
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Vehicle Type </label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="VehicleType"
+                      maxlength="30" />
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('VehicleType').touched &&  setaddForm.get('VehicleType').value==null">*
+                      Vehicle Type is Required</label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vehicle Model</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="VehicleModalNo"
+                      maxlength="30" />
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('VehicleModalNo').touched &&  setaddForm.get('VehicleModalNo').value==null">*
+                      Vehicle Model is Required</label>
+                  </div>
+                </div>
+
+
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right"><label>Vehicle Registration No.</label></div>
+                  <div class="col-md-3">
+                    <!-- <input type="text" placeholder="" formControlName="RegNumber"
+          (focus)="AssociationError=null" (focusout)="OnAssociationChange()" maxlength="30" />
+   <label for="" *ngIf="AssociationError" class="text-danger">{{AssociationError}}</label>
+  <label class="text-danger" *ngIf="instrumentForm.get('AssociationId').touched &&  instrumentForm.get('AssociationId').value==null">* Association id is Required</label> -->
+                    <input class="form-control" type="text" placeholder="" formControlName="RegNumber" maxlength="30" />
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('RegNumber').touched &&  setaddForm.get('RegNumber').value==null">*
+                      Registration No. is Required</label>
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vehicle Association ID</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="AssociationId"
+                      maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+                  </div>
+                </div>
+
+
+
+
+
+                <div class="row mb-4 ">
+                  <div class="col-md-3 text-right"><label>Vehicle Serial No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="SerialNo" maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vehicle Capacity</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group">
+                      <span class="input-group-addon">Grams</span>
+                      <input class="form-control" type="text" placeholder="" formControlName="VehicelCapacity"
+                        [numbersOnly]="99999999.99" maxlength="30" />
+                    </div>
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('SerialNo').touched &&  instrumentForm.get('SerialNo').value==null">* Serial Number is Required</label> -->
+                  </div>
+                </div>
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right">
+                    <app-take-picture-button></app-take-picture-button>
+                  </div>
+
+                  <div class="col-md-3"><img [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)" alt=""
+                      class="img-responsive" /> </div>
+                  <!-- <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span> -->
+                </div>
+
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+
+
+
+
+
+        <div *ngIf="SetId>0">
+          <app-inventory-file-uploader [typeid]="8" [entityid]="SetId"></app-inventory-file-uploader>
+        </div>
+
+
+        <div class="row mb-4">
+          <div class="col-sm-12">
+            <div class="card">
+              <div class="card-header"> Purchase Details </div>
+              <div class="card-body">
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Vendor Name</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Vendor" maxlength="30"
+                      [typeahead]="vandorList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" placeholder="" />
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Vendor Catalog No.</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Vendorcatlogno"
+                      maxlength="30" />
+                    <!-- <label class="text-danger" *ngIf="instrumentForm.get('Vendorcatlogno').touched &&  instrumentForm.get('Vendorcatlogno').value==null">*Vendor Catalog No. is Required</label>-->
+                  </div>
+                </div>
+
+
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Purchased By</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" maxlength="30" formControlName="Purchasedby"
+                      (change)="OnPurchasedByChange($event.target.value)" [(ngModel)]="purchaesdByUser"
+                      [typeahead]="UserList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" (typeaheadOnSelect)="onSelect($event)" placeholder="" />
+
+                  </div>
+                  <div class="col-md-3 text-right"><label>Purchased On</label></div>
+                  <div class="col-md-3">
+                    <input class="form-control" type="text" placeholder="" formControlName="Purchasedon" bsDatepicker
+                      #datePicker (onHidden)="onValueChange()" [bsConfig]="bsdatepickerConfig"
+                      [maxDate]="madPurchaseDate" #dp="bsDatepicker" autocomplete="off" bsDatepicker /><span
+                      class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                    <!-- <label class="text-danger" *ngIf="setaddForm.get('Purchasedon').touched &&  setaddForm.get('Purchasedon').value==null">*Purchasedon is Required</label>  -->
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-md-3 text-right"><label>Cost</label></div>
+                  <div class="col-md-3">
+                    <div class="input-group mb-2 mr-sm-2">
+                      <div class="input-group">
+                        <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+                        <input class="form-control" type="text" placeholder="" [numbersOnly]="99999999.99"
+                          formControlName="Cost" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                      </div>
+                    </div>
+                    <label class="text-danger"
+                      *ngIf="setaddForm.get('Cost').touched && setaddForm.get('Cost').hasError('pattern') && setaddForm.get('Cost').value!=null ||setaddForm.get('Cost').value==0 || setaddForm.get('Cost').value==0.00">
+                      *Please
+                      Enter Valid Cost
+                    </label>
+                    <label class="text-danger" *ngIf="setaddForm.get('Cost').hasError('maxLength')">
+                      *Maximum
+                      value of cost is 99999999.99
+                    </label>
+                  </div>
+
+                </div>
+
+
+                <div class="row mb-4 ">
+                  <div *ngIf="SetId>0" class="col-md-9">
+                    <div *ngIf="NewGPS">
+                      <button type="button" (click)="AddGPS()" class="page_btn">
+                        Add Vehicle GPS Details
+                      </button>
+                    </div>
+
+                    <div *ngIf="!NewGPS">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <td align="left">GPS ID</td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td> <a (click)="updateGPS(GpsData.id)">{{GpsData.barCode}}</a></td>
+                          </tr>
+                        </tbody>
+                      </table>
+
+                    </div>
+                  </div>
+                  <div class="col-md-3 text-right">
+                    <button type="button" routerLink="/private/VehicleList" class="page_btn">
+                      <i class="fa fa-times"></i> Cancel
+                    </button>
+                    <button class="page_btn" type="submit" (click)="Save()"><i class="fa fa-save"></i> Save</button>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+
+      </div>
+    </form>
+
+
+
+  </div>
+</div>

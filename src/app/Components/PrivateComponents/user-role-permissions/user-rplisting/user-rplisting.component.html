@@ -1,0 +1,79 @@
+<div class="con_box con_border">
+  <h3> Roles and Permissions </h3>
+</div>
+
+<div class="con_box p-0">
+  <div class="sterilization_box">
+    <div class="row">
+      <div class="col-sm-6 col-md-3 ">
+          <div class="page_form pb-0" >
+             
+              
+                <input class="form-control" type="text" maxlength="30" placeholder="Type name or scan barcode" [(ngModel)]="SearchString" (keydown.enter)="OnSearch()" (focusout)="OnSearch()"  contextId="R"/>
+                <button (click)="OnSearch()" type="submit"><i class="fa fa-search"></i></button>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-9 text-right">
+          <div class="page_form_btn pb-0 pt-0">
+            <button class="page_btn" (click)="ExportASXL()">Export as CSV</button>
+            <a routerLink="/private/user-rp-create" class="page_btn" routerLink="/private/user-roles-persmission" >Create New</a>
+          </div>
+        </div>
+       
+    </div>
+
+    <div class="sterilization_box_in p-0">
+     
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td style="width: 33%">
+                Role ID
+              </td>
+              <td style="width: 33%">
+                Role Name
+              </td>
+              <td style="width: 33%">
+                No. of Users
+              </td>
+            </tr>
+
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let user of userList">
+              <td><a style="cursor:pointer" (click)="UpdateRolePermission(user.id)">{{user.roleId}}</a></td>
+              <td>{{user.name}}</td>
+              <td>{{user.totalUsers}}</td>
+            </tr>
+
+          </tbody>
+          <tbody *ngIf="!userList ||userList?.length==0">
+            <tr>
+              <td colspan="3">
+                <p class="data-not-found"><b>No records found matching your search criteria.</b> </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6">
+          <app-pagination (goPage)="goToPage($event)"
+          (goNext)="onNext()"
+          (goPrev)="onPrev()"
+          [pagesToShow]="5"
+          [page]="pageNumber"
+          [perPage]="limit"
+          [count]="total"></app-pagination>
+        </div>
+      <div class="col-md-6">
+      <span style="width: 50%;float: right;">Total Number of Roles  : {{total}}</span>
+      </div>
+      </div>
+
+    </div>
+  </div>
+</div>

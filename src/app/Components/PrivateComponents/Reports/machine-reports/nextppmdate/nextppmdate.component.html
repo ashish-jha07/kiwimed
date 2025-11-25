@@ -1,0 +1,110 @@
+<div class="con_box con_border">
+  <h3>Machine Maintenance Report</h3>
+</div>
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="damaged_search">
+        <h4>Filters</h4>
+        <form [formGroup]="nextppmdateForm">
+          <div class="damaged_search">
+            <div class="sterilization_col">
+              <div class="module_form_label"><label>Select Criteria</label></div>
+              <div class="module_form_feild"><label><input type="radio" value="1" formControlName="ppmdate" />
+                  LastPPM Date</label> <label><input type="radio" value="2" formControlName="ppmdate" />NextPPM
+                  Date</label>
+              </div>
+              <!-- <div class="module_form_label"><label>Expiry</label></div> -->
+            </div>
+            <div class="row">
+              <div class="sterilization_col">
+                <div class="module_form_label"><label>From</label></div>
+                <div class="module_form_feild">
+                  <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" formControlName="from"
+                   #dp="bsDatepicker"
+                    autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                </div>
+              </div>
+              <div class="sterilization_col">
+                <div class="module_form_label"><label>To</label></div>
+                <div class="module_form_feild">
+                  <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null"
+                    formControlName="to"  #dp1="bsDatepicker" autocomplete="off"
+                    bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+                  <span class="text-danger" *ngIf="errormsg!=null ||errormsg!=' ' ">{{errormsg}}</span>
+                </div>
+              </div>
+            </div>
+            <div class="page_form_btn">
+              <button href="#" class="page_btn" type="submit"  (click)="Search()">Search</button>
+              <button class="page_btn" (click)="Back()">Back</button>
+              <app-file-export *ngIf="machinenextppmlist.length>0" [pdfUrl]="pdfUrl" filename="LastPPmReportReport"
+                [url]="downloadUrl"></app-file-export>
+            </div>
+            <div class="col-md-6" *ngIf="machineoperatorHeadlist!=null && machinenextppmlist.length>0">
+              <div>
+                <div class="sterilization_col"><label>Machine Barcode :</label></div>
+                <div class="sterilization_col"><span>{{machineoperatorHeadlist.machineBarcode}}</span></div>
+                <div class="sterilization_col"><label>Machine Name :</label></div>
+                <div class="sterilization_col"><span>{{machineoperatorHeadlist.machineName}}</span></div>
+                <div class="sterilization_col"><label>Machine Specification :</label></div>
+                <div class="sterilization_col"><span>{{machineoperatorHeadlist.machineSpecification}}</span></div>
+              </div>
+              <!-- <div class="page_form_btn" >
+                <button  class="page_btn" (click)="Back()">Back</button>
+              </div> -->
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="table-responsive">
+        <table class="table" *ngIf="machinenextppmlist.length>0" >
+          <thead>
+            <tr>
+              <td align="center">
+                S.No.
+              </td>
+              <td>
+                Date of Maintenance
+              </td>
+              <!-- <td>
+                  Machine Image
+                </td> -->
+              <td>
+                Next Schedule Date
+              </td>
+              <!-- <td>
+                  Machine Name
+                </td> -->
+              <td>
+                Maintenance By
+              </td>
+              <td>
+                Maintenance Note
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let machine of machinenextppmlist let i=index">
+              <ng-container *ngIf="machine.id !== 13">
+                <td style="text-align: center">{{i+1}}</td>
+                <td style="text-align: center">
+                  {{machine.lastPpmdate | date: homeService.SystemDateFormats.longDateFormatClient }}</td>
+                <!-- <td ><img width="100%" [src]="machine.barCodeUrl" alt=""></td> -->
+                <td>{{machine.nextPpmdate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <!-- <td>{{machine.machineName}}</td> -->
+                <td>{{machine.maintenanceby}}</td>
+                <td>{{machine.ppmnotes}}</td>
+              </ng-container>
+            </tr>
+          </tbody>
+         
+ 
+        </table>
+        <span  colspan="12"  *ngIf="machinenextppmlist.length==0" class="text-danger text-center" >
+            <b>No Record Found</b>
+          </span>
+      </div>
+    </div>
+  </div>
+</div>

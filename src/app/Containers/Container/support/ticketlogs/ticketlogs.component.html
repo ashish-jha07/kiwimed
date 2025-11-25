@@ -1,0 +1,29 @@
+<div class="con_box con_border mb-0">
+  <h3>Ticket History - {{ticketData.title}}</h3>
+</div>
+
+<div class="con_box">
+  <ng-container *ngFor="let history of ticketsHistory; let i=index">
+    <div class="card">
+      <div class="card-body">
+        <div class="row card-head">
+          <h5 class="col-sm-6">{{history.postedBy==1?'Support Team':'Requestor'}}</h5>
+          <h5 class="col-sm-6 text-right card-subtitle mt-0 text-muted">{{history.createdOn | date:'dd-MM-yyyy hh:mm:ss aa'}}</h5>
+        </div>
+        <hr />
+        <div class="card-head">
+          <p class="card-text"> {{history.description}}</p>
+          <div *ngIf="history.attachmentsArr.length>0">
+            <strong>Attachments</strong>
+            <ng-container *ngFor="let item of history.attachmentsArr; let i=index">
+              <p>
+                <a (click)="downloadAttachment(item)" class="abutton">{{item.split('---')[1]}}</a>
+              </p>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+  <a class="btn btn-danger" [routerLink]="['/private/ticketlist']">Go Back</a>
+</div>

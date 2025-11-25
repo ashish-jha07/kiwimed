@@ -1,0 +1,137 @@
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <!--<div class="con_box_scan">
+    <div class="scan_box">
+      <h4>Receive Loaner Items </h4>
+    </div>
+  </div>-->
+  <form [formGroup]="setaddForm" focusOnFirstInvalidControl>
+    <div class="sterilization_box_in">
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Case ID</label></div>
+        <div class="module_form_feild">
+
+          <input maxlength="30" type="text" formControlName="caseId" (change)="CaseIDValue()" />
+
+        </div>
+      </div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Case Procedure Name</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="CaseProcedureName" />
+          <label class="text-danger" *ngIf="setaddForm.get('CaseProcedureName').touched &&  setaddForm.get('CaseProcedureName').value==null">* Case Procedure Name is Required</label>
+        </div>
+
+      </div>
+      <div class="clear-div"></div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Case Date/Time </label></div>
+        <div class="module_form_feild">
+          <input type="text" placeholder="" formControlName="CaseTime" bsDatepicker
+                 #datePicker (onHidden)="onValueChange()" [bsConfig]="bsdatepickerConfig"
+                 [maxDate]="madPurchaseDate" #dp="bsDatepicker" autocomplete="off"
+                 bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+          <label class="text-danger" *ngIf="setaddForm.get('CaseTime').touched &&  setaddForm.get('CaseTime').value==null">* Case Time is Required</label>
+        </div>
+      </div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Case Location</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="caseLocation" />
+        </div>
+      </div>
+      <div class="clear-div"></div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Surgeon</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="Surgeon" />
+        </div>
+      </div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Operating Room</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="ORroom" />
+        </div>
+      </div>
+      <div class="clear-div"></div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Vendor Representative<br /> Name</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="VendorName" />
+          <label class="text-danger" *ngIf="setaddForm.get('VendorName').touched &&  setaddForm.get('VendorName').value==null">* Vendor Name is Required</label>
+        </div>
+      </div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Vendor Representative<br /> Email ID</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="VendorEmailID" />
+        </div>
+      </div>
+      <div class="clear-div"></div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Vendor Contact Number</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="VendorNumber" />
+        </div>
+      </div>
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Vendor Company</label></div>
+        <div class="module_form_feild">
+          <input maxlength="30" type="text" formControlName="VendorCompany" />
+        </div>
+      </div>
+      <div class="clear-div"></div>
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="col_full">
+            <div class="module_form_label"><label>Notes</label></div>
+            <div class="module_form_feild">
+              <textarea formControlName="Notes" class="form-control"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-5">
+          <div class="sterilization_col col_full">
+            <div class="add_instr_image">
+              <div class="uploaded_image">
+                <img [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)" alt="" />
+                <div>
+                  <div class="uploaded_image_in">
+                    <img [src]="imgurl" alt="" />
+                    <span class="del_image" (click)="Reset()">X</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ppm_upload">
+                <app-take-picture-button></app-take-picture-button>
+              </div>
+              <!-- <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span> -->
+
+              <!-- <p *ngIf="ImageName!=null && ImageName!=''" class="user_icon_change"><input file (focus)="errmsg=null" (click)="Reset()"
+              /><a>Remove Picture</a></p> -->
+
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-1"></div>
+      </div>
+      <div class="clear-div"></div>
+      <div class="sterilization_col col_full">
+        <app-ReceiveLoaner-file-uploader [typeid]="9" [entityid]="SetId"></app-ReceiveLoaner-file-uploader>
+      </div>
+      <div class="clear-div"></div>
+      <hr />
+      <div>
+        <div class="sterilization_box_btn">
+          <button class="btn modal_btn" (click)="SaveData()">Save</button>
+          <button class="btn modal_btn" (click)="ClearData()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+
+
+
+

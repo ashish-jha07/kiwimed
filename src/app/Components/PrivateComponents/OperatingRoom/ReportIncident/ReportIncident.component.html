@@ -1,0 +1,481 @@
+<!-- <app-navbar></app-navbar> -->
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <h3 class="col-md-6 text-left">Report Incident</h3>
+    <div class="pull-right col-md-6 text-right">
+      <b> {{locationName}}</b>
+    </div>
+  </div>
+</div>
+<!--<div class="con_box">
+ 
+  <div class="sterilization_box">
+
+    <div [formGroup]="SterilizationForm">
+      <div class="module_form_feild radiolbl" style="margin-left:10px">
+        <label>
+          <input type="radio" name="incidentType" value="1" [(ngModel)]="incidentType" (change)="selected('M')" />
+          Missing Instrument In Set
+        </label>
+        <div class="clearfix"></div>
+        <label class="space_radio mb-2">
+          <input type="radio" name="incidentType" value="2" [(ngModel)]="incidentType" (change)="selected('D')" />
+          Damaged Inst. In Set/Received Supplementary Inst.
+        </label>
+        <div class="clearfix"></div>
+        <label class="space_radio mb-2">
+          <input type="radio" name="incidentType" value="3" [(ngModel)]="incidentType" (change)="selected('S')" />
+          Soiled Inst. In Set/Received Supplementary Inst.
+        </label>
+        <div class="clearfix"></div>
+        <label class="space_radio mb-2">
+          <input type="radio" name="incidentType" value="4" [(ngModel)]="incidentType" (change)="selected('W')" />
+          Wet Packs
+        </label>
+        <div class="clearfix"></div>
+        <label class="space_radio">
+          <input type="radio" name="incidentType" value="5" [(ngModel)]="incidentType" (change)="selected('O')" />
+          Other
+        </label>
+      </div>
+
+      <div>
+
+
+        <div *ngIf="showMissing">
+          <div>
+            <label>Scan Item/Set</label>
+            <input type="text" id="txtScanItem" formControlName="Quantity" [(ngModel)]="BarCode" (change)="GetItemDetails($event.target.value)" />
+          </div>
+          <div class="sterilization_box_in">
+
+            <div class="sterilization_col">
+              <div class="module_form_label">
+                <label>Scan Available Item</label>
+              </div>
+              <div class="module_form_feild">
+                <input maxlength="30" type="text" #availableBarcodeInput (keypress)="keyDownAvailableFunction($event)"
+                       (input)="OnAllAvailabeBarCodeScan($event)" (focusout)="OnAvailabeChange($event)" />
+
+              </div>
+            </div>
+
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>S. No.</td>
+                    <td>Item ID</td>
+                    <td>Item Name</td>
+                    <td>Total</td>
+                    <td>Missing</td>
+
+                    <td>Available</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ng-container formArrayName="CountSheet" *ngFor="let countsheet of CountSheetList; let i= index">
+                    <tr [formGroupName]="i">
+                      <td>{{i+1}}</td>
+                      <td>{{countsheet.barCode}}</td>
+                      <td>{{countsheet.name}}</td>
+                      <td>{{countsheet.quantity}}</td>
+                      <td>
+                        <input type="number" formControlName="Missing" [numbersOnly]
+                               [attr.disabled]="countsheet.inventoryTypeId==1?true:null"
+                               (change)="OnMissingChanged($event.target.value, countsheet,i)" min="0"
+                               [max]="countsheet.quantity - this.SterilizationForm.value.CountSheet[i].Damaged" />
+                      </td>
+
+                      <td>
+                        {{countsheet.quantity - (this.SterilizationForm.value.CountSheet[i].Missing + this.SterilizationForm.value.CountSheet[i].Damaged)}}
+                      </td>
+                    </tr>
+                    <tr [formGroupName]="i">
+                      <td colspan="7">
+                        <div class="ster_in" *ngIf="countsheet.inventoryTypeId==1">
+                          <div class="sterilization_col">
+                            <div class="module_form_label"><label>Available Items</label></div>
+                         
+                          </div>
+                          <table class="table countsheet">
+                            <tbody formArrayName="AvailableItems">
+                              <tr *ngFor="let availablecontrols of SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls; let j= index">
+                                <ng-container class="ster_row" [formGroupName]="j">
+                                  <td>
+                                    {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCode').value}}
+                                  </td>
+                                  <td>
+                                    <span class="wrong_verified"
+                                          *ngIf="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessageCode').value==2">
+                                      <i class="fa fa-times"></i>
+                                      {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessage').value}}
+                                    </span>
+
+                                    <span class="items_verified"
+                                          *ngIf="SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessageCode').value==1">
+                                      <i class="fa fa-check"></i>
+                                     
+                                      {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('AvailableItemsBarCodeMessage').value}}
+                                    </span>
+                                  </td>
+
+                                  <td>
+                                    <label class="items_verified"
+                                           *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessageCode').value=='1' && SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!='' &&
+                          SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!=null )">
+                                      {{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value}}
+                                    </label>
+                                    <label class="wrong_verified"
+                                           *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessageCode').value=='2' && SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!='' &&
+                          SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('AvailableItems').controls[j].get('SupplementryItemsBarCodeMessage').value}}</label>
+
+                                  </td>
+                                </ng-container>
+                              </tr>
+                            </tbody>
+                          </table>
+                          <div class="sterilization_col">
+                           
+                          </div>
+                          <table class="table countsheet">
+                            <tbody formArrayName="DamagedItems">
+                              <tr *ngFor="let damagedcontrols of SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls; let k= index">
+                                <ng-container class="ster_row" [formGroupName]="k">
+                                  <td>
+                                    {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCode').value}}
+                                  </td>
+                                  <td>
+                                    <span class="wrong_verified"
+                                          *ngIf="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessageCode').value==2">
+                                      <i class="fa fa-times"></i>
+                                      {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessage').value}}
+                                    </span>
+
+                                    <span class="items_verified"
+                                          *ngIf="SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessageCode').value==1">
+                                      <i class="fa fa-check"></i>
+                                      {{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('DamagedItemsBarCodeMessage').value}}
+                                    </span>
+                                  </td>
+
+                                  <td>
+                                    <label class="items_verified"
+                                           *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessageCode').value==1 && SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!='' &&
+                              SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value}}</label>
+                                    <label class="wrong_verified"
+                                           *ngIf="(SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessageCode').value==2 &&  SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!='' &&
+                              SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value!=null )">{{SterilizationForm.get('CountSheet').controls[i].get('DamagedItems').controls[k].get('SupplementryItemsBarCodeMessage').value}}</label>
+
+                                  </td>
+                                </ng-container>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </div>
+
+                      </td>
+                    </tr>
+                  </ng-container>
+                </tbody>
+              </table>
+            </div>
+
+            <div>
+              <button class="page_btn" type="button" (click)="SaveMissingIncident()"> Save Missing Report </button>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div *ngIf="showDamage">
+
+        
+          <div class="sterilization_box_in">
+
+            <div class="module_form_feild radiolbl" style="margin-left:10px">
+              <div>
+                <label class="space_radio">
+                  <input type="radio" name="DamageLocation" value="1" [(ngModel)]="DamageLocation" (change)="damageLocation('CSSD')" />
+                  Broken In CSSD
+                </label>
+                <label class="space_radio">
+                  <input type="radio" name="DamageLocation" value="1" [(ngModel)]="DamageLocation" (change)="damageLocation('OT')" />
+                  Broken In OT
+                </label>
+              </div>
+              <div class="module_form_label">
+                <label>Scan Damage Item</label>
+              </div>
+              <div class="module_form_feild">
+                <input maxlength="30" type="text" (keypress)="keyDownDamagedFunction($event)"
+                       (input)="OnAllDamagedBarCode($event)" (focusout)="OnDamageChanged($event)" />
+
+              </div>
+            </div>
+
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>Sr. No.</td>
+                    <td>Item ID</td>
+                    <td>Item Name</td>
+                    <td>Location</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let DamageItem of DamageItemList let i= index">
+                    <td>
+                      {{i+1}}
+                    </td>
+                    <td>
+                      {{DamageItem.barcode}}
+                    </td>
+                    <td>
+                      {{DamageItem.name}}
+                    </td>
+                    <td>
+                      {{DamageItem.location}}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+
+            <div>
+              <button class="page_btn" type="button" (click)="SaveIncident()"> Save Damage Item </button>
+            </div>
+
+
+          </div>
+
+        </div>
+
+      
+        <div *ngIf="showSolied">
+          <div class="sterilization_box_in">
+
+            <div>
+              <div>
+                <div class="module_form_label">
+                  <label>Scan Item</label>
+                </div>
+                <div class="module_form_feild">
+                  <input maxlength="30" type="text" [(ngModel)]="SoiledItemId" [ngModelOptions]="{standalone: true}" />
+
+                </div>
+              </div>
+              <div>
+                <div class="module_form_label">
+                  <label>Incident Description</label>
+                </div>
+                <div class="module_form_feild">
+                  <textarea placeholder="Incident Description" maxlength="4000"
+                            [(ngModel)]="txtSoiledNote" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+              </div>
+              <div>
+                <button class="page_btn" type="button" (click)="AddNote()"> Add Item </button>
+              </div>
+            </div>
+
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>Sr. No.</td>
+                    <td>Item ID</td>
+                    <td>Item Name</td>
+                    <td>Incident Description</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let solieditem of SoiledItemList let i= index">
+                    <td>
+                      {{i+1}}
+                    </td>
+                    <td>
+                      {{solieditem.barcode}}
+                    </td>
+                    <td>
+                      {{solieditem.name}}
+                    </td>
+                    <td>
+                      {{solieditem.Note}}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+
+            <div>
+              <button class="page_btn" type="button" (click)="SaveIncident()"> Save Incident </button>
+            </div>
+
+          </div>
+        </div>
+
+        
+        <div *ngIf="showWetPacks">
+          <div class="sterilization_box_in">
+
+            <div>
+              <div>
+                <div class="module_form_label">
+                  <label>Scan Item</label>
+                </div>
+                <div class="module_form_feild">
+                  <input maxlength="30" type="text" [(ngModel)]="WetPacksItemId" [ngModelOptions]="{standalone: true}" />
+
+                </div>
+              </div>
+              <div>
+                <div class="module_form_label">
+                  <label>Incident Description</label>
+                </div>
+                <div class="module_form_feild">
+                  <textarea placeholder="Incident Description" maxlength="4000"
+                            [(ngModel)]="WetPacksNote" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+              </div>
+              <div>
+                <button class="page_btn" type="button" (click)="AddNoteWetPacks()"> Add Item </button>
+              </div>
+            </div>
+
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>Sr. No.</td>
+                    <td>Item ID</td>
+                    <td>Item Name</td>
+                    <td>Incident Description</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let wetpackitem of WetPackList let i= index">
+                    <td>
+                      {{i+1}}
+                    </td>
+                    <td>
+                      {{wetpackitem.barcode}}
+                    </td>
+                    <td>
+                      {{wetpackitem.name}}
+                    </td>
+                    <td>
+                      {{wetpackitem.Note}}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+
+            <div>
+              <button class="page_btn" type="button" (click)="SaveIncident()"> Save Wet Pack Incident </button>
+            </div>
+
+          </div>
+        </div>
+
+       
+        <div *ngIf="showOthers">
+          <div class="sterilization_box_in">
+
+            <div>
+              <div>
+                <div class="module_form_label">
+                  <label>Scan Item</label>
+                </div>
+                <div class="module_form_feild">
+                  <input maxlength="30" type="text" [(ngModel)]="OtherItemId" [ngModelOptions]="{standalone: true}" />
+
+                </div>
+              </div>
+              <div>
+                <div class="module_form_label">
+                  <label>Incident Type</label>
+                </div>
+                <div class="module_form_feild">
+                  <input maxlength="30" type="text" [(ngModel)]="IncidentsType" [ngModelOptions]="{standalone: true}" />
+                </div>
+              </div>
+              <div>
+                <div class="module_form_label">
+                  <label>Incident Description</label>
+                </div>
+                <div class="module_form_feild">
+                  <textarea placeholder="Incident Description" maxlength="4000"
+                            [(ngModel)]="OtherNote" [ngModelOptions]="{standalone: true}"></textarea>
+                </div>
+              </div>
+              <div>
+                <button class="page_btn" type="button" (click)="AddNoteOthers()"> Add Item </button>
+              </div>
+            </div>
+
+
+            <div class="table-responsive">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <td>Sr. No.</td>
+                    <td>Item ID</td>
+                    <td>Item Name</td>
+                    <td>Incident Description</td>
+                    <td>Incident Type</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let otheritem of OtherItemList let i= index">
+                    <td>
+                      {{i+1}}
+                    </td>
+                    <td>
+                      {{otheritem.barcode}}
+                    </td>
+                    <td>
+                      {{otheritem.name}}
+                    </td>
+                    <td>
+                      {{otheritem.Note}}
+                    </td>
+                    <td>
+                      {{otheritem.Incident}}
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+
+            <div>
+              <button class="page_btn" type="button" (click)="SaveIncident()"> Create Incident </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>-->
+
+<div>
+  <app-incidents-list [listType]="3"></app-incidents-list>
+</div>

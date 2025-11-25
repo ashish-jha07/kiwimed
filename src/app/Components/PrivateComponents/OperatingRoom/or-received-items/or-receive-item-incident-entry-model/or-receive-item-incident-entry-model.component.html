@@ -1,0 +1,83 @@
+<form [formGroup]="incidentForm">
+
+  <div class="modal-content">
+    <div class="modal-header">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <h4 class="modal-title">{{header}}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="sterilization_col col_full col-sm-12">
+          <div class="module_form_label">
+            <label>Incident Title</label>
+          </div>
+          <div class="module_form_feild">
+            <select formControlName="TypeId">
+              <option value="">Select</option>
+              <option *ngFor="let type of incidentTypesList" value="{{type.id}}">{{type.name}}</option>
+            </select>
+            <div class="text-danger" *ngIf="incidentForm.get('TypeId').hasError('required') && incidentForm.controls.TypeId.touched">
+              *Incident Title Is Required
+            </div>
+          </div>
+        </div>
+
+        <div class="sterilization_col col_full col-sm-12">
+          <div class="module_form_label">
+            <label>Description</label>
+          </div>
+          <div class="module_form_feild">
+            <textarea formControlName="Description"></textarea>
+            <div class="text-danger" *ngIf="incidentForm.get('Description').hasError('required') && incidentForm.controls.Description.touched">
+              *Description Is Required
+            </div>
+          </div>
+        </div>
+
+        <div class="sterilization_col col_full col-sm-12">
+          <div class="module_form_label">
+            <label>Item Id</label>
+          </div>
+          <div class="module_form_feild">
+            <input type="text" #barcodeInput  placeholder="" disabled="disabled"
+                   maxlength="30" formControlName="ItemId" />
+            <label class="text-danger" *ngIf="barcodeerror!=null || barcodeerror!=''">* {{barcodeerror}}</label>
+          </div>
+        </div>
+
+        <div class="sterilization_col col_full col-sm-12">
+          <div class="module_form_label">
+            <label>Item Name</label>
+          </div>
+          <div class="module_form_feild">
+            <label>{{itemName}}</label>
+          </div>
+        </div>
+
+        <div class="sterilization_col col_full col-sm-12">
+          <div class="module_form_label">
+            <label>Incident Location</label>
+          </div>
+          <div class="module_form_feild">
+            <select formControlName="LocationId" *ngIf="incidentFor!=3">
+              <option value="">Select</option>
+              <option *ngFor="let type of locationsList" value="{{type.id}}">{{type.name}}</option>
+            </select>
+            <div class="text-danger" *ngIf="incidentForm.get('LocationId').hasError('required') && incidentForm.controls.LocationId.touched">
+              *Location Is Required
+            </div>
+            <div *ngIf="incidentFor==3">
+              <span>{{locationTypeName}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">cancel</button>
+      <button class="btn modal_btn" (click)="save()">Save</button>
+    </div>
+  </div>
+</form>

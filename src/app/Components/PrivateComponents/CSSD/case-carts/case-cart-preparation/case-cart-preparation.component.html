@@ -1,0 +1,293 @@
+<div class="con_box con_border mb-0">
+  <div class="row">
+    <div class="col-sm-6 text-left">
+      <h3>Case Cart Preparation</h3>
+    </div>
+    <div class="col-sm-3 text-left">
+      Prority : <strong><span *ngIf="caseCartDetails.cart_Priority!=0" style="color:#ff7043">High</span> <span
+          *ngIf="caseCartDetails.cart_Priority==0">Normal</span></strong>
+    </div>
+    <div class="col-sm-3 text-right">
+      Case Id : <strong>{{caseCartDetails.caseId}}</strong>
+    </div>
+  </div>
+</div>
+
+<div class="sterilization_box_in p-0">
+  <div class="sterilization_box">
+    <div class="sterilization_box_in">
+      <div class="row">
+        <div class="col-sm-4 text-left">
+          Doctor Name : <strong>{{caseCartDetails.doctor}}</strong>
+        </div>
+        <div class="col-sm-4 text-center">
+          Operating Room : <strong>{{caseCartDetails.operatingRoom}}</strong>
+        </div>
+        <div class="col-sm-4 text-right">
+          Case Date/Time :
+          <strong>{{caseCartDetails.surgery_Date | date:homeService.SystemDateFormats.longDateFormatClient}}</strong>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <td>
+                Item Id
+              </td>
+              <td>
+                Item Name
+              </td>
+              <td>
+                Quantity
+              </td>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of caseCartRequestedItems; let i=index"
+              [ngStyle]="{'backgroundColor':  item.itemStatus==1?'#a5d6a7':item.itemStatus==2?'#ff7043':'transparent' }">
+              <td *ngIf="item.itemTypeId != 1">
+                {{item.itemId }}
+              </td>
+              <td *ngIf="item.itemTypeId == 1">
+                <a class="a-link" (click)="showSetDetails(item.id)"> {{item.itemId }}</a>
+              </td>
+              <td>{{item.itemName }}</td>
+              <td>{{item.requestedQuantity }}</td>
+            </tr>
+          </tbody>
+          <tbody *ngIf="caseCartRequestedItems.length==0">
+            <tr>
+              <td colspan="6">
+                <p class="data-not-found"><b>No Record Found</b> </p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="scan_box">
+        <div class="sterilization_col col_full">
+          <div class="module_form_label">
+            <label>{{scanTitle}}</label>
+          </div>
+          <div class="module_form_feild">
+            <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null"
+              placeholder="{{scanTitle}}" maxlength="30" [(ngModel)]="barcode" />
+            <!-- <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label> -->
+          </div>
+        </div>
+      </div>
+      <div class="sterilization_box_in p-0" *ngIf="currentCart">
+        <div class="row">
+          <div class="col-sm-6 text-left">
+            Cart Id : <strong>{{currentCart.barCode}}</strong>
+          </div>
+          <div class="col-sm-6 text-right">
+            Cart Name : <strong>{{currentCart.name}}</strong>
+          </div>
+        </div>
+        <div class="table-responsive mb-0">
+          <table class="table">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Quantity</td>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container *ngFor="let item of currentCart.items; let i=index">
+                <tr
+                  [ngStyle]="{'backgroundColor': item.cart_Priority == 0? 'transparent':(item.cart_Priority>0)? '#e57373':'transparent' }">
+                  <ng-container>
+                    <td *ngIf="item.itemTypeId == 1">
+                      <a (click)="showSetDetails(item.id)">{{item.itemId }}</a>
+                    </td>
+                    <td *ngIf="item.itemTypeId == 2"> <a (click)="showDetails(item)">{{item.itemId }}</a></td>
+                    <td *ngIf="item.itemTypeId == 3">{{item.itemId }}</td>
+                    <td>{{item.itemName}}</td>
+                    <td width="200px"><input type="text" class="form-control p-1 m-0" [numbersOnly]
+                        [(ngModel)]="item.quantity" (blur)="onQuantityChange(item)" [readonly]="item.itemTypeId!=3"
+                        maxlength="3" /> </td>
+
+                  </ng-container>
+                </tr>
+                <tr *ngIf="item.showcartDetails == true">
+                  <td colspan="11">
+                    <div class="table-responsive fixed-table">
+                      <table class="table">
+                        <thead>
+                          <tr>
+                            <td>
+                              Item Id
+                            </td>
+                            <td>
+                              Label Id
+                            </td>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr *ngFor="let itemlist of item.childItems; let i=index">
+                            <td>
+                              {{itemlist.ItemId }}
+                            </td>
+                            <td>{{itemlist.LabelCode }}</td>
+                          </tr>
+                        </tbody>
+                        <tbody *ngIf="item.childItems.length==0">
+                          <tr>
+                            <td colspan="6">
+                              <p class="data-not-found"><b>No Record Found</b> </p>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+            <tbody *ngIf="currentCart.items.length==0">
+              <tr>
+                <td colspan="10">
+                  <p class="data-not-found"><b>No Record Found</b> </p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="scan_box">
+          <div class="sterilization_col col_full">
+            <div class="module_form_label">
+              <label>Comment</label>
+            </div>
+            <div class="module_form_feild m-0">
+              <textarea type="text" placeholder="Comment" style="height: 55px;" [(ngModel)]="comment"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3 col-md-4 mt-3 offset-md-8 text-right">
+            <button href="#" class="page_btn" type="submit" (click)="onSaveClick(1)">Save</button>
+            <button type="button" (click)="onSaveClick(2)" class="page_btn">Print</button>
+            <button printSectionId="print-section" [useExistingCss]="true" class="page_btn" ngxPrint
+              style="display:none;" #printButton>Print</button>
+            <button type="button" (click)="onCancelClick()" class="page_btn">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-------------Add A printing Section----------->
+<div id="print-section" class="custom-print" style="display:none;">
+  <div class="container">
+    <div class="row">
+      <div class="col-12 col-md-12 text-center">
+        <h3>Case Cart Preparation Details</h3>
+        <hr />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6 col-6">
+        Case Id : <strong>{{caseCartDetails.caseId}}</strong>
+      </div>
+      <div class="col-sm-6 col-6">
+        <!--Operating Room : <strong>{{caseCartDetails.operatingRoom}}</strong>-->
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-sm-6 col-6">
+        Doctor Name : <strong>{{caseCartDetails.doctor}}</strong>
+      </div>
+      <div class="col-sm-6 col-6">
+        Operating Room : <strong>{{caseCartDetails.operatingRoom}}</strong>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6 col-6">
+        Case Date/Time :
+        <strong>{{caseCartDetails.surgery_Date | date:homeService.SystemDateFormats.longDateFormatClient}}</strong>
+      </div>
+      <div class="col-sm-6 col-6">
+        Priority : <strong>
+          <span *ngIf="caseCartDetails.cart_Priority!=0" style="color:#ff7043">High</span> <span *ngIf="caseCartDetails.cart_Priority==0">Normal</span>
+        </strong>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-6 col-6">
+        Packed On :
+        <strong>{{packedon | date:homeService.SystemDateFormats.longDateFormatClient}}</strong>
+      </div>
+      <div class="col-sm-6 col-6">
+        Packed By : <strong>{{name}}</strong>
+      </div>
+    </div>
+    <div class="card mt-4">
+      <div class="card-header"> Case Preparation Details </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-md-12">
+            <table class="table">
+              <thead>
+                <tr>
+                  <td>
+                    S.No
+                  </td>
+                  <td>
+                    Item Id
+                  </td>
+                  <td>
+                    Item Name
+                  </td>
+                  <td>
+                    Requested Quantity
+                  </td>
+                  <td>
+                    Assembled Quantity
+                  </td>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of caseCartRequestedItems; let i=index">
+                  <td>{{i+1}}</td>
+                  <td>{{item.itemId }}</td>
+                  <td>{{item.itemName }}</td>
+                  <td>{{item.requestedQuantity }}</td>
+                  <td>{{item.quantity }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-12">
+        Comment : {{comment}}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="quantityConfirmation">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Confirmation</h3>
+      </div>
+      <div class="modal-body">
+        <P><strong>{{quantityDiff}}</strong> items are remaning into this cart. Do you want to still proceed ?</P>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="Save(savetype)">Yes</button>
+          <button class="page_btn" type="button" data-dismiss="modal">No</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>

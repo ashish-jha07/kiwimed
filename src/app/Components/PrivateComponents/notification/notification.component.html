@@ -1,0 +1,74 @@
+<div class="con_box con_border mb-0">
+  <h3>Notifications</h3>
+</div>
+
+<div class="con_box">
+    <div class="sterilization_box box_lg">
+        <div class="sterilization_box_in p-0">
+            <div class="table-responsive fixed-table">
+              <table class="table" >
+                  <thead>
+                        <tr>
+                            <td class="bar-col-5">
+                             Sr. No
+                          </td>
+                          <td>
+                            Title
+                          </td>
+                          <td >
+                            Description
+                          </td>
+                          <td class="bar-col-4">
+                            Notification On
+                          </td>
+                          <td class="bar-col-5" >
+                             Status
+                          </td>
+                      
+                          <td class="bar-col-4">
+                             Read By
+                          </td>
+                      
+                          <td class="bar-col-4">
+                             Read On
+                          </td>
+                      
+                        </tr>
+                        
+                    </thead>
+
+                    <tbody>
+                      <tr *ngFor="let Notification of notification.NotificationList ; let i=index">
+                          <td class="bar-col-5" >{{i+1}}</td>
+                            <td><a (click)="OpenNotificationPopUp(Notification)">{{Notification.title}}</a></td>
+                            <td >{{Notification.description}}</td>
+                            <td class="bar-col-4">{{Notification.notificationDate | date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                            <td class="bar-col-5"><a (click)="MarkAsRead(Notification)"><span [ngClass]="Notification.isRead ?'fa fa-envelope-open-o': 'fa fa-envelope-o'"></span></a></td>
+                            <td class="bar-col-4">{{Notification.readBy}}</td>
+                            <td class="bar-col-4">{{Notification.readOn| date:homeService.SystemDateFormats.clientShortDateFormat}}</td>
+                            
+                        </tr>
+                      
+                    </tbody>
+                   
+                </table>
+            </div>
+<!-- 
+
+
+            <app-pagination
+                  (goPage)="goToPage($event)"
+                  (goNext)="onNext()"
+                  (goPrev)="onPrev()"
+                  [pagesToShow]="5"
+                  [page]="pageNo"
+                  [perPage]="limit"
+                  [count]="total"></app-pagination> -->
+
+
+        </div>
+        
+        
+        
+    </div>
+</div>

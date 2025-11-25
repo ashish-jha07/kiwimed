@@ -1,0 +1,87 @@
+<div class="modal-content">
+  <div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="Cancel()"><span
+        aria-hidden="true">&times;</span></button>
+    <h4 class="modal-title">Remove Instrument</h4>
+  </div>
+
+
+
+  <div class="modal-body">
+    <div *ngIf="InvatorytypeId==1">
+      <!-- <div class="col-sm-12 ">
+    <div class="sterilization_col" align="left">
+      <div class="module_form_label"><label>Search</label></div>
+      <div class="module_form_feild">
+        <input type="text" placeholder="" maxlength="30" [(ngModel)]="search" (ngModelChange)="onTextChanged()" />
+      </div>
+    </div>
+  </div>
+    <div *ngFor="let item of IndivisualRemoveList let i=index" class="scrolled_body">
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>S.No. {{i+1}}</label></div>
+        <div class="module_form_feild"><span>{{item.barCode}}</span></div>
+      </div>
+
+
+
+      <div class="sterilization_col"><a (click)="IndivisualRemove(item.id,item.barCode)"><i
+            class="fa fa-trash text-danger" style="font-size:25px;"></i></a></div>
+    </div> -->
+    <div class="sterilization_col" align="left">
+        <div class="module_form_label"><label>Search</label></div>
+        <div class="module_form_feild">
+          <input type="text" placeholder="" maxlength="30" [(ngModel)]="search" (change)="onTextChanged()" />
+        </div>
+      </div>
+      <div class="table-responsive scrolled_body">
+        <table class="table">
+          <thead>
+            <tr>
+
+              <td  width="280px" align="center">S.No.</td>
+              <td width="280px">Barcode</td>
+             <td  width="132px"></td>
+
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of IndivisualRemoveList let i=index">
+              
+              <td  width="280px" align="center">{{i+1}}</td>
+              <td width="280px">{{item.barCode}}</td>
+             <td width="137px"><a (click)="IndivisualRemove(item.id,item.barCode)"><i
+              class="fa fa-trash text-danger" style="font-size:25px;"></i></a></td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+    <div *ngIf="InvatorytypeId==2" [formGroup]="ItemRemoveForm">
+
+      <div class="sterilization_col">
+        <div class="module_form_label"><label>Quantity</label></div>
+        <div class="module_form_feild">
+          <input type="text" placeholder="" maxlength="30" [numbersOnly]="quantity" formControlName="quantity" [(ngModel)]="Quantity" onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
+          <label class="text-danger" *ngIf="errormsg!=null && errormsg!=''">{{errormsg}}</label>
+          <label class="text-danger" *ngIf="ItemRemoveForm.get('quantity').hasError('maxLength')">* Maximum value of quantity is {{quantity}}</label>
+          <label class="text-danger"
+          *ngIf="ItemRemoveForm.get('quantity').value!=null &&  ItemRemoveForm.get('quantity').value!='' && ItemRemoveForm.get('quantity').value==0">
+     *
+     Quantity cannot be zero
+   </label>
+        </div>
+
+      </div>
+      <div class="sterilization_col"><a (click)="StockRemove(StockBarCode)"><i class="fa fa-trash text-danger"
+            style="font-size:25px;"></i></a></div>
+
+    </div>
+    <!-- <button  routerLink="/private/instrumentedit" (click)="Cancel()" type="button"  class="btn modal_btn" data-dismiss="modal">cancel</button>
+        <button class="page_btn" (click)="Save()">Save</button> -->
+  </div>
+</div>

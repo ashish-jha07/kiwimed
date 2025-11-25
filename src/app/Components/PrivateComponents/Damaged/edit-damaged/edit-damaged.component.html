@@ -1,0 +1,508 @@
+<form [formGroup]="damagedInstrumentForm" focusOnFirstInvalidControl>
+  <div class="con_box" *ngIf="damagedEditData">
+    <div class="sterilization_box box_lg">
+
+      <div class="sterilization_box_in">
+        <div class="row mb-3">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header"> Damage Details</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-8 col-md-9 edit_repair">
+
+
+
+                    <div class="row">
+                      <div class="col-lg-7">
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Damaged Id</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.damageCode}}</span>
+                          </div>
+                        </div>
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Item Name</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{(damagedEditData && damagedEditData.itemName) ? damagedEditData.itemName : 'N/A
+                              '}}</span>
+                          </div>
+                        </div>
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Status </label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.statusName}}</span>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <div class="col-lg-5">
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Item Id</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.itemBarCode}}</span>
+                          </div>
+                        </div>
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Damaged On</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.damagedOn | date:homeService.SystemDateFormats.longDateFormatClient
+                              }}</span>
+                          </div>
+                        </div>
+
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Reported By</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.reportedByName}}</span>
+
+                          </div>
+                        </div>
+
+
+                        <div class="row mb-4">
+                          <div class="col-md-6">
+                            <label>Damaged Location</label>
+                          </div>
+                          <div class="col-md-6">
+                            <span>{{damagedEditData.damageLocationName }}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+
+
+
+
+
+
+                  </div>
+                  <div class="col-sm-4 col-md-3 text-right">
+
+                    <img *ngIf="imgurl" [src]="domSanitizer.bypassSecurityTrustUrl(imgurl)"
+                      class="img-responsive img-preview" alt="" />
+                    <!-- <img [src]="imgurl" alt="" /> -->
+                  </div>
+
+
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+
+
+
+        <!--------Repair Datails------>
+        <div class="row mb-3"
+          *ngIf="damagedEditData.statusId === 2 || (damagedEditData.statusId === 3 || damagedEditData.statusId === 4) && damagedEditData.actualReceived">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header"
+                *ngIf="damagedEditData.statusId === 2 || (damagedEditData.statusId === 3 || damagedEditData.statusId === 4) && damagedEditData.actualReceived">
+                Repair Details</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-sm-12">
+
+                    <ng-container
+                      *ngIf="damagedEditData.statusId === 2 || (damagedEditData.statusId === 3 || damagedEditData.statusId === 4) && damagedEditData.actualReceived">
+                      <div class="row mb-4">
+                        <div class="col-md-3">
+                          <label>Sent By</label>
+                        </div>
+                        <div class="col-md-3">
+                          <span>{{damagedEditData.sentByName ? (damagedEditData.sentByName.trim() == '' ? 'N/A' :
+                            damagedEditData.sentByName ) : 'N/A' }}</span>
+                        </div>
+                        <div class="col-md-3">
+                          <label>Vendor Name</label>
+                        </div>
+                        <div class="col-md-3">
+                          <span>{{damagedEditData.vendorName }}</span>
+                        </div>
+
+                      </div>
+
+
+                      <div class="row mb-4">
+                        <div class="col-md-3">
+                          <label>Sent On</label>
+                        </div>
+                        <div class="col-md-3">
+                          <span>{{damagedEditData.sentOn | date:homeService.SystemDateFormats.longDateFormatClient
+                            }}</span>
+                        </div>
+
+                        <div class="col-md-3">
+                          <label>Expected Date</label>
+                        </div>
+                        <div class="col-md-3">
+                          <span>{{damagedEditData.expectedDate |
+                            date:homeService.SystemDateFormats.clientShortDateFormat }}</span>
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-3">
+                          <label>Repair Comment</label>
+                        </div>
+                        <div class="col-md-3">
+                          <span>{{damagedEditData.repairdComment }}</span>
+                        </div>
+                      </div>
+
+
+
+                      <ng-container *ngIf="damagedEditData.statusId !== 2">
+                        <div class="row mb-4">
+                          <div class="col-md-3">
+                            <label>Received Comment</label>
+                          </div>
+                          <div class="col-md-3">
+                            <span>{{damagedEditData.receiveComment }}</span>
+                          </div>
+                          <div class="col-md-3"
+                            *ngIf="damagedEditData.statusId !== 2 && damagedEditData.statusId  === 3 ">
+                            <label>Invoice Doc</label>
+                          </div>
+                          <div class="col-md-3"
+                            *ngIf="damagedEditData.statusId !== 2 && damagedEditData.statusId  === 3 ">
+                            <a class="invoicedoc"
+                              (click)="downloadFile(damagedEditData.invoiceFile)">{{damagedEditData.invoiceFile}}</a>
+                          </div>
+                        </div>
+                      </ng-container>
+
+                    </ng-container>
+
+                  </div>
+
+                  <div class="col-lg-12">
+
+                    <ng-container
+                      *ngIf="damagedEditData.statusId === 2 || damagedEditData.actualReceived && (damagedEditData.statusId === 3 || damagedEditData.statusId === 4)">
+
+                      <ng-container *ngIf="damagedEditData.statusId !== 2">
+                        <div class="row mb-4">
+                          <div class="col-md-3">
+                            <label>Received By</label>
+                          </div>
+                          <div class="col-md-3">
+                            <span>{{damagedEditData.receivedByName }}</span>
+                          </div>
+                          <div class="col-md-3">
+                            <label>Received On</label>
+                          </div>
+                          <div class="col-md-3">
+                            <span>{{damagedEditData.actualReceived |
+                              date:homeService.SystemDateFormats.longDateFormatClient }}</span>
+                          </div>
+                        </div>
+
+                        <div class="row mb-4"
+                          *ngIf="damagedEditData.statusId !== 2 && damagedEditData.statusId  === 3 ">
+                          <div class="col-md-3">
+                            <label> Cost</label>
+                          </div>
+                          <div class="col-md-3">
+                            <span>{{damagedEditData.cost}}</span>
+                          </div>
+                        </div>
+                      </ng-container>
+
+
+                    </ng-container>
+
+
+                  </div>
+
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--------Repair Datails------>
+
+
+        <br
+          *ngIf="damagedEditData.statusId === 2 || damagedEditData.actualReceived && (damagedEditData.statusId === 3 || damagedEditData.statusId === 4)" />
+        <!--------Received Datails------>
+        <div class="row mb-3" *ngIf="damagedEditData.statusId === 2">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header" *ngIf="damagedEditData.statusId === 2">Received Details</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-6">
+                    <ng-container *ngIf="damagedEditData.statusId === 2">
+                      <div class="row mb-4">
+                        <div class="col-md-6">
+                          <label>Received By </label>
+                        </div>
+                        <div class="col-md-6">
+                          <input class="form-control" type="text" formControlName="receivedBy" readonly />
+                          <div class="text-danger"
+                            *ngIf="damagedInstrumentForm.get('receivedBy').hasError('required') && damagedInstrumentForm.controls.receivedBy.touched">
+                            *Received By is Required
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-6">
+                          <label>Received As</label>
+                          <label class="mandatory">*</label>
+                        </div>
+                        <div class="col-md-6">
+                          <label>
+                            <input type="radio" name="receiveType" value="1" formControlName="receiveType" />
+                            Discarded</label>
+                          <label class="space_radio">
+                            <input type="radio" name="receiveType" value="2" formControlName="receiveType" />
+                            Repaired</label>
+                          <div class="text-danger"
+                            *ngIf="damagedInstrumentForm.get('receiveType').hasError('required') && damagedInstrumentForm.controls.receiveType.touched">
+                            *Received Type Is Required
+                          </div>
+                        </div>
+                      </div>
+
+
+                      <!-- <div class="row mb-4 receive_on" *ngIf="damagedEditData.statusId === 2">
+                        <div class="col-md-6">
+                          <label>Cost</label>
+                        </div>
+                        <div class="col-md-6 ">
+                          <div class="input-group mb-2 mr-sm-2">
+                            <div class="input-group">
+                              <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+                              <input class="form-control" type="text" placeholder="" [numbersOnly]="99999999.99"
+                                formControlName="cost" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                            </div>
+
+                          </div>
+                          <label *ngIf="damagedInstrumentForm.get('cost').hasError('maxLength')" class="text-danger">*
+                            Maxmimum value of cost is 99999999.99</label>
+
+                        </div>
+                      </div> -->
+
+                      <div class="row mb-4 receive_on">
+                        <div class="col-md-6">
+                          <label>Invoice File</label>
+                        </div>
+                        <div class="col-md-6 ">
+                          <div class="ppm_upload">
+                            <input class="form-control" type="file" #file (change)="onFileChange($event)" />
+                            <a href="#">upload File</a>
+                          </div>
+                          <div class="text-center cursor-pointer" (click)="removeSelectedFile()" *ngIf="file.value">
+                            {{fileName}}<i class="fa fa-close ml-3"></i></div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+
+                  <div class="col-lg-6">
+                    <ng-container *ngIf="damagedEditData.statusId === 2">
+
+                      <div class="row mb-4 receive_on" *ngIf="damagedEditData.statusId === 2">
+                        <div class="col-md-6">
+                          <label>Received On</label>
+                          <label class="mandatory">*</label>
+                        </div>
+                        <div class="col-md-6 ">
+                          <input class="form-control" type="text" id="date" formControlName="receivedOn"
+                            [bsConfig]="bsdatepickerConfig" placeholder="" #dp="bsDatepicker" [minDate]="receiveMinDate"
+                            [maxDate]="maximumDate" autocomplete="off" bsDatepicker #datePicker
+                            (onHidden)="onValueChange()" />
+                          <span class="calendar_icon">
+                            <i class="fa fa-calendar"></i>
+                          </span>
+                          <div class="text-danger"
+                            *ngIf="damagedInstrumentForm.get('receivedOn').hasError('required') && damagedInstrumentForm.controls.receivedOn.touched">
+                            *Received On Is Required
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- <div class="row mb-4 receive_on">
+                        <div class="col-md-6">
+                          <label>Invoice File</label>
+                        </div>
+                        <div class="col-md-6 ">
+                          <div class="ppm_upload">
+                            <input class="form-control" type="file" #file (change)="onFileChange($event)" />
+                            <a href="#">upload File</a>
+                          </div>
+                          <span (click)="removeSelectedFile()" *ngIf="file.value">
+                            {{fileName}}<i class="fa fa-close ml-3"></i></span>
+                        </div>
+                      </div> -->
+                      <div class="row mb-4 receive_on" *ngIf="damagedEditData.statusId === 2">
+                        <div class="col-md-6">
+                          <label>Cost</label>
+                        </div>
+                        <div class="col-md-6 ">
+                          <div class="input-group mb-2 mr-sm-2">
+                            <div class="input-group">
+                              <span class="input-group-addon">{{homeService.getCurrencyName()}}</span>
+                              <input class="form-control" type="text" placeholder="" [numbersOnly]="99999999.99"
+                                formControlName="cost" pattern="^(?:\d*\.\d{1,2}|\d+)$" />
+                            </div>
+
+                          </div>
+                          <label *ngIf="damagedInstrumentForm.get('cost').hasError('maxLength')" class="text-danger">*
+                            Maxmimum value of cost is 99999999.99</label>
+
+                        </div>
+                      </div>
+
+                      <div class="row mb-4">
+                        <div class="col-md-6">
+                          <label>Comment </label>
+                          <label class="mandatory">*</label>
+                        </div>
+                        <div class="col-md-6">
+                          <textarea class="form-control" placeholder="Comment" formControlName="comment"
+                            maxlength="4000"></textarea>
+                          <div class="text-danger"
+                            *ngIf="damagedInstrumentForm.get('comment').hasError('required') && damagedInstrumentForm.controls.comment.touched">
+                            *Comment Is Required
+                          </div>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--------Received Datails------>
+
+        <br *ngIf="damagedEditData.statusId === 2" />
+        <!--------Discarded Datails------>
+        <div class="row mb-3" *ngIf="damagedEditData.statusId === 4">
+          <div class="col-12">
+            <div class="card">
+              <div class="card-header" *ngIf="damagedEditData.statusId === 4">Discarded Details</div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-lg-6" *ngIf="damagedEditData.statusId === 4">
+
+                    <div class="row mb-4">
+                      <div class="col-md-6">
+                        <label>Discarded By</label>
+                      </div>
+                      <div class="col-md-6">
+                        <span>{{damagedEditData.discardedByName }}</span>
+                      </div>
+                    </div>
+
+                    <div class="row mb-4">
+                      <div class="col-md-6">
+                        <label>Comment</label>
+                      </div>
+                      <div class="col-md-6">
+                        <span>{{damagedEditData.discardComment }}</span>
+                      </div>
+                    </div>
+
+                    <div class="row mb-4" *ngIf="damagedEditData.invoiceFile">
+                      <div class="col-md-6">
+                        <label>Invoice Doc</label>
+                      </div>
+                      <div class="col-md-6">
+                        <a (click)="downloadFile(damagedEditData.invoiceFile)">{{damagedEditData.invoiceFile}}</a>
+                      </div>
+                    </div>
+
+
+                  </div>
+
+                  <div class="col-lg-6" *ngIf="damagedEditData.statusId === 4 ">
+
+                    <div class="row mb-4">
+                      <div class="col-md-6">
+                        <label>Discarded On</label>
+                      </div>
+                      <div class="col-md-6">
+                        <span>{{damagedEditData.discardedOn | date:homeService.SystemDateFormats.longDateFormatClient
+                          }}</span>
+                      </div>
+                    </div>
+
+                    <div class="row mb-4" *ngIf="damagedEditData.cost">
+                      <div class="col-md-6">
+                        <label> Cost</label>
+                      </div>
+                      <div class="col-md-6">
+                        <span>{{homeService.getCurrencyName()}} {{damagedEditData.cost}}</span>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--------Discarded Datails------>
+
+        <div class="row mt-3">
+          <div class="col-md-12 text-right">
+            <div class="" style="display:inline-block;">
+              <a routerLink="/private/damagedRepairList" class="page_btn"><i class="fa fa-times"></i>
+                Cancel</a>
+              <button class="page_btn" type="submit" (click)="save()"
+                *ngIf="damagedEditData.statusId === 2 && UserPermisionButton?.isEdit"><i class="fa fa-save"></i>
+                Save</button>
+            </div>
+            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+            <div class="" style="display:inline-block;">
+              <button class="page_btn" type="button" (click)="editRepairModal()"
+                *ngIf="damagedEditData.statusId === 1 && UserPermisionButton?.isEdit">Send to Repair</button>
+
+            </div>
+            <!-- *appIfEditPermission="[UserPermision.menuName,UserPermision.contextId]" -->
+            <div class="" style="display:inline-block;">
+              <button class="page_btn" type="button" (click)="discardModal()"
+                *ngIf="damagedEditData.statusId === 1 && UserPermisionButton?.isEdit">Discard</button>
+
+            </div>
+          </div>
+
+        </div>
+
+
+
+      </div>
+    </div>
+  </div>
+</form>

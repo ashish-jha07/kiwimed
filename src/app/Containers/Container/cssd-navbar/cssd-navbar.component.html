@@ -1,0 +1,84 @@
+<div>
+  <!--<div class="con_box">
+    <h3>Central Sterile Services Department</h3>
+  </div>-->
+
+  <div class="con_box" id="sidebar-wrapper">
+    <ul class="page_nav">
+      <li><a routerLink="/private/cssd-dashboard" class="active"><i class='fa fa-dashboard f-18'></i> Central Dashboard</a></li>
+      <li>
+        <a href="#decon-menu" data-toggle="collapse" data-parent="#MainMenu"><i class="fa fa-kaaba"></i> Decontamination  <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+        <div class="collapse sub-menu" id="decon-menu">
+          <a routerLink="/private/de-con/decon-receive-cart-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Receive Items</a>
+          <a routerLink="/private/de-con/decon-cleaning-item-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Cleaning</a>
+          <a routerLink="/private/de-con/decon-disinfection"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Disinfection</a>
+          <a routerLink="/private/de-con/decon-unload-disinfection"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Disinfection Unload</a>
+          <a routerLink="/private/de-con/decon-receive-lonar-item"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Receive Loaner Items</a>
+        </div>
+      </li>
+      <li>
+        <a href="#control-menu" data-toggle="collapse" data-parent="#MainMenu"><i class="fa fa-boxes"></i> Control & Packing  <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+        <div class="collapse sub-menu" id="control-menu">
+          <a routerLink="/private/control-packing/assembly-packing"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Assembly And Packing</a>
+          <a routerLink="/private/control-packing/load-sterilizer-machine-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Load Sterilizer</a>
+          <a routerLink="/private/control-packing/unload-sterilizer-machine-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Unload Sterilizer</a>
+          <a routerLink="/private/control-packing/recall-lot/bi-recalls"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Recall LOT</a>
+          <a routerLink="/private/control-packing/bi-monitoring"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> BI Monitoring</a>
+        </div>
+      </li>
+      <li>
+        <a href="#storage-menu" data-toggle="collapse" data-parent="#MainMenu"><i class='fa fa-database f-18'></i> Sterile Storage <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+        <div class="collapse sub-menu" id="storage-menu">
+          <a routerLink="/private/sterile-storage/change-item-location/0"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Item Location</a>
+          <a routerLink="/private/sterile-storage/storage-trolleys"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Active Storage Trolleys</a>
+          <a routerLink="/private/sterile-storage/cart-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Dispatch Items</a>
+          <a routerLink="/private/sterile-storage/reports"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Storage Area Reports</a>
+        </div>
+      </li>
+      <li><a routerLink="/private/location-monitoring"><i class="fas fa-temperature-low"></i> Location Monitoring</a></li>
+      <li><a routerLink="/private/incidents"><i class="fas fa-file-medical-alt"></i> Incidents Reporting</a></li>
+
+      <li>
+        <a href="#connectedcssd-menu" data-toggle="collapse" data-parent="#MainMenu"><i class='fa fa-sitemap f-18'></i> Connected CSSD <i class="fa fa-angle-right forword-icon pull-right f-14 text-right mt-2"></i></a>
+        <div class="collapse sub-menu" id="connectedcssd-menu">
+          <a routerLink="/private/connected-cssd/central-inventory"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Central Inventory </a>
+          <a routerLink="/private/connected-cssd/item-requests"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Item Requests </a>
+          <a routerLink="/private/connected-cssd/sent-items"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Sent Items </a>
+          <a routerLink="/private/connected-cssd/received-items"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Recieved Items </a>
+          <a routerLink="/private/connected-cssd/transferred-items"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i>Transferred Items </a>
+
+          <!--<a routerLink="/private/sterile-storage/storage-trolleys"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Active Storage Trolleys</a>
+          <a routerLink="/private/sterile-storage/cart-scan"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Dispatch Items</a>
+          <a routerLink="/private/sterile-storage/reports"><i class='fa fa-caret-right f-12 ml-1 text-right mr-3'></i> Storage Area Reports</a>-->
+        </div>
+      </li>
+      <li><a routerLink="/private/equipments-logging" class="active"><i class='fa fa-history f-18'></i> Equipment Logging</a></li>
+
+      <!--<li *ngFor="let item of cssdNavBarList"><a routerLink="{{item.routerLink}}" class="active"><span [innerHTML]="item.name"></span></a></li>-->
+      <!--<li>
+        <a href="#demo3" class="list-group-item list-group-item-success" data-toggle="collapse" data-parent="#MainMenu">Item 3 <i class="fa fa-caret-down"></i></a>
+        <div class="collapse" id="demo3">
+          <a href="#SubMenu1" class="list-group-item" data-toggle="collapse" data-parent="#SubMenu1">Subitem 1 <i class="fa fa-caret-down"></i></a>
+          <div class="collapse list-group-submenu" id="SubMenu1">
+            <a href="#" class="list-group-item" data-parent="#SubMenu1">Subitem 1 a</a>
+            <a href="#" class="list-group-item" data-parent="#SubMenu1">Subitem 2 b</a>
+            <a href="#SubSubMenu1" class="list-group-item" data-toggle="collapse" data-parent="#SubSubMenu1">Subitem 3 c <i class="fa fa-caret-down"></i></a>
+            <div class="collapse list-group-submenu list-group-submenu-1" id="SubSubMenu1">
+              <a href="#" class="list-group-item" data-parent="#SubSubMenu1">Sub sub item 1</a>
+              <a href="#" class="list-group-item" data-parent="#SubSubMenu1">Sub sub item 2</a>
+            </div>
+            <a href="#" class="list-group-item" data-parent="#SubMenu1">Subitem 4 d</a>
+          </div>
+          <a href="javascript:;" class="list-group-item">Subitem 2</a>
+          <a href="javascript:;" class="list-group-item">Subitem 3</a>
+        </div>
+      </li>-->
+      <li>
+        <a routerLink="/private/case-cart/case-cart-list"><i class='fa fa-hospital-o f-18'></i> Case Cart List</a>
+      </li>
+      <li>
+        <a routerLink="/private/outsourcing-sets"><i class='fa fa-handshake-o f-18'></i> Outsourcing sets</a>
+      </li>
+    </ul>
+  </div>
+</div>

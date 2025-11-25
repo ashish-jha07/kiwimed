@@ -1,0 +1,77 @@
+<div class="con_box con_border mb-0">
+  <h3> Advanced Distribution <i class='fa fa-angle-double-right'></i> <span class='sub-heading'> Item Scan</span></h3>
+</div>
+
+
+<div class="con_box">
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <div class="scan_box">
+      <div class="sterilization_col col_full">
+        <div class="module_form_label">
+          <label>Scan Item Id</label>
+        </div>
+        <div class="module_form_feild">
+          <input type="text" #barcodeInput (input)="OnBarCodeScan()" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+          <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in p-0">
+      <div class="row">
+        <div class="col-sm-6 text-left">
+          {{isCart==true?'Cart':'Truck'}} Id : <strong>{{currentCart.id}}</strong>
+        </div>
+        <div class="col-sm-6 text-right">
+          {{isCart==true?'Cart Name':'Truck Registration Number'}}  : <strong>{{currentCart.name}}</strong>
+        </div>
+      </div>
+
+      <div class="table-responsive" *ngIf="cartItemsList.length>0">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Sr No</td>
+              <td>Item Id</td>
+              <td>Item Name</td>
+              <td>Specification</td>
+              <td>Customer</td>
+              <td>Item Value</td>
+              <td>Production Date</td>
+              <td>Expiry Date</td>
+              <td>View Countsheet</td>
+              <!--Item Id, Item Name, Item Specification, Item Customer, Item Value, Item Production Date, Item Expiry Date, View Countsheet-->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cartItem of cartItemsList; let i=index">
+              <td>{{i+1}}</td>
+              <td>{{cartItem.itemId}}</td>
+              <td>{{cartItem.itemName}}</td>
+              <td>{{cartItem.specification}}</td>
+              <td>{{cartItem.itemCustomer}}</td>
+              <td>{{cartItem.itemValue}}</td>
+
+              <!--<td>{{cartItem.productionDate}}</td>
+              <td>{{cartItem.expiryDate }}</td>-->
+              <td>{{cartItem.productionDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              <td>{{cartItem.expiryDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              <td>
+                <a (click)="ViewCoutnSheet(cartItem.labelCode)" *ngIf="cartItem.typeId==3">Count Sheet</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div>
+
+</div>
+
+
+

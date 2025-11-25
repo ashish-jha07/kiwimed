@@ -1,0 +1,44 @@
+.mandatory {
+  color: red;
+  font-size: 20px;
+}
+
+#locationanddepartment {
+  margin: 10px;
+}
+
+.mappingmiss {
+  position: absolute;
+  right: 160px;
+  /* bottom: -26px;   */
+  top: -13px
+}
+
+.nav-tabs .nav-item.show .nav-link,
+.nav-tabs .nav-link.active {
+  background-color: #b0b7c3 !important;
+  border-color: transparent transparent #222731 !important
+}
+
+.displaynone {
+  display: none;
+}
+
+.displayblock {
+  display: block;
+}
+
+.disabledlink {
+  /* background-color: #eceeef; */
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+.disabledlink a {
+
+  /* background-color: #eceeef; */
+  cursor: not-allowed;
+  text-decoration: none;
+  pointer-events: none;
+}

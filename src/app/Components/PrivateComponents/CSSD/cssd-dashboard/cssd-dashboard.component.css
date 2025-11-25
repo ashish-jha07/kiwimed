@@ -1,0 +1,50 @@
+.dash-tile
+{
+  border-left:2px solid #ddd;
+  margin: 1em 0;
+  padding:0 1em;
+}
+  .dash-tile p {
+    color: #666;
+    margin-bottom: 0.5rem;
+  }
+  .dash-tile h3 {
+    color: #222;
+    font-size: 1.5em;
+
+  }
+
+.widget {
+  border-color: #fff;
+  position: relative;
+  width: 100%;
+  border: none;
+  margin-bottom: 15px;
+  background-color:#fff;
+  overflow: hidden;
+  -webkit-box-shadow: 0 6px 0 0 rgba(0,0,0,0.01), 0 15px 32px 0 rgba(0,0,0,0.06);
+  -moz-box-shadow: 0 6px 0 0 rgba(0,0,0,0.01),0 15px 32px 0 rgba(0,0,0,0.06);
+  box-shadow: 0 6px 0 0 rgba(0,0,0,0.01), 0 15px 32px 0 rgba(0,0,0,0.06);
+  -moz-transition: all 0.5s ease-in-out;
+  -o-transition: all 0.5s ease-in-out;
+  -webkit-transition: all 0.5s ease-in-out;
+  transition: all 0.5s ease-in-out;
+  border-radius: 4px;
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+}
+  .widget .widget-body {
+    padding: 15px 15px;
+  }
+
+.progress-bar {
+  height: .5rem !important;
+}
+.col-lg-2-5 {
+  max-width: 20% !important;
+}
+
+.dashboard-alerts{
+  max-height:250px;
+  overflow-y:auto;
+}

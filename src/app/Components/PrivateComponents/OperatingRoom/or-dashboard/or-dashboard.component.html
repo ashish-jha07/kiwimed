@@ -1,0 +1,178 @@
+<div class="con_box">
+  <h3 class="col-md-7 text-right">Operating Room</h3>
+</div>
+<div class="row text-center">
+  <div class="col-sm-2"></div>
+  <div class="col-sm-8">
+    <div class="">
+      <input type="text"
+             [(ngModel)]="barcode"
+             [typeahead]="itemsList"
+             typeaheadOptionField="itemFullName"
+             (typeaheadOnSelect)="onSelect($event)"
+             #barcodeInput (input)="OnBarCodeScan()"
+             class="form-control" placeholder="Enter Name / Keydot / BarCode / Unique label id">
+
+      <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="showDetails">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="row">
+        <div class="col-sm-6 text-left">
+          Department Name : <strong>{{currentDepartment.departmentName}}</strong>
+        </div>
+        <div class="col-sm-6 text-right">
+          <!-- Total Items : <strong>{{currentDepartment.noOfItems}}</strong>-->
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table">
+          <!--Control Area & packing-->
+          <ng-container *ngIf="currentDepartment.id==1">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Current Status</td>
+                <td>User Name</td>
+                <td>Machine Id</td>
+                <td>LOT No.</td>
+                <td>BI Monotoring Result</td>
+                <td>Recall Status</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of departmentItemsList; let i=index">
+                <td>{{item.itemId}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.machineId}}</td>
+                <td>{{item.lotNo}}</td>
+                <td>{{item.biMonitoring}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--Decon-->
+          <ng-container *ngIf="currentDepartment.id==2">
+
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Current Status</td>
+                <td>User Name</td>
+                <td>Sink Id</td>
+                <td>Cleaning Type</td>
+                <td>Disinfection Id</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of departmentItemsList; let i=index">
+                <td>{{item.itemId}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.biMonitoring}}</td>
+                <td>{{item.machineId}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+          <!--OT-->
+          <ng-container *ngIf="currentDepartment.id==3">
+
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Current Status</td>
+                <td>Received User</td>
+                <td>OT Location</td>
+                <td>Patient Name</td>
+                <td>Estimated Time</td>
+                <!--<td>Type Of Operation</td>-->
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of departmentItemsList; let i=index">
+                <td>{{item.itemId}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.biMonitoring}}</td>
+                <td>{{item.avgProessingTime}}</td>
+                <!--<td>{{item.machineId}}</td>-->
+              </tr>
+            </tbody>
+          </ng-container>
+          <!--Storage Area-->
+          <ng-container *ngIf="currentDepartment.id==4">
+            <thead>
+              <tr>
+                <td>
+                  Item Id
+                </td>
+                <td>Item Name</td>
+                <td>Current Status</td>
+                <td>Received By</td>
+                <td>Current Location</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of departmentItemsList; let i=index">
+                <td>{{item.itemId}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+          <!--In Transit-->
+          <ng-container *ngIf="currentDepartment.id==5">
+            <thead>
+              <tr>
+                <td>Item Id</td>
+                <td>Item Name</td>
+                <td>Dispatched From</td>
+                <td>Dispatched To</td>
+                <td>User Name</td>
+                <td>Cart Id</td>
+                <td>Estimated Time</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of departmentItemsList; let i=index">
+                <td>{{item.itemId}}</td>
+                <td>{{item.itemName}}</td>
+                <td>{{item.currentStatus}}</td>
+                <td>{{item.recallStatus}}</td>
+                <td>{{item.userName}}</td>
+                <td>{{item.lotNo}}</td>
+                <td>{{item.avgProessingTime}}</td>
+              </tr>
+            </tbody>
+          </ng-container>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>

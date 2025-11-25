@@ -1,0 +1,203 @@
+<div class="con_box">
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in">
+      <div class="row  text-center">
+        <ng-container *ngFor="let item of incubationItems; let i=index">
+          <div class="col-sm-2">
+            <button type="button" class="btn btn-default btn-circle btn-xl" [ngClass]="item.status==1?'btn-booked':item.status==2?'btn-blink':''" (click)="OnWellButtonClick(item)">{{item.name}}</button>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade " tabindex="-1" role="dialog" id="BITypePopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>TYPE OF BI</h3>
+      </div>
+      <div class="modal-body">
+        <P>Which type of BI are you adding in a well?</P>
+        <div>
+          <label>
+            <input type="radio" [value]="1" [(ngModel)]="BIType" (click)="BITypeClicked(1)" /> Controlled
+          </label>
+          <label class="ml-3">
+            <input type="radio" [value]="2" [(ngModel)]="BIType" (click)="BITypeClicked(2)" /> Processed
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="BIMonitoringPopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>BI Monitoring</h3>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="biForm">
+          <div class="row">
+            <div class="col-sm-4">
+              Enter BI LOT Number
+            </div>
+            <div class="col-sm-8">
+              <input type="text" class="form-control" formControlName="biLotNumber" />
+              <div class="text-danger" *ngIf="biForm.get('biLotNumber').hasError('required') && biForm.controls.biLotNumber.touched">
+                *Lot Number Is Required
+              </div>
+            </div>
+          </div>
+          <br />
+          <div class="row">
+            <div class="col-sm-4">
+              Select Load For BI
+            </div>
+            <div class="col-sm-8">
+              <select formControlName="LotNumber" class="form-control" style="height:38px; font-size:15px;">
+                <option value="">Select</option>
+                <option *ngFor="let type of loadsForBI" value="{{type}}">{{type}}</option>
+              </select>
+              <div class="text-danger" *ngIf="biForm.get('LotNumber').hasError('required') && biForm.controls.LotNumber.touched">
+                *Load Is Required
+              </div>
+            </div>
+          </div>
+          <br />
+          <div class="row">
+            <div class="col-sm-4">
+              Time Of Incubation
+            </div>
+            <div class="col-sm-4">
+              <input type="text" class="form-control" formControlName="timeofIncubationHours" maxlength="2" [numbersOnly]="24" /> Hours
+              <div class="text-danger" *ngIf="biForm.get('timeofIncubationHours').hasError('required') && biForm.controls.timeofIncubationHours.touched">
+                *Hours Required
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <input type="text" class="form-control" formControlName="timeofIncubationMinutes" maxlength="2" [numbersOnly]="60" /> Minutes
+              <div class="text-danger" *ngIf="biForm.get('timeofIncubationMinutes').hasError('required') && biForm.controls.timeofIncubationMinutes.touched">
+                *Minutes Required
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="SaveBiMonitoring()">Save</button>
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="ResultPopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>BI Result</h3>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-sm-3">
+            Result Status:
+          </div>
+          <div class="col-sm-9">
+            <label>
+              <input type="radio" [value]="1" [(ngModel)]="biResult" /> Positive
+            </label>
+            <label class="ml-3">
+              <input type="radio" [value]="0" [(ngModel)]="biResult" /> Negative
+            </label>
+          </div>
+        </div>
+        <br />
+        <div class="row">
+          <div class="col-sm-3">
+            Result Picture
+          </div>
+          <div class="col-sm-9">
+            <div class="ppm_upload">
+              <!--<input type="file" #file (change)="OnFileSelect()" accept="image/*" />
+  <a href="#" class="page_btn custom-button">Result Pictures</a>-->
+              <a class="page_btn custom-button" (click)="TakePicture()">Result Pictures</a>
+              <!-- <app-take-picture-button></app-take-picture-button> -->
+              
+              <label class="text-danger" *ngIf="uploadpictureerror!=null">* {{uploadpictureerror}}</label>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" (click)="SaveBIResult()">Save</button>
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="LotDetailsPopUp">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Recall Lot Details</h3>
+      </div>
+      <div class="modal-body">
+        <p class="text-danger">Following lots will be Recall.</p>
+        <div class="table-responsive" *ngIf="lotItemsList.length>0">
+          <table class="table">
+            <thead>
+              <tr>
+                <td align="left">Sr No</td>
+                <td>Lot Number</td>
+                <td>Sterilize On</td>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of lotItemsList; let i=index">
+                <td>{{i+1}}</td>
+                <td>{{item.lotNumber}}</td>
+                <td>{{item.biDate| date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="page_btn" type="button" data-dismiss="modal">Close</button>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+
+<div class="modal fade " tabindex="-1" role="dialog" id="BIRemainingTimePopUp">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Information</h3>
+      </div>
+      <div class="modal-body">
+        <p>This incubation will complete on {{biTime}}</p>
+      </div>
+      <div class="modal-footer">
+        <div class="">
+          <button class="page_btn" type="button" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div><!-- /.modal-content -->
+  </div><!-- /.modal-dialog -->
+</div>
+

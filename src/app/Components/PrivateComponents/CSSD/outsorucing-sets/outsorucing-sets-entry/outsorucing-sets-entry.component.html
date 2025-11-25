@@ -1,0 +1,208 @@
+<div class="con_box con_border">
+  <h3>Outsourcing Sets <i class='fa fa-angle-double-right'></i> <span class='sub-heading' *ngIf="id==0">Create New
+      Set</span> <span class='sub-heading' *ngIf="id>0">Edit Set</span></h3>
+</div>
+
+
+<div class="">
+  <div class="sterilization_box">
+
+    <form [formGroup]="outSourcingSetForm" focusOnFirstInvalidControl>
+      <div class="sterilization_box_in">
+        <div class="row">
+          <div class="col-sm-9">
+            <div class="card">
+              <div class="card-header"> Item Details </div>
+              <div class="card-body">
+                <div class="row mb-4">
+                  <div class="col-sm-2">Item Type</div>
+                  <div class="col-sm-4">
+                    <select class="form-control" formControlName="ItemTypeId">
+                      <option value=null>Select</option>
+                      <option value="1">Sets</option>
+                      <option value="2">Individual Instruments</option>
+                    </select>
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('ItemTypeId').touched &&  (outSourcingSetForm.get('ItemTypeId').value==null || outSourcingSetForm.get('ItemTypeId').value=='')">
+                      * Item Type is required
+                    </label>
+                  </div>
+
+                  <div class="col-sm-2">Specification</div>
+                  <div class="col-sm-4">
+                    <select class="form-control" formControlName="SpecificationId">
+                      <option value=null>Select Specification</option>
+                      <option *ngFor="let spec of specificationList" value="{{spec.id}}">
+                        {{spec.name}}
+                      </option>
+                    </select>
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('SpecificationId').touched &&  (outSourcingSetForm.get('SpecificationId').value==null || outSourcingSetForm.get('SpecificationId').value=='')">
+                      * Item Specification is required
+                    </label>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-sm-2">
+                    Item Name
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" placeholder="" maxlength="150" formControlName="ItemName" class="form-control" />
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('ItemName').touched &&  (outSourcingSetForm.get('ItemName').value==null || outSourcingSetForm.get('ItemName').value=='')">
+                      * Please Item Name
+                    </label>
+                  </div>
+
+                  <div class="col-sm-2">
+                    Item Weight
+                  </div>
+                  <div class="col-sm-4">
+                    <input type="text" placeholder="" maxlength="20" [numbersOnly]="99999999.99"
+                      formControlName="ItemWeight" class="form-control" />
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-sm-2">
+                    Department
+                  </div>
+                  <div class="col-sm-4">
+                    <input class="form-control" type="text" placeholder="" formControlName="Department" maxlength="30"
+                      [typeahead]="departmentList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" />
+
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('Department').touched &&  (outSourcingSetForm.get('Department').value==null || outSourcingSetForm.get('Department').value=='')">
+                      * Department is required
+                    </label>
+                  </div>
+
+                  <div class="col-sm-2">
+                    Customer
+                  </div>
+                  <div class="col-sm-4">
+                    <input class="form-control" type="text" placeholder="" formControlName="Customer" maxlength="30"
+                      [typeahead]="customersList" [typeaheadOptionsLimit]="5" [typeaheadMinLength]="0"
+                      typeaheadOptionField="name" />
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('Customer').touched &&  (outSourcingSetForm.get('Customer').value==null || outSourcingSetForm.get('Customer').value=='')">
+                      * Customer is required
+                    </label>
+                  </div>
+                </div>
+
+                <div class="row mb-4">
+                  <div class="col-sm-2">
+                    Expiry Value
+                  </div>
+                  <div class="col-sm-4">
+                    <input class="form-control" type="text" [numbersOnly]="365" pattern="^[0-9]*$" placeholder="In Days"
+                      formControlName="ExpiryValue" maxlength="100" />
+                    <label class="text-danger"
+                      *ngIf="outSourcingSetForm.get('ExpiryValue').touched &&  (outSourcingSetForm.get('ExpiryValue').value==null || outSourcingSetForm.get('ExpiryValue').value=='')">
+                      * Expiry Value is required.
+                    </label>
+                    <label class="text-danger" *ngIf="outSourcingSetForm.get('ExpiryValue').hasError('maxLength')">
+                      * Maximum value of Expiry days is 365 days
+                    </label>
+                  </div>
+                  <div class="col-sm-2">
+                    Notes
+                  </div>
+                  <div class="col-sm-4">
+                    <textarea type="text" placeholder="" maxlength="500" formControlName="Notes"
+                      class="form-control"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-3">
+            <div class="card">
+              <div class="card-header">
+                Picture
+              </div>
+              <div class="card-body text-center">
+                <div class="pb-2">
+                  <a>
+                    <img class="img-responsive margin-auto set-item-image"
+                      [src]="domSanitizer.bypassSecurityTrustUrl(imgURL)" alt="" />
+                  </a>
+                </div>
+                <app-take-picture-button></app-take-picture-button>
+                <span class="text-danger text-center" *ngIf="errmsg!=null "><b>{{errmsg}}</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <div class="card-header"> Vendor Details </div>
+          <div class="card-body">
+            <div class="row mb-4">
+              <div class="col-sm-2">
+                Vendor Name
+              </div>
+              <div class="col-sm-4">
+                <input type="text" placeholder="" maxlength="150" formControlName="VendorName" class="form-control" />
+                <label class="text-danger"
+                  *ngIf="outSourcingSetForm.get('VendorName').touched &&  (outSourcingSetForm.get('VendorName').value==null || outSourcingSetForm.get('VendorName').value=='')">
+                  * Vendor Name is required.
+                </label>
+              </div>
+
+              <div class="col-sm-2">
+                Vendor Email Id
+              </div>
+              <div class="col-sm-4">
+                <input type="text" placeholder="" maxlength="120" formControlName="VendorEmailId"
+                  class="form-control" />
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="col-sm-2">
+                Vendor Contact
+              </div>
+              <div class="col-sm-4">
+                <input type="text" placeholder="" maxlength="150" formControlName="VendorContact"
+                  class="form-control" />
+                <label class="text-danger"
+                  *ngIf="outSourcingSetForm.get('VendorContact').touched &&  (outSourcingSetForm.get('VendorContact').value==null || outSourcingSetForm.get('VendorContact').value=='')">
+                  * Vendor Contact is required.
+                </label>
+              </div>
+
+              <div class="col-sm-2">
+                Vendor Company
+              </div>
+              <div class="col-sm-4">
+                <input type="text" placeholder="" maxlength="120" formControlName="VendorCompany"
+                  class="form-control" />
+                <label class="text-danger"
+                  *ngIf="outSourcingSetForm.get('VendorCompany').touched &&  (outSourcingSetForm.get('VendorCompany').value==null || outSourcingSetForm.get('VendorCompany').value=='')">
+                  * Vendor Company is required.
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="id>0" class="mt-4">
+          <app-inventory-file-uploader [typeid]="11" [entityid]="id"></app-inventory-file-uploader>
+        </div>
+        <div class="row mt-3">
+          <div class="col-sm-9"></div>
+          <div class="col-sm-3 text-right">
+            <button class="btn modal_btn" data-dismiss="modal" (click)="Cancel()">Cancel</button>
+            <button class="btn modal_btn" (click)="saveData()">Save</button>
+          </div>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</div>

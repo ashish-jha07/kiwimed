@@ -1,0 +1,110 @@
+<div class="con_box con_border">
+  <h3>Receive Items <i class='fa fa-angle-double-right'></i> <span class='sub-heading'> Scan Case Cart / Receiver Items </span></h3>
+</div>
+
+
+<div class="con_box" buttonScanDetector (onScanButtonScan)='onScanButtonScan($event)'>
+  <!--<a href="#" class="help" data-toggle="tooltip" data-placement="top" title="Tooltip on top">Help <i class="fa fa-question-circle"></i></a>-->
+  <div class="con_box_scan">
+    <div class="scan_box">
+      <div class="sterilization_col col_full">
+        <div class="module_form_label">
+          <label [innerHTML]="scanTitle"></label>
+        </div>
+        <div class="module_form_feild mb-0">
+          <input type="text" #barcodeInput (ngModelChange)="onBarCodeChange($event)" (focus)="barcodeerror=null" placeholder="" maxlength="30" [(ngModel)]="barcode" />
+          <label class="text-danger" *ngIf="barcodeerror!=null">* {{barcodeerror}}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sterilization_box box_lg">
+    <div class="sterilization_box_in pt-0">
+      <div class="row">
+        <div class="col-sm-6 text-left">
+          Cart Id : <strong>{{currentCart.id}}</strong>
+        </div>
+        <div class="col-sm-6 text-right">
+          Cart Name : <strong>{{currentCart.name}}</strong>
+        </div>
+      </div>
+
+      <div class="table-responsive" *ngIf="cartItemsList.length>0">
+        <table class="table">
+          <thead>
+            <tr>
+              <td align="left">Sr No</td>
+              <td>Item Id</td>
+              <td>Item Name</td>
+              <td>Specification</td>
+              <td>Customer</td>
+              <td>Item Value</td>
+              <td>Production Date</td>
+              <td>Expiry Date</td>
+              <td>Validate Weight</td>
+              <td>View Countsheet</td>
+              <td>Report Incident</td>
+              <!--Item Id, Item Name, Item Specification, Item Customer, Item Value, Item Production Date, Item Expiry Date, View Countsheet-->
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cartItem of cartItemsList; let i=index" [ngStyle]="{'backgroundColor': cartItem.itemStatus==1? '#a5d6a7':cartItem.itemStatus==2? '#e57373':'transparent' }">
+              <td>{{i+1}}</td>
+              <td>
+                <span *ngIf="cartItem.itemValidateStatus!=1">{{cartItem.itemId}}</span>
+                <a *ngIf="cartItem.itemValidateStatus==1" (click)="validateItems(cartItem.id)">{{cartItem.itemId}}</a>
+              </td>
+              <td>{{cartItem.itemName}}</td>
+              <td>{{cartItem.specification}}</td>
+              <td>{{cartItem.itemCustomer}}</td>
+              <td>{{cartItem.itemValue}}</td>
+              <td>{{cartItem.productionDate | date:homeService.SystemDateFormats.longDateFormatClient}}</td>
+              <td>{{homeService.convertToDateFormat(cartItem.expiryDate,homeService.SystemDateFormats.longDateFormatClient)}}</td>
+              <td>
+                <a (click)="validateWeight(cartItem)">Validate Weight</a>
+              </td>
+              <td>
+                <a (click)="ViewCoutnSheet(cartItem.labelCode)" *ngIf="cartItem.typeId==3">Count Sheet</a>
+              </td>
+              <td>
+                <a (click)="reportIncident(cartItem.itemId,cartItem.itemName)" *ngIf="cartItem.itemStatus==0||cartItem.itemStatus==2">Report Incident</a>
+              </td>
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div>
+        <button type="button" class="page_btn" (click)="submit()">Submit</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" tabindex="-1" role="dialog" id="ValidateWeight">
+  <div class="modal-dialog" style="max-width: 40%" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" (click)="Close()" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h4 class="modal-title">Validate Weigth Of Instrument</h4>
+      </div>
+      <div class="modal-body">
+        <div class="">
+          <div>
+            <div class="sterilization_col"><label>Item Name</label></div>
+            <div class="sterilization_col"><span>{{ItemNameforWeight}}</span></div>
+            <div class="sterilization_col"><label>Item Speficiation</label></div>
+            <div class="sterilization_col"><span>{{ItemSpecificationForWeight}}</span></div>
+            <div class="sterilization_col"><label>Item Id</label></div>
+            <div class="sterilization_col"><span>{{ItemBarcode}}</span></div>
+            <div class="sterilization_col"><label>Enter Weight</label></div>
+            <div class="sterilization_col">
+              <input maxlength="30" type="text" [(ngModel)]="ItemWeightInput" class="form-control"
+                     (change)="ItemWeightTextChanged()" />
+            </div>
+          </div>
+        </div><!-- /.modal-content -->
+      </div><!-- /.modal-dialog -->
+    </div><!-- /.modal -->
+  </div>
+</div>

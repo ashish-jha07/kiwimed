@@ -1,0 +1,24 @@
+<app-cssdheader></app-cssdheader>
+
+<div class="con_box">
+  
+    <div class="con_box_scan">
+     <app-userprofile></app-userprofile>
+        
+        <div class="scan_box">
+          <h4>Scan Item ID</h4>
+           
+                <div class="module_form_feild"><input type="text" (input)="OnBarCodeScan()" (change)="OnItemBarCodeScan()" #barCodeInput [(ngModel)]="ItemBarCode" (focus)="barCodeErrorMessage=null"  maxlength="30"/>
+                <label class="text-danger" *ngIf="barCodeErrorMessage!=null || barCodeErrorMessage!=''">{{barCodeErrorMessage}}</label>
+                </div>
+          
+            <div class="scan_box_btn">
+              <a (click)="Back()">Back</a>
+              <a (click)="OnItemBarCodeScan()">Next</a>
+
+                <a (click)="Cancel()">CANCEL</a>
+            </div>
+        </div>
+        
+    </div>
+</div>

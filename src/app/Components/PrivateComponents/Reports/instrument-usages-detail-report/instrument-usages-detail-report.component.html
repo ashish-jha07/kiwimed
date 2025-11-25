@@ -1,0 +1,111 @@
+<div class="con_box con_border mb-0">
+  <h3>Instrument Usage Details Report</h3>
+</div>
+
+<div class="con_box mt-0">
+  <div class="sterilization_box box_lg">
+
+    <form [formGroup]="filterForm">
+      <div class="sterilization_box_in p-0">
+        <!--<div class="damaged_search">
+        <h4>Filters</h4>
+
+        <div class="row">
+          <div class="sterilization_col">
+            <div class="module_form_label"><label>Item Id</label></div>
+            <div class="module_form_feild">
+              <input type="text" placeholder="Search " maxlength="30" formControlName="search" />
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="sterilization_col">
+            <div class="module_form_label"><label>From</label></div>
+            <div class="module_form_feild">
+
+              <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" formControlName="fromDate"
+                     (bsValueChange)="OnDateChange($event)" [maxDate]="maxpurchaseddate" #dp="bsDatepicker"
+                     autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+            </div>
+          </div>
+          <div class="sterilization_col">
+            <div class="module_form_label"><label>To</label></div>
+            <div class="module_form_feild">
+
+              <input type="text" placeholder="" [bsConfig]="bsdatepickerConfig" (focus)="errormsg=null" formControlName="toDate"
+                     [maxDate]="maxpurchaseddate" #dp1="bsDatepicker" autocomplete="off" bsDatepicker /><span class="calendar_icon"><i class="fa fa-calendar"></i></span>
+              <span class="text-danger" *ngIf="errormsg!=null ||errormsg!='' ">{{errormsg}}</span>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="page_form_btn">
+          <button href="#" class="page_btn" type="submit" (click)="Search()">Search</button>
+          <button class="page_btn" (click)="Back()">Back</button>
+          <app-file-export  *ngIf="dataList.length>0" [pdfUrl]="pdfUrl" filename="TimeAnalysisReport"[url]="downloadUrl"></app-file-export>
+
+        </div>
+      </div>-->
+        <div class="table-responsive fixed-table">
+          <table class="table" *ngIf="dataList.length>0">
+            <thead>
+              <tr>
+                <td class="bar-col-5" align="center">S.No</td>
+                <td>Item Name</td>
+                <td>Cleaned By Operator</td>
+                <td>Ultrasonic Name</td>
+                <td>Washer Disinfector / High Level Disinfection </td>
+                <td>Packaged By Operator</td>
+                <td>Sterilizer Name</td>
+                <td>Label Code</td>
+                <td>Expiry Value</td>
+                <td>Patient MRN No.	</td>
+                <td>Patient Association DateTime</td>
+                <td>Patient Association Operator</td>
+                <td>Reprocessing DateTime</td>
+                <td>Reprocessing Time Taken</td>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of dataList let i=index">
+                <td class="bar-col-5" style="text-align: center">{{i+1}}</td>
+                <td>
+                  <!--<a style="cursor:pointer" [routerLink]="['/private/singleinstrumentreport']" [queryParams]="{itembarcode: purchase.barCode}">{{item.ItemId}}</a>-->
+                  {{item.itemName}}
+                </td>
+                <td>{{item.itemCleanedBy}}</td>
+                <td>{{item.ultrasonicMachine}}</td>
+                <td>{{item.washerDisinfector}}</td>
+                <!--<td>{{item.disinfectorType}}</td>
+                <td>{{item.cleaningDoneOn| date: homeService.SystemDateFormats.longDateFormatClient}}</td>-->
+                <td>{{item.packagedBy}}</td>
+                <td>{{item.sterilizerName}}</td>
+                <td>{{item.labelCode}}</td>
+                <td>{{item.expiryValue}}</td>
+                <td>{{item.patientMRNNo}}</td>
+                <td>{{item.associationOn| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td>{{item.associationBy}}</td>
+                <td>{{item.reprocessDateTimeStamp| date: homeService.SystemDateFormats.longDateFormatClient}}</td>
+                <td><strong>{{item.totalTime}}</strong></td>
+              </tr>
+            </tbody>
+
+          </table>
+          <span colspan="12" *ngIf="dataList.length==0" class="text-danger text-center">
+            <b>No Record Found</b>
+          </span>
+        </div>
+      </div>
+    </form>
+    <div class="row">
+      <div class="col-sm-12 text-right">
+        <a [routerLink]="['/private/instrument-usage-count-report']" class="page_btn custom-button">Go Back</a>
+      </div>
+    </div>
+
+
+  </div>
+</div>
